@@ -40,7 +40,7 @@ h1{font-size:min(3.4vh,3vw);letter-spacing:.47em;margin:1.8vh 0 5vh .7vw;transfo
 #overlay.booking #panel{background:none;border:0;box-shadow:none;overflow:hidden;position:absolute;bottom:7%;width:100%;text-align:center;letter-spacing:.15em;text-shadow:0 3px 10px #0b0829}
 #filmTitle{font-size:clamp(34px,6.6vh,74px);font-weight:1000;color:#ff6278;transform:skew(-9deg)}#filmSub{font-size:14px;font-weight:bold}.caseNo{position:fixed;top:10%;left:5%;font-weight:bold}
 #overlay.booking #panel.verdict{position:static;justify-self:end;background:#100e25ec;border-top:3px solid #fa7587;text-align:left;letter-spacing:0;width:min(44vw,500px);margin-right:5vw;overflow:auto;max-height:85vh}
-.verdict h2{margin:.3em 0}.option{display:grid;width:100%;grid-template-columns:1fr auto;text-align:left;background:#342f50;margin:.64em 0;padding:1em;gap:.5em;border:1px solid #ffffff15}.option:not(:disabled):hover{background:#3d4261;border-color:#58fbe0}.option b{color:#6cffdf}.option small{grid-column:1/-1;line-height:1.6;color:#d1cfe2}.option:disabled{opacity:.53;cursor:default}.verdict progress{width:100%;accent-color:#5bfcd6}
+.verdict h2{margin:.3em 0}.option{display:grid;width:100%;grid-template-columns:1fr auto;text-align:left;background:#342f50;margin:.64em 0;padding:1em;gap:.5em;border:1px solid #ffffff15}.option:not(:disabled):hover{background:#3d4261;border-color:#58fbe0}.option b{color:#6cffdf}.option small{grid-column:1/-1;line-height:1.6;color:#d1cfe2}.option:disabled{opacity:.53;cursor:default}
 @media(max-width:680px){#overlay.booking #panel.verdict{width:92vw;margin:0}}
 
 #controls b{color:#61ffe0}#controls b.unsafe{color:#ffb978}#hud{pointer-events:none}#focus{z-index:5}
@@ -66,7 +66,7 @@ h1{font-size:min(3.4vh,3vw);letter-spacing:.47em;margin:1.8vh 0 5vh .7vw;transfo
 <section id="menu" hidden>
 <div class="mast"><span class="emblem"></span>　BAY CITY　<span class="sep">/</span>　OPEN WORLD</div>
 <div class="intro">
-<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 03.1</div>
+<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 03.2</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落 日 海 湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
@@ -2281,30 +2281,33 @@ function arrest(){
  save();beginSentence(false)
 }
 function beginSentence(resume){
- sentence={t:resume?4.95:0,serve:0,stage:'film'}
+ sentence={t:resume?4.95:0,stage:'film'}
  jail.visible=true;jail.add(hero.root);hero.root.visible=true
  screen('arrest');$('overlay').classList.add('booking')
  panel.innerHTML='<div class="caseNo">SB　 /　'+String(data.arrests).padStart(4,'0')+'　　　 '+'★'.repeat(data.booked.stars)+'</div><div id="filmTitle">被捕</div><div id="filmSub">海湾监狱　 /　 押送中</div>'
  if(!resume){tone(280,.5,.18);tone(175,.75,.22,'triangle',.38)}
 }
+const releaseOptions=[
+ ['保释出狱',200,'保留当前生命，下次追逐增派 1 辆巡逻车，最多 3 辆。'],
+ ['贿赂狱方',500,'恢复满生命，保留防护，不增加下次警力。']
+]
+function releaseCost(i){return i===0?min(data.cash,200):releaseOptions[i][1]}
 function prisonChoices(){
  sentence.stage='choice';screen('prison');panel.className='verdict'
- panel.innerHTML='<small class="teal">SUNSET BAY　 /　 STATE PRISON</small><h2>海湾监狱</h2><p>入狱第 '+data.arrests+' 次　·　随身现金 '+dollars(data.cash)+'<br>当前委托已中止。选择一种出狱方式。</p>'+[['保释出狱',200,'保留当前生命，下次追逐增派 1 辆巡逻车，最多 3 辆。'],['贿赂狱方',500,'恢复满生命，保留防护，不增加下次警力。'],['服刑 6 小时',0,'等待 8 秒，推进游戏时间，不花钱也不增加警力。']].map(([name,cost,n],i)=>'<button class="option" id="opt'+i+'" '+(data.cash<cost?'disabled':'')+'><strong>'+(i+1)+'　'+name+'</strong><b>'+(cost?dollars(cost):'免费')+'</b><small>'+n+(data.cash<cost?'　余额不足':'')+'</small></button>').join('')
- for(let i=0;i<3;i++)$('opt'+i).onclick=()=>chooseRelease(i)
+ panel.innerHTML='<small class="teal">SUNSET BAY　 /　 STATE PRISON</small><h2>海湾监狱</h2><p>入狱第 '+data.arrests+' 次　·　随身现金 '+dollars(data.cash)+'<br>当前委托已中止。选择一种出狱方式。</p>'+releaseOptions.map(([name,price,n],i)=>{
+ let cost=releaseCost(i)
+ return '<button class="option" id="opt'+i+'" '+(data.cash<cost?'disabled':'')+'><strong>'+(i+1)+'　'+name+'</strong><b>'+dollars(cost)+'</b><small>'+(cost<price?'现金不足 $200，按现有余额保释。':'')+n+(data.cash<cost?'　余额不足':'')+'</small></button>'
+ }).join('')
+ releaseOptions.forEach((_,i)=>$('opt'+i).onclick=()=>chooseRelease(i))
  tone(95,.4,.35,'triangle')
 }
 function chooseRelease(i){
- if(sentence?.stage!=='choice'||data.cash<[200,500,0][i])return
- if(i===2){
- sentence.stage='serve';sentence.serve=8
- panel.innerHTML='<small class="teal">CELL　07</small><h2>服刑中</h2><p id="jtime"></p><progress id="jbar" max="8" value="0"></progress>'
- }else release(i)
-}
-function release(i){
- let cost=[200,500,0][i]
+ if(sentence?.stage!=='choice'||!releaseOptions[i])return
+ let cost=releaseCost(i)
+ if(data.cash<cost)return
  data.cash-=cost;data.parole=i===0
  if(i===1)data.life=100
- hour=(data.booked.hour+(i===2?6:0))%24
+ hour=data.booked.hour
  delete data.booked;sentence=null;save()
  $('overlay').classList.remove('booking')
  scene.add(hero.root);jail.visible=false
@@ -2312,7 +2315,7 @@ function release(i){
  hero.g.rotation.set(0,0,0);animateHuman(hero,0,0)
  car=null;player=hero;recovery=7;grace=6;camMode=0;camYaw=PI;orbit=0;tilt=.21;showHelp=9;before='play'
  camera.fov=61;follow(0);screen('play')
- toast(['已保释　− $200　·　下次追逐增派警力','已出狱　− $500　·　满生命，防护保留','已刑满释放　·　6 小时后'][i]+'　/　P 可召车',5)
+ toast(['已保释　− '+dollars(cost)+'　·　下次追逐增派警力','已出狱　− $500　·　满生命，防护保留'][i]+'　/　P 可召车',5)
 }
 function prisonFrame(dt){
  const s=sentence
@@ -2348,12 +2351,6 @@ function prisonFrame(dt){
  if(s.stage==='film'){
  $('filmTitle').textContent='入 狱';$('filmSub').textContent='海湾监狱　 /　 07 号牢房'
  if(t>=4.95)prisonChoices()
- }else if(s.stage==='serve'){
- s.serve=max(0,s.serve-dt)
- let left=s.serve*6/8
- $('jtime').textContent='剩余刑期　'+pad(left)+' 小时 '+pad(left%1*60)+' 分钟'
- $('jbar').value=8-s.serve
- if(!s.serve)release(2)
  }
  }
 }
@@ -2850,7 +2847,7 @@ bind({start,guide:help})
 addEventListener('keydown',e=>{
  const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(k))e.preventDefault()
  if(e.repeat)return
- if(sentence){if(mode==='prison'&&/^Digit[123]$/.test(k))chooseRelease(+k.slice(-1)-1);return}
+ if(sentence){if(mode==='prison'&&/^Digit[12]$/.test(k))chooseRelease(+k.slice(-1)-1);return}
  if(mode==='lens'){lensKey(k);return}
  if(mode==='play'&&launchKey(k))return
  if(race){
