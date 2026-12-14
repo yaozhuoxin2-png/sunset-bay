@@ -20,7 +20,7 @@ h1{font-size:min(3.4vh,3vw);letter-spacing:.47em;margin:1.8vh 0 5vh .7vw;transfo
 #panel:not(.wide){scrollbar-width:thin;scrollbar-color:#8678a4 #17132d}
 #panel.wide{width:min(1000px,94vw,141vh)}
 @media(max-height:790px){#panel:not(.wide){font-size:14px;padding:20px}.action{height:2.82em}.keyline{padding:.47em 0}}
-#arsenal{right:2.75vw;top:22%;background:#141128d9;padding:.75em 1em;border-right:3px solid #70ffe6;border-radius:5px;text-align:right}#power{font:900 italic 1.52em Arial,"Microsoft YaHei"}#arsenal small{display:block;margin-top:.6em;color:#fff}#challenge{top:4.5%;left:50%;transform:translateX(-50%);background:#181128e6;border-bottom:2px solid #ff80b8;border-radius:6px;font-weight:bold;padding:.9em 1.3em}#challenge span{color:#ffdc70}#focus{transform:translate(-50%,-50%);width:22px;height:22px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #0008}#focus:before{content:"";display:block;background:white;width:4px;height:4px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}#focus.locked{border-color:#ff5473;width:44px;height:44px;border-style:dashed}#enemyHP{position:absolute;bottom:-12px;left:0;height:4px;background:#ff6681}
+#arsenal{right:2.75vw;top:22%;background:#141128d9;padding:.75em 1em;border-right:3px solid #70ffe6;border-radius:5px;text-align:right}#power{font:900 italic 1.52em Arial,"Microsoft YaHei"}#arsenal small{display:block;margin-top:.6em;color:#fff}#challenge{top:4.5%;left:50%;transform:translateX(-50%);background:#181128e6;border-bottom:2px solid #ff80b8;border-radius:6px;font-weight:bold;padding:.9em 1.3em}#challenge span{color:#ffdc70}#focus{transform:translate(-50%,-50%);width:22px;height:22px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #0008}#focus:before{content:"";display:block;background:white;width:4px;height:4px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}#focus.over{border-color:#6bffdb;box-shadow:0 0 0 2px #142d45}#focus.impact{border-color:#ff5473}#focus.impact:after{content:"×";position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);color:#ffefaa;font:bold 33px Arial}#enemyHP{position:absolute;bottom:-12px;left:0;height:4px;background:#ff6681}
 .venue{display:flex;align-items:center;gap:1.2em;width:100%;background:#ffffff0a;text-align:left;padding:1em;margin-bottom:.55em;border:1px solid #ffffff14;border-radius:9px}.venue:hover{background:#ffffff16}.venue .vnum{font:italic 900 2.1em Arial;color:#ff9fb6}.venue strong{font-size:1.16em}.venue small{display:block;margin-top:.42em;color:#c8c9df}.venue b{margin-left:auto;color:#6bffe0}
 .hostile{font-size:.86em;transform:translate(-50%,-100%);text-shadow:0 1px 3px #14071e;font-weight:bold;padding:.3em .7em;background:#181229d9;white-space:nowrap;border-radius:4px;color:var(--team)}.hostile i{margin-top:.22em;background:#ffffff33;height:3px;display:block}.hostile b{display:block;height:100%;background:var(--team)}
 #clashBanner{top:4.5%;left:50%;transform:translateX(-50%);border-bottom:2px solid #ff6d93;background:#171327ed;text-align:center;padding:.8em 1.2em;font-weight:700;border-radius:6px}#clashBanner small{color:#ffb5c2}
@@ -29,18 +29,49 @@ h1{font-size:min(3.4vh,3vw);letter-spacing:.47em;margin:1.8vh 0 5vh .7vw;transfo
 #dispatch{top:16%;right:2.8vw;color:#ffccbc;background:#28162cde;border-left:2px solid #ff5384;font-size:.87em;font-weight:700;padding:.52em .8em}#stars small{font-size:.58em}#arsenal{top:23.3%}
 #dispatch{top:19.8vh}#arsenal{top:25.5vh}@media(max-height:630px){#dispatch{top:23vh}#arsenal{top:30vh}}
 #vitals{bottom:calc(8vh + min(24vh,18vw));left:2.55vw;width:min(24vh,18vw);background:#111329cc;padding:.43em .7em;border-radius:5px;color:#67ffd1;font-size:.92em;font-weight:900}#vitals div{display:flex;justify-content:space-between}#vitals b{color:#a6cfff}#vitals i,#vitals i b{display:block;height:4px;background:#ffffff36;margin-top:.3em}#vitals.low{color:#ff707b}
+
+.prints{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.prints article{min-width:0;padding:10px;background:#312c49;border-radius:8px}.print{aspect-ratio:1.6;display:grid;place-items:center;background:linear-gradient(158deg,#655181,#a65472 50%,#f3906f 52%,#503761);overflow:hidden;border-radius:4px}.print b{font:italic 900 3em Arial;color:#ffeeb3}.print img{width:100%}.prints h3{margin:.65em 0 .2em}.prints a{color:#65ffdc;cursor:pointer}.prints small{color:#d7c9de}
+#overlay.viewfinder{background:transparent;backdrop-filter:none;pointer-events:none}#overlay.viewfinder #panel{width:96vw;height:92vh;max-width:none;background:transparent;border:2px solid #fffa;box-shadow:0 0 0 10vw #09091c77;display:grid;place-items:center;overflow:hidden;text-shadow:0 2px 3px #111}
+.filmhead,.filmfoot{position:absolute;background:#111127b3;padding:.6em 1.2em;border-radius:6px;font-weight:bold;letter-spacing:.08em;text-align:center}.filmhead{top:7vh}.filmfoot{bottom:8vh;line-height:2}.sightbox{width:32vw;height:37vh;border:2px dashed #fff9;display:grid;place-items:center}.sightbox:after{content:'+';font-size:2em}#panel.ready .sightbox{border:2px solid #66ffdd;color:#66ffdd}#expose{color:#ffce83}.ready #expose{color:#66ffdd}
+@media(max-width:760px){.prints{grid-template-columns:1fr 1fr}}
+
+
+#overlay.booking{backdrop-filter:none;pointer-events:auto;background:linear-gradient(90deg,transparent 38%,#090e2270),linear-gradient(#0d0c1d 6%,transparent 6% 94%,#0d0c1d 94%)}
+#overlay.booking #panel{background:none;border:0;box-shadow:none;overflow:hidden;position:absolute;bottom:7%;width:100%;text-align:center;letter-spacing:.15em;text-shadow:0 3px 10px #0b0829}
+#filmTitle{font-size:clamp(34px,6.6vh,74px);font-weight:1000;color:#ff6278;transform:skew(-9deg)}#filmSub{font-size:14px;font-weight:bold}.caseNo{position:fixed;top:10%;left:5%;font-weight:bold}
+#overlay.booking #panel.verdict{position:static;justify-self:end;background:#100e25ec;border-top:3px solid #fa7587;text-align:left;letter-spacing:0;width:min(44vw,500px);margin-right:5vw;overflow:auto;max-height:85vh}
+.verdict h2{margin:.3em 0}.option{display:grid;width:100%;grid-template-columns:1fr auto;text-align:left;background:#342f50;margin:.64em 0;padding:1em;gap:.5em;border:1px solid #ffffff15}.option:not(:disabled):hover{background:#3d4261;border-color:#58fbe0}.option b{color:#6cffdf}.option small{grid-column:1/-1;line-height:1.6;color:#d1cfe2}.option:disabled{opacity:.53;cursor:default}.verdict progress{width:100%;accent-color:#5bfcd6}
+@media(max-width:680px){#overlay.booking #panel.verdict{width:92vw;margin:0}}
+
+#controls b{color:#61ffe0}#controls b.unsafe{color:#ffb978}#hud{pointer-events:none}#focus{z-index:5}
+
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55em;font-size:.88em}
+.statgrid>div{background:#ffffff09;border-radius:4px;padding:.59em;text-align:left}
+.statgrid small,.statgrid strong{display:block}.statgrid small{font-size:.83em;color:#bdbed5;margin:0 0 .32em}.statgrid strong{color:#8bffe0}
+#overlay.workshop{background:linear-gradient(90deg,transparent 40%,#100b27ab);backdrop-filter:none;justify-items:end}
+#overlay.workshop #panel{width:min(42vw,510px);background:#14142aef;margin-right:1.1vw;border-top:3px solid #69ffe3}
+.workshop .action:disabled{opacity:.54;cursor:default}.workshop .action{font-size:.92em}.workshop .swatches{justify-content:space-between;gap:.24em}.workshop .swatch{width:10.5%}.workshop #feedback{color:#ffd58d}
+.venue.vehicleRow{display:grid;grid-template-columns:1.2fr 7fr 1fr;gap:12px}.dealer .statgrid{grid-template-columns:repeat(8,1fr);gap:.28em}.dealer .statgrid strong{color:#fff}.dealer .statgrid>div{padding:.45em}
+.dealer .venue:disabled{opacity:1;border-color:#6fffe896;background:#56ffd410}
+@media(max-width:990px){.dealer .statgrid{grid-template-columns:repeat(4,1fr)}.venue.vehicleRow{grid-template-columns:1.4fr 5fr 1fr}#overlay.workshop #panel{width:min(54vw,470px);font-size:12px}}
+@media(max-width:660px){#overlay.workshop #panel{width:93vw}.venue.vehicleRow{grid-template-columns:1fr 1fr}.vehicleRow .statgrid{grid-column:1/-1;grid-row:2}.dealer .statgrid small{font-size:10px}}
+
+
+#mapdetail .action{height:2.5em;margin:.39em 0}#mapdetail p{line-height:1.48;margin:.54em 0}
+@media(min-width:781px) and (max-height:790px){#mapdetail{font-size:clamp(11px,1.8vh,14px)}#panel.wide:has(.mapgrid){padding:2vh;width:min(960px,93vw,132vh)}}
+
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading">SUNSET BAY　 /　正在载入城市…</div>
 <section id="menu" hidden>
 <div class="mast"><span class="emblem"></span>　BAY CITY　<span class="sep">/</span>　OPEN WORLD</div>
 <div class="intro">
-<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 02</div>
+<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 03</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落 日 海 湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
 </div>
-<div class="footer"><span>自由探索　 /　 街头竞速　 /　 城市委托</span><span id="saved">本地自动存档</span></div>
+<div class="footer"><span>海湾巡航　 /　 混合竞速　 /　 城市委托</span><span id="saved">本地自动存档</span></div>
 </section>
 <section id="hud" hidden>
 <div class="objective"><div id="tag"></div><div id="task"></div><div id="desc"></div><div id="count"></div></div>
@@ -181,7 +212,7 @@ function lighting(x,z){
 
 const L=88,N=3,B=L*N,S=18,roads=Array.from({length:7},(_,i)=>(i-N)*L), solids=[],parks=[], signs=[], stat=group(),far=group()
 const snap=x=>clamp(round(x/L)*L,-B,B), roadDist=(x,z)=>min(abs(x-snap(x)),abs(z-snap(z)))
-function block(x,z,w,d,h){solids.push({x,z,w:w/2,d:d/2,h})}
+function block(x,z,w,d,h,round=false){solids.push({x,z,w:w/2,d:d/2,h,c:1,s:0,round})}
 function grain(base,n=48000){return canvas(512,512,c=>{c.fillStyle=base;c.fillRect(0,0,512,512);for(let i=0;i<n;i++){c.fillStyle=rng()<.5?'#fff2':'#14112125';c.fillRect(rand(0,512),rand(0,512),rand(.4,2.7),rand(.4,2.7))}})}
 const road=painted(grain('#434154'),40,40),walk=painted(grain('#cdc0bd',20000),4,4),sand=painted(grain('#ffdb9c'),4,32)
 box(stat,road,0,-.55,0,565,1.1,565,false)
@@ -220,7 +251,7 @@ function sign(p,label,x,y,z,w,h,rot=0,ink='#ff70ae',bg='#201934'){
 }
 function building(x,z,w,d,h,coast=false){
  let color=pick(pastel),trim=glow(pick(accent)),tall=h>25
- block(x,z,w+.5,d+.5,h+1)
+ block(x,z,w,d,h)
  box(stat,0x29314b,x,2,z,w,4,d)
  box(stat,color,x,4.25,z,w+1,.7,d+1)
  let mat=pick(winM)
@@ -288,7 +319,7 @@ for(let x of roads.slice(0,-1))for(let z of roads.slice(0,-1)){
  for(let k=0;k<4;k++)palm(u+a*rand(6,26),v+b*rand(6,26))
  }
  cyl(stat,0xf5e8cf,u,.4,v,7,.7,32);cyl(stat,glow(0x47cce0),u,.78,v,6.5,.1,32)
- cyl(stat,0xffece3,u,2,v,.65,3,12);cyl(stat,0xcee4ed,u,3,v,2,.35,24);block(u,v,12,12,3);continue
+ cyl(stat,0xffece3,u,2,v,.65,3,12);cyl(stat,0xcee4ed,u,3,v,2,.35,24);block(u,v,14,14,.75,true);block(u,v,1.3,1.3,3.5,true);continue
  }
  let downtown=abs(u)<140&&v<40
  for(let a of [-1,1])for(let b of [-1,1]){
@@ -313,16 +344,20 @@ for(let k=0;k<34;k++){
 }
 box(far,0x85648c,-165,-1,-427,705,3,165,false)
 for(let x of [-280,280])for(let z of [-282,282])for(let i=0;i<10;i++)palm(x-rand(-2,2),z*.94-i*Math.sign(z)*14)
-const wheel=group(scene,302,21,-112),cabins=[]
+const wheel=group(scene,302,23.8,-112),cabins=[]
 for(let s of [-1,1]){
- beam(stat,0xfff0eb,V(302+s*11,.15,-112),V(302,21,-112),.65)
+ let x=302+s*11
+ beam(stat,0xfff0eb,V(x,.15,-112),V(302,23.8,-112),.65)
+ box(stat,0x34354c,x,.27,-112,1.38,.56,1.18)
+ box(stat,glow(0xffbb70),x,.56,-112,1.38,.09,1.18)
+ block(x,-112,1.38,1.18,.605)
  let rim=new T.Mesh(new T.TorusGeometry(18,.22,6,80),glow(s===1?0xff3985:0xffed99));rim.position.z=s*1.3;wheel.add(rim)
 }
 for(let k=0;k<16;k++){let a=k*TAU/16,x=18*cos(a),y=18*sin(a)
  beam(wheel,glow(0xffc4ed),V(),V(x,y,0),.109)
  let g=group(wheel,x,y,0);box(g,pick(pastel),0,-1.35,0,2.2,1.1,2.7);box(g,0x293049,0,-.54,0,2,1,2.5);box(g,glow(0xffdf9b),0,0,0,2.3,.22,2.8);cabins.push(g)}
 cyl(wheel,glow(0xff3b86),0,0,0,2,3.8).rotation.x=PI/2
-block(302,-112,25,4,21)
+// Lowest cabin clears the ground by 3.9 m. Only the two feet block ground traffic.
 const ramps=[{x:260,z:46,s:-1},{x:-84,z:-130,s:1},{x:-268,z:131,s:-1},{x:92,z:140,s:1}]
 for(let {x,z,s} of ramps){
  let r=box(stat,0x373653,x,1,z,5,.19,10.2);r.rotation.x=-s*.21
@@ -347,7 +382,7 @@ for(let s of [-1,1]){
  box(stage,0x101123,s*5.63,2.59,2.84,1.23,3,1.29)
  for(let y of [1.9,3.28])cyl(stage,0x63526e,s*5.63,y,3.52,.5,.11,14).rotation.x=PI/2
 }
-box(stage,0x323047,0,7.55,0,15,.255,7.42);block(110,-111,15,7,8)
+box(stage,0x323047,0,7.55,0,15,.255,7.42);block(110,-111,15,7,1.18);block(110,-114,15,.34,7.16)
 for(let z of [-170,-65,40,140,215]){
  box(harbor,0x655a5e,-319,.14,z,73,.94,36)
  for(let s of [-1,1])for(let x of [-310,-337]){
@@ -410,10 +445,10 @@ function oceanTraffic(){
 
 const paints=[0xe2204d,0xffaa13,0x0bdcc0,0x7244f9,0xd4efff,0x202138,0xff5b19,0xef399b]
 const specs=[
- {name:'彗星 GT',en:'COMET  •  GT',top:52,acc:18,grip:7.3,turn:1.85},
- {name:'游隼 S',en:'FALCON  •  S',top:44,acc:14,grip:9.7,turn:2.13},
- {name:'沙丘 4×4',en:'DUNE  •  4×4',top:40,acc:12,grip:10,turn:1.69},
- {name:'蝰蛇 RS',en:'VIPER  •  RS',top:61,acc:21,grip:5.7,turn:1.7}]
+ {name:'彗星 GT',en:'COMET  •  GT',top:52,acc:18,grip:7.3,turn:1.85,dirt:.61,brake:28,armor:0,trait:'均衡街跑'},
+ {name:'游隼 S',en:'FALCON  •  S',top:68,acc:26,grip:12.4,turn:2.46,dirt:.74,brake:40,armor:.12,trait:'弯道专家'},
+ {name:'沙丘 4×4',en:'DUNE  •  4×4',top:71,acc:27,grip:11.7,turn:2.08,dirt:1,brake:42,armor:.48,trait:'全地形重装'},
+ {name:'蝰蛇 RS',en:'VIPER  •  RS',top:83,acc:34,grip:10.5,turn:2.15,dirt:.72,brake:47,armor:.18,trait:'极速旗舰'}]
 const chrome=0xbec6d1,black=0x101123,rubber=0x141420
 const env=texture(canvas(512,256,(c,w,h)=>{
  let g=c.createLinearGradient(0,0,0,h)
@@ -580,6 +615,107 @@ function animateHuman(h,speed,dt){
  for(let {leg,arm,shin,s} of h.limbs){leg.rotation.x=f*s*.85;shin.rotation.x=-max(0,cos(h.phase)*s)*amp*.98;arm.rotation.x=.08-f*s*.95;arm.rotation.z=s*.09}
 }
 
+// Narrow phase in world metres. Separate the shell, bumpers, wheels and spoiler.
+const carParts=[[0,-1.905,.89,.435],[0,-1.335,1.01,.435],[0,-.10,1.0,.80],[0,1.14,1,.44],[0,1.92,.98,.34],[0,-2.32,.96,.08],[0,2.23,.97,.095]]
+for(let s of [-1,1])for(let z of [-1.49,1.49])carParts.push([s*.955,z,.153,.35])
+function carBoxes(v,x=v.x,z=v.z,a=v.a){
+ const c=cos(a),s=sin(a)
+ return carParts.map(([u,f,w,d])=>({x:x+u*c-f*s,z:z+u*s+f*c,c,s,w,d}))
+}
+function circleBox(x,z,r,b){
+ let dx=x-b.x,dz=z-b.z
+ return max(abs(dx*b.c+dz*b.s)-b.w,0)**2+max(abs(dz*b.c-dx*b.s)-b.d,0)**2<r*r
+}
+function overlapBoxes(a,b,out){
+ let dx=a.x-b.x,dz=a.z-b.z,minHit=Infinity,mx=0,mz=0
+ function axis(x,z){
+ let h=dx*x+dz*z
+ let r=a.w*abs(x*a.c+z*a.s)+a.d*abs(z*a.c-x*a.s)+b.w*abs(x*b.c+z*b.s)+b.d*abs(z*b.c-x*b.s)-abs(h)
+ if(r<=.00001)return false
+ if(r<minHit){minHit=r;mx=(h<0?-x:x);mz=(h<0?-z:z)}
+ return true
+ }
+ if(!axis(a.c,a.s)||!axis(-a.s,a.c)||!axis(b.c,b.s)||!axis(-b.s,b.c))return false
+ if(out&&minHit>out.amount)Object.assign(out,{amount:minHit,x:mx,z:mz})
+ return true
+}
+function vehicleContact(v,u,x=v.x,z=v.z){
+ if(abs(v.y-u.y)>(v.y>u.y?[1.26,1.51,1.86,1.26][u.type]:[1.26,1.51,1.86,1.26][v.type])||hypot(x-u.x,z-u.z)>5.4)return null
+ let a=carBoxes(v,x,z),b=carBoxes(u),out={amount:0}
+ for(let i of a)for(let j of b)overlapBoxes(i,j,out)
+ return out.amount?out:null
+}
+// Cross-section of each 65 cm sloping steel brace over the moving body's height.
+function wheelStruts(y,height,check){
+ if(y>=23.8||y+height<=.15)return false
+ let slope=11/23.65,lo=max(.15,y),hi=min(23.8,y+height)
+ let offset=11-((lo+hi)/2-.15)*slope
+ let width=.325*hypot(1,slope)+(hi-lo)*slope/2
+ for(let s of [-1,1])if(check({x:302+s*offset,z:-112,w:width,d:.325,s:0,c:1}))return true
+ return false
+}
+function carBlocked(v,x,z,a=v.a){
+ let boxes=null
+ if(abs(x-302)<15&&abs(z+112)<3.1){
+ boxes=carBoxes(v,x,z,a)
+ let hood=[.82,.94,1.15,.82][v.type]
+ if(wheelStruts(v.y,hood,b=>boxes.some(t=>overlapBoxes(t,b))))return true
+ let roof={x,z,w:.847,d:v.type===2?1.07:.57,s:sin(a),c:cos(a)}
+ if(wheelStruts(v.y+hood,[1.29,1.54,1.89,1.29][v.type]-hood,b=>overlapBoxes(roof,b)))return true
+ }
+ if(x< -279||x>329||abs(z)>279){
+ boxes=carBoxes(v,x,z,a)
+ for(let b of boxes){
+ let w=abs(b.c)*b.w+abs(b.s)*b.d,d=abs(b.s)*b.w+abs(b.c)*b.d
+ if(b.x-w< -282.5||b.x+w>332||abs(b.z)+d>282.5)return true
+ }}
+ for(let b of solids){
+ if(abs(x-b.x)>b.w+2.72||abs(z-b.z)>b.d+2.72||v.y>b.h)continue
+ boxes??=carBoxes(v,x,z,a)
+ for(let t of boxes)if(b.round?circleBox(b.x,b.z,b.w,t):overlapBoxes(t,b))return true
+ }
+ return false
+}
+function collider(x,z,r,y=0,height=1.93){
+ if(abs(x-302)<12+r&&abs(z+112)<.325+r&&wheelStruts(y,height,b=>circleBox(x,z,r,b)))return true
+ if(x< -282.5+r||x>332-r||abs(z)>282.5-r)return true
+ for(let b of solids)if(y<b.h&&abs(b.x-x)<b.w+r&&abs(b.z-z)<b.d+r){
+ if(b.round?(x-b.x)**2+(z-b.z)**2<(b.w+r)**2:circleBox(x,z,r,b))return true
+ }
+ return false
+}
+function collisionMove(c,dx,dz,r){
+ let steps=Math.ceil(max(abs(dx),abs(dz))/(c.tyres?.54:.28))
+ if(steps>1){
+ let amount=0
+ for(let i=0;i<steps;i++)amount=max(amount,collisionMove(c,dx/steps,dz/steps,r))
+ return amount*steps
+ }
+ const hit=(x,z)=>c.tyres?carBlocked(c,x,z):collider(x,z,r,c.y||0)
+ let amount=0
+ for(let k of ['x','z']){
+ let delta=k==='x'?dx:dz
+ if(!delta)continue
+ let intersects=f=>hit(c.x+(k==='x'?delta*f:0),c.z+(k==='z'?delta*f:0))
+ if(!intersects(1)){c[k]+=delta;continue}
+ let lo=0,hi=1
+ for(let i=0;i<7;i++){let t=(lo+hi)/2;if(intersects(t))hi=t;else lo=t}
+ c[k]+=delta*lo;amount=max(amount,abs(delta))
+ }
+ return amount
+}
+function supportY(o){
+ let y=0,boxes=null
+ for(let b of solids){
+ if(b.h>o.y+.005||b.h<=y||abs(o.x-b.x)>b.w+2.7||abs(o.z-b.z)>b.d+2.7)continue
+ if(o.tyres){
+ boxes??=carBoxes(o)
+ if(boxes.some(t=>b.round?circleBox(b.x,b.z,b.w,t):overlapBoxes(t,b)))y=b.h
+ }else if(b.round?hypot(o.x-b.x,o.z-b.z)<b.w+.31:circleBox(o.x,o.z,.31,b))y=b.h
+ }
+ return y
+}
+
 const saveKey='sunsetbay-v1'
 const defaults={cash:350,chapter:0,found:[],best:[],paint:0,level:0,quality:1,sound:true,radio:1,km:0,drift:0,friends:[],jobs:0}
 let data={...defaults}
@@ -619,7 +755,7 @@ let mission=null,waypoint=null,heat=0,evade=0,busted=0,impact=0,near=null,prompt
 const poi=(p,name)=>({x:p[0],z:p[1],name})
 function current(){return tasks[data.chapter%tasks.length]}
 function goal(){let t=current();return mission?poi(t[5][mission.stage],t[6]):poi(t[5][0],t[0])}
-function target(){return op?.dest||op?.at||waypoint||jobTarget()||goal()}
+function target(){return race?course[race.index]:op?.dest||op?.at||waypoint||jobTarget()||goal()}
 function begin(){
  if(job)return toast('请先完成街头委托，或在暂停菜单中取消')
  if(!car)return toast('先靠近车辆，按 F 上车')
@@ -642,7 +778,7 @@ const tokens=[[289,191],[308,-168],[88,44],[44,44+18],[-130,115],[145,-132],[270
  root.visible=!data.found.includes(id);return {root,id,x,z}
 })
 function checkGoals(dt){
- if(waypoint&&dist(player,waypoint)<(waypoint.medical?4.8:waypoint.person?6:8)){let arrival=waypoint.medical?'已到星光医院　·　按 E 治疗':'已抵达标记点';waypoint=null;toast(arrival)}
+ if(waypoint&&dist(player,waypoint)<(waypoint.boat?6.48:waypoint.photo?4.5:waypoint.medical?4.8:waypoint.person?6:8)){let arrival=waypoint.boat?'靠近快艇按 F 驾驶':waypoint.photo?'已到取景点　·　步行按 E 拍照':waypoint.medical?'已到星光医院　·　按 E 治疗':'已抵达标记点';waypoint=null;toast(arrival)}
  if(mission){
  mission.time-=dt
  let t=current(),k=t[7]
@@ -663,6 +799,7 @@ function checkGoals(dt){
 }
 const keys={},held=(...ks)=>ks.some(k=>keys[k]),clearKeys=()=>{for(let k in keys)keys[k]=false}
 function wanted(n){
+ if(!heat&&data.parole&&n>0){n++;data.parole=false;save();tone(210,.42)}
  heat=clamp(heat+n,0,3);evade=0
  for(let i=0;i<heat;i++){
  let c=cops[i]
@@ -682,34 +819,53 @@ function repark(c){
  c.z=vertical?clamp(c.z,-B,B):snap(c.z)+3*sin(c.a)
  c.v=c.y=c.vy=c.side=0;camYaw=c.a;orbit=0;tilt=.21
 }
+function exitSpot(c){
+ for(let r of [2.44,3.55,4.9,6.6,9,12,16,23,32]){
+ for(let j of [0,8,1,15,7,9,2,14,6,10,4,3,5,11,13,12]){
+ let a=c.a-PI/2+j*PI/8
+ let x=c.x+sin(a)*r,z=c.z-cos(a)*r
+ if(collider(x,z,.5))continue
+ if(cars.some(v=>v.mode!=='off'&&abs((x-v.x)*cos(v.a)+(z-v.z)*sin(v.a))<1.56&&abs((x-v.x)*sin(v.a)-(z-v.z)*cos(v.a))<2.87))continue
+ return {x,z}
+ }}
+ for(let x of roads)for(let z of roads)for(let offset of [0,7,-7]){
+ let p={x:x+offset,z}
+ if(!collider(p.x,p.z,.55)&&cars.every(v=>v.mode==='off'||dist(v,p)>3.6))return p
+}
+return {x:clinic.x,z:clinic.z}
+}
+const exitCost=c=>hypot(c.v,c.side)>8.33?min(65,4+round((hypot(c.v,c.side)-8.33)*1.1)):0
+function coast(c,dt){
+ c.braking=true
+ let dx=sin(c.a)*c.v+cos(c.a)*c.side,dz=-cos(c.a)*c.v+sin(c.a)*c.side
+ let blocked=cars.some(v=>v!==c&&v.mode!=='off'&&dist(c,v)<5.5&&dx*(v.x-c.x)+dz*(v.z-c.z)>0&&vehicleContact(c,v,c.x+dx*dt,c.z+dz*dt))
+ if(blocked||collisionMove(c,dx*dt,dz*dt,1.46)){c.v=c.side=0}
+ let floorY=supportY(c);c.vy-=18*dt;c.y=max(floorY,c.y+c.vy*dt)
+ if(c.y<=floorY){
+ c.vy=0;c.v=Math.sign(c.v)*max(0,abs(c.v)-dt*(7+abs(c.v)*.63));c.side=damp(c.side,0,7,dt)
+ if(abs(c.v)<.1&&abs(c.side)<.1){c.v=c.side=0;c.mode='park';c.braking=false}
+ }
+}
 function exitEnter(){
  if(car){
- if(abs(car.v)>4||car.y>.2)return toast('先减速停车')
- for(let a of [-PI/2,PI/2,PI]){
- let p={x:car.x+sin(car.a+a)*3,z:car.z-cos(car.a+a)*3}
- if(!collider(p.x,p.z,.5)&&cars.every(c=>c.mode==='off'||dist(c,p)>1.65)){
- Object.assign(hero,{...p,a:car.a,vy:0,y:0});hero.root.visible=true;player=hero;camYaw=hero.a;car.mode='park';car.v=car.side=0;car=null;orbit=0;tone(188,.13);return
- }}
- toast('旁边空间不足')
+ let c=car,p=exitSpot(c),cost=exitCost(c)
+ Object.assign(hero,{...p,a:c.a,vy:min(1,c.vy),y:c.y});hero.root.visible=true;player=hero;camYaw=hero.a
+ c.mode=c.y>0||abs(c.v)+abs(c.side)>1?'coast':'park'
+ if(c.mode==='park')c.v=c.side=0
+ car=null;near=dist(c,hero)<5.3?c:null;orbit=0;showHelp=9;boostOn=skid=false;drift=airTime=0
+ tilt=.21;animateHuman(hero,0,0);tone(188,.13)
+ if(cost){harm(cost,true);if(mode==='play')toast('高速下车　·　生命 −'+cost,2.5)}
+ grace=max(grace,.7)
+ return
  }else if(near){
  if(near.mode==='traffic'){wanted(1);toast('街头换车引起了注意')}
  car=player=near;near=null;hero.root.visible=false;car.mode='player';camYaw=car.a;orbit=0;tone(230,.19)
  }else toast('靠近一辆车再按 F')
 }
-function collider(x,z,r){
- if(x< -281+r||x>331-r||z< -281+r||z>281-r)return true
- return solids.some(b=>abs(b.x-x)<b.w+r&&abs(b.z-z)<b.d+r)
-}
-function collisionMove(c,dx,dz,r){
- let hit=0
- if(!collider(c.x+dx,c.z,r))c.x+=dx;else hit=abs(dx)
- if(!collider(c.x,c.z+dz,r))c.z+=dz;else hit=max(hit,abs(dz))
- return hit
-}
 function damage(v){
  if(impact>.04||v<3||!car)return
  sparks();impact=min(.38,v*.016);tone(80,.25,.18)
- car.hp=max(0,car.hp-min(31,v*.83))
+ car.hp=max(0,car.hp-min(31,v*.83)*(1-performanceFor(car.type).armor))
  if(car.hp<=0){
  car.hp=100;data.cash=max(0,data.cash-100);clearHeat();repark(car);save()
  if(mission)fail('车辆损坏');else toast('道路救援 · 车辆已修复，费用最高 $100')
@@ -728,7 +884,7 @@ function patrol(dt){
  else if(abs(px-rx)>abs(pz-rz))rx+=Math.sign(px-rx)*L;else rz+=Math.sign(pz-rz)*L
  dx=rx-c.x;dz=rz-c.z
  }
- let da=wrap(atan2(dx,-dz)-c.a);c.a+=clamp(da,-dt*3.3,dt*3.3)
+ let da=wrap(atan2(dx,-dz)-c.a);let nextA=c.a+clamp(da,-dt*3.3,dt*3.3);if(!carBlocked(c,c.x,c.z,nextA))c.a=nextA
  c.v=damp(c.v,abs(da)>1?4:min((28+heat*4),d*1.34+3),2,dt)
  let bump=collisionMove(c,sin(c.a)*c.v*dt,-cos(c.a)*c.v*dt,1.12)
  if(bump){c.delay+=dt;c.v*=.9}else c.delay=0
@@ -738,44 +894,43 @@ function patrol(dt){
  if(nearest>41)evade+=dt;else evade=max(0,evade-dt*.8)
  if(evade>6){clearHeat();toast('已甩开追逐');tone(717,.2);return}
  busted=clamp(busted+(nearest<5.1&&abs(player.v||0)<5?dt:-dt*.8),0,4)
- if(busted>=3.9){
- clearHeat();data.cash=max(0,data.cash-200);save()
- if(mission)fail('被拦停');else toast('被拦停 · 罚款最高 $200')
- if(car)repark(car)
- }}
+ if(busted>=3.9)arrest()
+}
 
 let boostOn=false,skid=false
 function drive(dt){
- let c=car,s=specs[c.type],u=c===home?1+data.level*.09:1
+ let c=car,s=performanceFor(c.type)
  let gas=held('KeyW','ArrowUp'),back=held('KeyS','ArrowDown'),hand=held('Space'),turn=+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft')
- let speed=abs(c.v),ratio=clamp(speed/36),off=roadDist(c.x,c.z)>9.2,air=c.y>.25
+ let speed=abs(c.v),ratio=clamp(speed/36),off=roadDist(c.x,c.z)>9.2,air=c.y>.25&&c.y>supportY(c)+.01
  c.steer=damp(c.steer,turn,hand?15:9,dt)
  boostOn=held('ShiftLeft','ShiftRight')&&gas&&c.v>3&&c.boost>0
- c.boost=clamp(c.boost+dt*(boostOn?-31:6),0,100)
+ c.boost=clamp(c.boost+dt*(boostOn?-s.drain:s.refill),0,100)
  c.braking=hand||back&&c.v>1
- let limit=s.top*u*(boostOn?1.4:1)*(off&&c.type!==2?.61:1)
+ let limit=s.top*(boostOn?1.4:1)*(off?s.dirt:1)
  if(!air){
- let acc=gas?(c.v<0?29:s.acc*u*(boostOn?1.86:1)):back?(c.v>0?-28:-10):0
- c.v+=acc*dt
- c.v=damp(c.v,0,(hand?1.26:off?.34:.093)+(!gas&&!back?.32:0),dt)
- if(c.v>limit)c.v=damp(c.v,limit,2.7,dt)
+ let acc=gas?(c.v<0?29:s.acc*(boostOn?1.86:1)):back?(c.v>0?-s.brake:-10):0
+ let prev=c.v;c.v+=acc*dt
+ c.v=damp(c.v,0,(hand?1.26:off&&c.type!==2?.24:.093)+(!gas&&!back?.32:0),dt)
+ if(c.v>limit)c.v=prev>limit?damp(prev,limit,3.6,dt):limit
  c.v=max(-13,c.v)
  if(!gas&&!back&&abs(c.v)<.28)c.v=0
  }
  let yaw=c.steer*s.turn*clamp(speed/6)*(1-ratio*.38)*Math.sign(c.v)*(hand?1.64:1)*(air?.28:1)
- c.a=wrap(c.a+yaw*dt)
+ let nextA=wrap(c.a+yaw*dt);if(!carBlocked(c,c.x,c.z,nextA))c.a=nextA;else yaw=0
  c.side=damp(c.side-c.v*yaw*dt,0,air?.3:hand?1.32:s.grip,dt)
  let x=(sin(c.a)*c.v+cos(c.a)*c.side)*dt,z=(-cos(c.a)*c.v+sin(c.a)*c.side)*dt
  let hit=collisionMove(c,x,z,1.46)
- if(hit){let severe=hit/dt>18&&impact<=.04;damage(hit/dt);if(severe)harm(16);if(!car)return;c.v*=-.29;c.side*=.23}
- let ground=0
+ if(hit&&race){if(impact===0&&hit/dt>4){race.time++;race.added++;impact=.35;tone(110,.25)}c.v*=-.19;c.side=0}
+ else if(hit){let severe=hit/dt>18&&impact<=.04;damage(hit/dt);if(severe)harm(16);if(!car)return;c.v*=-.29;c.side*=.23}
+ let support=supportY(c),ground=support
  for(let r of ramps)if(abs(c.x-r.x)<2.6&&abs(c.z-r.z)<5.1){
  let y=1.08+(c.z-r.z)*r.s*.21
  if(y<c.y+.51){ground=max(ground,y);c.vy=max(0,-cos(c.a)*c.v*r.s*.238)}
  }
  c.vy-=18*dt;c.y+=c.vy*dt
- if(c.y<=ground){c.y=ground;if(!ground)c.vy=0}
- if(c.y>.35)airTime+=dt
+ if(c.y<=ground){c.y=ground;if(ground===support)c.vy=0}
+ if(race){skid=abs(c.side)>4.2&&!air;return}
+ if(c.y>support+.35)airTime+=dt
  else if(airTime>0){if(airTime>.6){let pay=round(airTime*68);data.cash+=pay;toast('腾空 '+airTime.toFixed(2)+' 秒    + $'+pay);tone(490,.15)}airTime=0}
  skid=abs(c.side)>4.2&&!air
  if(skid){drift+=abs(c.side)*dt*5;driftEnd=1.18}
@@ -785,16 +940,20 @@ function drive(dt){
  data.km+=speed*dt/1000
 }
 function walkHero(dt){
- let f=+held('KeyW','ArrowUp')-held('KeyS','ArrowDown'),s=+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),v=(s||f)?(held('ShiftLeft','ShiftRight')?8.6:4.6):0
- if(held('KeyQ'))camYaw-=2.2*dt
- if(held('KeyE')&&!talkNear)camYaw+=2.2*dt
- if(v){let a=atan2(s,f)+camYaw;hero.a+=wrap(a-hero.a)*(1-Math.exp(-dt*15));collisionMove(hero,sin(a)*v*dt,-cos(a)*v*dt,.41)}
- hero.vy-=17*dt;hero.y=max(0,hero.y+hero.vy*dt);if(hero.y===0)hero.vy=0
- animateHuman(hero,v,dt)
- near=null;for(let c of cars)if(!c.police&&dist(c,hero)<(near?dist(near,hero):5.3))near=c
+ let f=+held('KeyW','ArrowUp')-held('KeyS','ArrowDown'),turn=+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft')
+ let sprint=f>0&&held('ShiftLeft','ShiftRight'),v=f<0?-3.2:f?(sprint?8.6:4.6):0
+ camYaw=wrap(camYaw+turn*(sprint?2.26:f?2.68:PI)*dt)
+ hero.a=camYaw
+ let x=hero.x,z=hero.z
+ if(f)footTravel(sin(camYaw)*v*dt,-cos(camYaw)*v*dt)
+ if(isWet())return
+ let ground=supportY(hero);hero.vy-=17*dt;hero.y=max(ground,hero.y+hero.vy*dt);if(hero.y===ground)hero.vy=0
+ animateHuman(hero,dt?hypot(hero.x-x,hero.z-z)/dt:0,dt)
+ near=null;for(let c of cars)if(!c.police&&c.mode!=='off'&&dist(c,hero)<(near?dist(near,hero):5.3))near=c
 }
 function traffic(dt){
  for(let c of cars){
+ if(c.mode==='coast')coast(c,dt)
  if(c.mode==='traffic'){
  let around=dist(c,player)<65
  let danger=around&&cars.some(o=>{if(o===c||o.mode==='off')return false
@@ -810,13 +969,11 @@ function traffic(dt){
  }
  let d=dist(c,player);c.root.visible=c.mode!=='off'&&d<173
  if(!c.root.visible)continue
- if(car&&c!==car&&d<3.68&&car.y<1.45){
+ if(car&&c!==car&&d<5.4){
+ let contact=vehicleContact(car,c)
+ if(contact){
  let dx=car.x-c.x,dz=car.z-c.z
- let gap=2.08+.975*abs(sin(c.a)*dx-cos(c.a)*dz)/(d||1)+.975*abs(sin(car.a)*dx-cos(car.a)*dz)/(d||1)
- if(abs(sin(car.a-c.a))<.15&&abs(dx*cos(car.a)+dz*sin(car.a))>2.12)gap=0
- if(d<gap){
- let f=(gap-d+.02)/(d||1)
- collisionMove(car,dx*f,dz*f,1.45)
+ collisionMove(car,contact.x*(contact.amount+.001),contact.z*(contact.amount+.001),1.45)
  let closing=((c.v*sin(c.a)-car.v*sin(car.a))*dx+(car.v*cos(car.a)-c.v*cos(c.a))*dz)/(d||1)
  if(abs(car.v)>3&&closing>3&&impact<.05){if(closing>15&&!c.police&&heat<3&&impact===0)wanted(1);damage(closing*.56);car.v*=closing>11?-.24:.44;car.side=0}
  c.v*=.68
@@ -829,16 +986,17 @@ function getPrompt(){
  if(job&&job.kind==='walk'&&dist(player,job.dest)<5&&!car)return 'E   拾取相机'
  if(!car&&near)return 'F   驾驶 '+specs[near.type].name
  if(job&&job.kind==='taxi'&&dist(player,job.dest)<10)return '停车让乘客下车'
- if(!mission&&!job&&dist(player,goal())<20)return car?'E   接受委托 · '+current()[0]:'F   先上车再接委托'
  if(car&&garages.some(g=>dist(g,player)<10))return 'E   进入湾岸车库'
- if(!car)return '靠近车辆按 F 上车'
+ if(!mission&&!job&&dist(player,goal())<20)return car?'E   接受委托 · '+current()[0]:'F   先上车再接委托'
+ if(!car)return ''
  return ''
 }
 function step(dt){
+ if(race){impact=max(0,impact-dt);lookDelay-=dt;if(msgTime>0&&(msgTime-=dt)<=0)$('toast').classList.remove('show');raceStep(dt);return}
  lifeStep(dt);if(mode!=='play')return
  cityResponse(dt);alarmCooldown-=dt;driveTime+=dt;hour=(hour+dt*.025)%24;impact=max(0,impact-dt);showHelp-=dt;lookDelay-=dt
- if(car){drive(dt);if(mode!=='play')return}else{boostOn=skid=false;walkHero(dt)}
- patrol(dt);traffic(dt);checkGoals(dt);checkJob(dt);conflictStep(dt)
+ if(car){drive(dt);if(mode!=='play')return}else{boostOn=skid=false;if(isWet())waterStep(dt);else walkHero(dt)}
+ patrol(dt);if(mode!=='play')return;traffic(dt);checkGoals(dt);checkJob(dt);conflictStep(dt)
  if(msgTime>0&&(msgTime-=dt)<=0)$('toast').classList.remove('show')
  if(floor(driveTime/8)!==floor((driveTime-dt)/8))save()
 }
@@ -850,12 +1008,12 @@ function follow(dt){
  a=camYaw+orbit
  }
  if(held('KeyB'))a+=PI
- let distance=car?[7.9,11.2,1.05][camMode]+(camMode!==2?s*.036:0):4.9
- let height=car?[1.57,2.58,1.29][camMode]:1.42
+ let distance=car?[7.9,11.2,1.05][camMode]+(camMode!==2?s*.036:0):vessel?11.2:4.9
+ let height=car?[1.57,2.58,1.29][camMode]:vessel?1.18:isWet()?.12:1.42
  let hood=car&&camMode===2&&!held('KeyB')
  let y=height+p.y,d=hood?-distance:distance
- if(!hood){
- for(let i=.5;i<distance;i+=.32)if(collider(p.x-sin(a)*i,p.z+cos(a)*i,.15)){d=i-.3;break}
+ if(!hood&&!isWet()&&mainland(p.x,p.z)){
+ for(let i=.5;i<distance;i+=.32)if(mainland(p.x-sin(a)*i,p.z+cos(a)*i)&&collider(p.x-sin(a)*i,p.z+cos(a)*i,.04,y+i*tilt,.08)){d=i-.3;break}
  }
  let shake=impact*.27
  let shoulder=!car&&equipped>=0?.84:0
@@ -1069,8 +1227,9 @@ function markers(){
  let col=waypoint||jobTarget()?0xff74c7:0x47ffda
  beacon.m.color.set(col);beacon.wall.color.set(col)
 }
-function district({x,z}){return x>235?'日落海岸':z<-140?'北岸新区':x<-132?'西港码头':z>147?'南城街区':x>88?'棕榈大道':'星光市中心'}
+function district({x,z}){return sandbar(x,z)?'白棕榈岛':river(x,z)?'白棕榈河':swimmersWater(x,z)?'蔚蓝外海':x>235?'日落海岸':z<-140?'北岸新区':x<-132?'西港码头':z>147?'南城街区':x>88?'棕榈大道':'星光市中心'}
 function route(p,t){
+ if(!mainland(p.x,p.z)||!mainland(t.x,t.z))return [[p.x,p.z],[t.x,t.z]]
  const onV=o=>abs(o.x-snap(o.x))<abs(o.z-snap(o.z))
  let pts=[[p.x,p.z]],v=onV(p),endV=onV(t)
  let px=snap(p.x),pz=snap(p.z),tx=snap(t.x),tz=snap(t.z)
@@ -1086,16 +1245,20 @@ const mapBase=canvas(1400,1400,(c,n)=>{
  c.fillStyle='#6c718c'
  for(let i of roads){c.fillRect(i-8,-282,16,564);c.fillRect(-282,i-8,564,16)}
  c.fillStyle='#454663'
- for(let b of solids)c.fillRect(b.x-b.w,b.z-b.d,2*b.w,2*b.d)
+ for(let b of solids)if(b.round){c.beginPath();c.arc(b.x,b.z,b.w,0,TAU);c.fill()}else c.fillRect(b.x-b.w,b.z-b.d,2*b.w,2*b.d)
  c.fillStyle='#21695f';for(let [x,z] of parks)c.fillRect(x-30,z-30,60,60)
 })
 function drawMap(el,large=false){
- let t=target(),dim=el.width,c=el.getContext('2d'),scale=large?dim/680:2.28
+ let t=target(),dim=el.width,c=el.getContext('2d'),scale=large?dim/940:2.28
  c.save();c.translate(dim/2,dim/2);c.scale(scale,scale)
  let a=large?0:camYaw+(car?orbit:0)
  if(!large){c.rotate(-a);c.translate(-player.x,-player.z)}
- c.fillStyle='#124865';c.fillRect(-510,-510,1020,1020);c.drawImage(mapBase,-350,-350,700,700)
- let path=route(player,t)
+ c.fillStyle='#124865';c.fillRect(-590,-590,1180,1180);c.drawImage(mapBase,-350,-350,700,700)
+ c.fillStyle='#947967';c.fillRect(-253,345,505,42);c.fillStyle='#467d70';c.fillRect(-248,361,495,18)
+ c.fillStyle='#74819a';c.fillRect(-4.5,280,9,69)
+ for(let [x0,x1,z0,z1] of quays)c.fillRect(x0,z0,x1-x0,z1-z0)
+ for(let [x,z] of seaLights){c.fillStyle='#e6ccc7';c.beginPath();c.arc(x,z,11,0,TAU);c.fill()}
+ let path=race?[[player.x,player.z],...course.slice(race.index).map(p=>[p.x,p.z])]:route(player,t)
  c.beginPath();if(!clash&&!(job?.kind==="drift"&&!waypoint))for(let [x,z] of path)c.lineTo(x,z)
  c.lineJoin='round';c.lineWidth=large?4:3.5;c.strokeStyle=waypoint||jobTarget()?'#ff73bb':'#48ffdf';c.stroke()
  function dot(o,col,r,s=''){
@@ -1103,17 +1266,22 @@ function drawMap(el,large=false){
  if(s){c.font='bold '+r*1.43+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#140c25';c.fillText(s,0,.4)}
  c.restore()}
  if(large){c.font='bold 16px Microsoft YaHei';c.textAlign='center';c.fillStyle='#f9f5ffae'
- for(let [x,z] of [[0,40],[218,-124],[-210,-127],[42,-219],[-39,218],[304,60]])c.fillText(district({x,z}),x,z)}
+ for(let [x,z] of [[0,40],[218,-124],[-210,-127],[42,-219],[-39,218],[304,60],[82,322],[70,376],[396,22]])c.fillText(district({x,z}),x,z)}
+ if(race){for(let p of course.slice(race.index))dot(p,p===t?'#ffda70':'#6fffe2',p===t?7:3)}else{
  if(panic){c.beginPath();c.arc(panic.x,panic.z,30,0,TAU);c.strokeStyle='#ff697b';c.lineWidth=1.25;c.stroke()}
  conflictMap(c,dot,large)
  for(let f of friends)if(!f.down&&!(job?.kind==="taxi"&&job.npc===f))dot(f,data.friends.includes(f.id)?'#fafafa':'#ff96be',large?10:5,large?f.name[0]:'?')
  for(let g of garages)dot(g,'#d0a0ff',large?10:6,'G')
  for(let r of ramps)dot(r,'#fa9964',large?7:4,'›')
+ for(let b of fleet)dot(b,'#69dfff',large?13:6,large?'⚓':'')
+ dot(prison,'#85aeef',large?10:5,large?'▥':'')
+ for(let s of sights)dot(s,data.album[s.id]?'#68ffca':'#ffbb6b',large?10:5,large?'◎':'')
  for(let tok of tokens)if(tok.root.visible)dot(tok,'#ffdf61',large?4:2.8)
  for(let c of cops)if(c.mode==='cop')dot(c,floor(elapsed*6)%2?'#ff445f':'#4586fe',5)
  if(jobTarget())dot(jobTarget(),'#ff96be',large?10:7,'!')
  dot(goal(),'#51fbdd',large?11:7,'!')
  if(waypoint)dot(waypoint,'#ff74c7',large?9:6,'×')
+ }
  c.save();c.translate(player.x,player.z);c.rotate(player.a);c.beginPath();c.moveTo(0,-10);c.lineTo(7,8);c.lineTo(0,4);c.lineTo(-7,8);c.closePath();c.fillStyle='white';c.strokeStyle='#11142a';c.lineWidth=2;c.fill();c.stroke();c.restore();c.restore()
  if(!large&&dist(player,clinic)>88){
  let dx=clinic.x-player.x,dz=clinic.z-player.z,ang=atan2(dx,-dz)-a
@@ -1125,7 +1293,7 @@ function drawMap(el,large=false){
 const pad=n=>String(floor(n)).padStart(2,'0'), dollars=n=>'$ '+floor(n).toLocaleString('en-US')
 function toast(msg,time=3){$('toast').textContent=msg;$('toast').classList.add('show');msgTime=time}
 function hud(){
- let t=current(),dest=target(),d=round(dist(player,dest)),path=route(player,dest)
+ let t=current(),dest=target(),d=round(dist(player,dest)),path=race?[[player.x,player.z],[dest.x,dest.z]]:route(player,dest)
  while(path.length>2&&hypot(player.x-path[1][0],player.z-path[1][1])<10)path.splice(1,1)
  $('gps').hidden=!!runGame||job?.kind==='drift'&&!waypoint
  let ang=atan2(path[1][0]-player.x,player.z-path[1][1])-camYaw-(car?orbit:0)
@@ -1137,7 +1305,7 @@ function hud(){
  if(job&&!waypoint&&!mission){$('tag').textContent='SIDE　/　'+job.npc.name;$('task').textContent=job.npc.title;$('desc').textContent=jobInfo();$('count').textContent=dollars(job.npc.reward)}
  $('stats').textContent=pad(hour)+':'+pad((hour%1)*60)+'　 ◈ '+data.found.length+' / 15'
  $('cash').textContent=dollars(data.cash)
- $('stars').innerHTML=heat?'★'.repeat(heat)+'☆'.repeat(3-heat)+'<small>'+(busted>.15?'即将被拦停 '+(4-busted).toFixed(1):evade>.1?'脱离追逐 '+(6-evade).toFixed(1)+' s':'正在追逐')+'</small>':''
+ $('stars').innerHTML=heat?'★'.repeat(heat)+'☆'.repeat(3-heat)+'<small>'+(busted>.15?'即将被捕 '+(4-busted).toFixed(1):evade>.1?'脱离追逐 '+(6-evade).toFixed(1)+' s':'正在追逐')+'</small>':data.parole?'<small>保释中 · 下次警力 +1</small>':''
  $('district').textContent=district(player)
  $('hint').style.bottom='10.3%';$('hint').textContent=runGame?'':getPrompt();$('dash').hidden=!car
  if(car){
@@ -1146,15 +1314,17 @@ function hud(){
  $('nitro').style.width=car.boost+'%';$('health').style.width=car.hp+'%'
  $('radio').textContent='♫　'+stations[data.radio]+'　 [T]'
  }
- $('controls').textContent=showHelp>0?(car?'WASD 驾驶　 F 下车　 1–3 武器　 V 街区　 P 商店　 M 地图　 H 帮助':'WASD 移动　 Shift 奔跑　 1–3 武器　 V 街区　 P 商店　 M 地图'):'1–3 武器　 /　 V 街区　 /　 P 商店　 /　 M 地图　 /　 J 通讯录　 /　 H 帮助'
+ let risk=car&&exitCost(car)
+ $('controls').innerHTML=(car?'<b class="'+(risk?'unsafe':'')+'">F 下车'+(risk?' −'+risk+' HP':'')+'</b>':'<b>F 上车</b>')+'　'+(showHelp>0?(car?'WASD 驾驶　 Shift 加速　 Space 手刹　 M 地图　 H 帮助':'W / S 前后　 A / D 转身　 Shift 奔跑　 H 帮助'):'Y 潮汐杯　 V 街区　 P 商店　 M 地图　 L 相册　 H 帮助')
  $('combo').textContent=airTime>.29?'AIR　'+airTime.toFixed(2)+' s':drift>10?'DRIFT　'+floor(drift):''
- drawMap($('radar'))
+ waterHUD();drawMap($('radar'))
 }
 const panel=$('panel')
 let before='play'
 function screen(to){
+ if(mode==='garage'&&to!=='garage')leaveWorkshop()
  $('overlay').classList.toggle('dialog',to==='talk')
- mode=to;clearKeys();$('menu').hidden=to!=='menu';$('hud').hidden=to!=='play'
+ mode=to;clearKeys();resetPointer();$('menu').hidden=to!=='menu';$('hud').hidden=to!=='play'
  $('overlay').hidden=to==='play'||to==='menu';panel.className=to==='map'?'wide':''
  if(to==='menu'){$('start').innerHTML=(driveTime?'继续游戏':'开始游戏')+'<span>↗</span>';$('saved').textContent='本地自动存档　·　'+data.chapter+' 项委托完成'}
  if(to==='play')hud()
@@ -1165,30 +1335,28 @@ function bind(obj){for(let k in obj)$(k).onclick=obj[k]}
 function back(){if(before==='pause')pause();else screen(before)}
 function help(){
  before=mode;screen('help')
- panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['湾岸商店','P'],['街区列表 / 介入或撤离','V / X'],['选择手枪 / 步枪 / 霰弹枪','1 / 2 / 3'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['无人机挑战 / 退出挑战','G'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转向','Q / E'],['切换镜头 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>P 可买医疗补给，受伤后脱离危险可自然恢复至 60。按 J 可找人接支线。青色光圈可接主线。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或升级初始跑车。撞车可能引发追逐，拉开距离 6 秒即可脱离。</p>'+btn('back','返回','Esc',true)
+ panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['游泳 / 快游 / 返回岸边','WASD / Shift / R'],['驾驶快艇 / 下船','靠近浅蓝船标按 F'],['潮汐杯混合计时赛','Y'],['海湾摄影册','L'],['湾岸商店','P'],['街区列表 / 介入或撤离','V / X'],['选择手枪 / 步枪 / 霰弹枪','1 / 2 / 3'],['手动瞄准 / 转视角','移动鼠标 / 右键拖动'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['无人机挑战 / 退出挑战','G'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车 · 超过 30 km/h 扣血','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转身 · 镜头跟随','A / D　或 ← →'],['切换镜头 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>P 可买医疗补给，受伤后脱离危险可自然恢复至 60。按 J 可找人接支线。青色光圈可接主线。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或改装所有车型。撞车可能引发追逐，拉开距离 6 秒即可脱离。</p>'+btn('back','返回','Esc',true)
  bind({back})
 }
 function pause(){
- screen('pause');save();panel.innerHTML='<h2>已暂停<small>SUNSET BAY</small></h2><p>'+district(player)+'　 ·　 已行驶 '+data.km.toFixed(2)+' km　 ·　 漂移纪录 '+data.drift+' 分<br>街头委托 '+data.jobs+' 次　 ·　 结识好友 '+data.friends.length+' / 6</p>'+btn('resume','继续游戏','Esc',true)+'<div class="row">'+btn('openmap','城市地图','M')+btn('people','通讯录','J')+'</div>'+'<div class="row">'+btn('sectors','街区风云','V')+btn('openShop','湾岸商店','P')+'</div>'+btn('help','操作指南','H')+btn('time','切换时段',pad(hour)+':'+pad((hour%1)*60))+btn('snd','游戏声音',data.sound?'开':'关')+btn('quality','画面质量',['流畅','标准','精细'][data.quality])+(mission?btn('abort','放弃当前委托'):job?btn('dropJob','取消街头委托'):'')+btn('title','返回标题')
- bind({openShop:marketKey,sectors:districtsPanel,resume:()=>screen('play'),openmap:openMap,people:contacts,time:timeOfDay,help,snd:()=>{data.sound=!data.sound;pause()},quality:()=>{data.quality=(data.quality+1)%3;resize();pause()},title:()=>screen('menu')})
+ if(isWet()){
+ screen('pause');save()
+ panel.innerHTML='<h2>'+district(player)+'<small>航行暂停</small></h2><p>W / S 前后　 A / D 转向　 Shift 加速<br>F 上下船，游泳时按 R 回到市区岸边。</p>'+btn('resume','继续','Esc',true)+btn('openmap','海湾地图','M')+btn('coast','返回市区岸边')
+ bind({resume:()=>screen('play'),openmap:openMap,coast:()=>{rescueSwimmer();screen('play')}});return
+ }
+ if(race)return racePause()
+ screen('pause');save();panel.innerHTML='<h2>已暂停<small>SUNSET BAY</small></h2><p>'+district(player)+'　 ·　 已行驶 '+data.km.toFixed(2)+' km　 ·　 漂移纪录 '+data.drift+' 分<br>街头委托 '+data.jobs+' 次　 ·　 结识好友 '+data.friends.length+' / 6</p>'+btn('resume','继续游戏','Esc',true)+'<div class="row">'+btn('openmap','城市地图','M')+btn('people','通讯录','J')+'</div>'+'<div class="row">'+btn('sectors','街区风云','V')+btn('openShop','湾岸商店','P')+'</div>'+'<div class="row">'+btn('photos','海湾摄影册','L')+btn('rally','潮汐杯','Y')+'</div>'+btn('help','操作指南','H')+btn('time','切换时段',pad(hour)+':'+pad((hour%1)*60))+btn('snd','游戏声音',data.sound?'开':'关')+btn('tol','准星容差',['精确','标准','宽松'][data.tolerance])+btn('quality','画面质量',['流畅','标准','精细'][data.quality])+(mission?btn('abort','放弃当前委托'):job?btn('dropJob','取消街头委托'):'')+btn('title','返回标题')
+ bind({rally:raceMenu,photos:album,openShop:marketKey,sectors:districtsPanel,resume:()=>screen('play'),openmap:openMap,people:contacts,time:timeOfDay,help,snd:()=>{data.sound=!data.sound;pause()},tol:()=>{data.tolerance=(data.tolerance+1)%3;pause()},quality:()=>{data.quality=(data.quality+1)%3;resize();pause()},title:()=>screen('menu')})
  if(job&&!mission)$('dropJob').onclick=()=>{job=null;screen('play');toast('已取消街头委托')};if(mission)$('abort').onclick=()=>{fail('已取消');screen('play')}
 }
 function openMap(){
  before=mode;screen('map')
- panel.innerHTML='<div class="mapgrid"><canvas id="bigmap" width="1200" height="1200"></canvas><div id="mapdetail"><h2>海湾地图<small>GPS</small></h2><b class="teal">任务　'+(job?job.npc.title:current()[0])+'</b><p>'+(job?jobInfo():current()[2])+'</p><p>青色 !　任务目标<br>绿色 ＋　医院（E 治疗）<br>红色 ϟ　街区冲突（V）<br>粉色人物　街头委托<br>紫色 G　湾岸车库<br>橙色 ›　特技跳台<br>金色 ●　日落徽章 '+data.found.length+' / 15</p><p>点击地图设置导航，北方朝上。</p>'+btn('route','导航到任务目标')+btn('groute','导航到最近车库')+btn('hospitalRoute','导航到星光医院','＋')+btn('back','返回','M',true)+'</div></div>'
+ panel.innerHTML='<div class="mapgrid"><canvas id="bigmap" width="1200" height="1200"></canvas><div id="mapdetail"><h2>海湾地图<small>GPS</small></h2><b class="teal">任务　'+(job?job.npc.title:current()[0])+'</b><p>'+(job?jobInfo():current()[2])+'</p><p>青色 !　任务目标<br>绿色 ＋　医院（E 治疗）<br>蓝色 ▥　海湾监狱<br>红色 ϟ　街区冲突（V）<br>粉色人物　街头委托<br>紫色 G　湾岸车库<br>橙色 ›　特技跳台<br>金色 ●　日落徽章 '+data.found.length+' / 15</p><p>浅蓝 ⚓ 快艇　·　下水游近按 F。</p>'+btn('boating','导航到最近快艇','⚓')+btn('photos','◎　海湾摄影册','L')+btn('route','导航到任务目标')+btn('groute','导航到最近车库')+btn('hospitalRoute','导航到星光医院','＋')+btn('back','返回','M',true)+'</div></div>'
  let el=$('bigmap');drawMap(el,true)
- el.onclick=e=>{let b=el.getBoundingClientRect();waypoint={x:clamp(((e.clientX-b.x)/b.width-.5)*680,-280,328),z:clamp(((e.clientY-b.y)/b.height-.5)*680,-280,280),name:'自定目的地'}
- if(collider(waypoint.x,waypoint.z,1)){if(abs(waypoint.x-snap(waypoint.x))<abs(waypoint.z-snap(waypoint.z)))waypoint.x=snap(waypoint.x);else waypoint.z=snap(waypoint.z)}
+ el.onclick=e=>{let b=el.getBoundingClientRect();waypoint={x:clamp(((e.clientX-b.x)/b.width-.5)*940,-454,454),z:clamp(((e.clientY-b.y)/b.height-.5)*940,-340,448),name:'自定目的地'}
+ if(mainland(waypoint.x,waypoint.z)&&collider(waypoint.x,waypoint.z,1)){if(abs(waypoint.x-snap(waypoint.x))<abs(waypoint.z-snap(waypoint.z)))waypoint.x=snap(waypoint.x);else waypoint.z=snap(waypoint.z)}
  drawMap(el,true)}
- bind({back,hospitalRoute:()=>{waypoint={...clinic,medical:true};screen('play')},route:()=>{waypoint=null;screen('play')},groute:()=>{waypoint=garages.slice().sort((a,b)=>dist(a,player)-dist(b,player))[0];screen('play')}})
-}
-function garage(){
- before='play';screen('garage')
- panel.innerHTML='<h2>湾岸车库<small>'+dollars(data.cash)+'</small></h2><p>'+specs[car.type].name+'　/　耐久 '+round(car.hp)+'%　/　选择车漆</p><div class="swatches">'+paints.map((p,i)=>'<button class="swatch '+(car.color===p?'selected':'')+'" data-i="'+i+'" style="background:#'+p.toString(16).padStart(6,'0')+'"></button>').join('')+'</div>'+btn('fix','修复车身 · 补满氮气','$ 80')+(car===home?btn('upgrade','引擎升级　'+data.level+' / 3',data.level===3?'已满级':'$ '+(600+400*data.level)):'<p>驾驶彗星 GT 初始车辆来此升级引擎。</p>')+'<p id="feedback">车漆免费更换，初始车辆的改装会自动保存。</p>'+btn('back','驶出车库','Esc',true)
- for(let b of panel.querySelectorAll('.swatch'))b.onclick=()=>{car.paint.color.set(car.color=paints[+b.dataset.i]);if(car===home)data.paint=+b.dataset.i;save();garage()}
- function pay(n,f){if(data.cash<n){$('feedback').textContent='余额不足';return}data.cash-=n;f();save();tone(550,.18);garage()}
- bind({back,fix:()=>{if(car.hp===100&&car.boost>=99)return;pay(80,()=>{car.hp=car.boost=100})}})
- if(car===home)$('upgrade').onclick=()=>{if(data.level<3)pay(600+400*data.level,()=>data.level++)}
+ bind({boating:boatRoute,photos:album,back,hospitalRoute:()=>{waypoint={...clinic,medical:true};screen('play')},route:()=>{waypoint=null;screen('play')},groute:()=>{waypoint=garages.slice().sort((a,b)=>dist(a,player)-dist(b,player))[0];screen('play')}})
 }
 function contacts(){
  before=mode;screen('contacts')
@@ -1208,7 +1376,7 @@ const powers=[
  ['霰弹枪',0xff9860,6,.81,5,'范围伤害',1.84]
 ]
 const arena=group(),sat=group(arena),bots=[],rays=[],rings=[]
-let equipped=-1,runGame=null,ammo=[12,30,6],reloading=0,skillCD=0,aimAt=null,markAt=V(),ringPtr=0,rayPtr=0,fireFlash=0
+let equipped=-1,runGame=null,ammo=[12,30,6],reloading=0,skillCD=0,hitTime=0,ringPtr=0,rayPtr=0,fireFlash=0
 const loadout=powers.map(([label,col],i)=>{
  let skin=group(sat),len=[.4,.89,1.086][i]
  box(skin,0x202239,0,0,0,.126,.156,len)
@@ -1258,7 +1426,7 @@ function zap(pos,c,size){
 }
 function equip(i){
  if(i>=0&&!runGame&&!owned('p'+i)){toast('尚未解锁 · P 打开商店，G 可试用');return}
- resetPointer();equipped=i;reloading=0;keys.Fire=false;keys.KeyK=false
+ if(equipped<0||i<0)resetPointer();hitTime=0;equipped=i;reloading=0;keys.Fire=false;keys.KeyK=false
  if(i<0){arena.visible=false;keys.Fire=false;return}
  let p=powers[i];loadout.forEach((o,j)=>o.visible=i===j);satGlow.position.z=-[.26,.5,.59][i]
  toast(p[0]+'　/　'+p[5]+(runGame?'':'　·　G 开启挑战'),1.2);tone(486+110*i,.13)
@@ -1291,14 +1459,19 @@ function firePower(){
  if(ammo[equipped]<=0){reloadGame();return}
  if(!runGame)disturbance(player,!clash&&!zoneNear)
  ammo[equipped]--;skillCD=cd;fireFlash=.094
- if(!runGame&&zoneNear&&!clash&&!mission&&!job&&!citizenTargets().length)startClash(zoneNear)
- let list=runGame?bots.filter(b=>b.hp>0):selectRivals(),primary=list.includes(aimAt)?aimAt:list[0],pos=primary?primary.root.position.clone():playerPoint()
- if(primary?.active||primary?.civil)pos.y+=1.29
+ let list=underCursor(),primary=list[0]
+ if(primary?.active&&!clash&&!mission&&!job&&zoneNear)startClash(zoneNear)
+ let pos=playerPoint(primary)
  if(equipped===2){for(let i=0;i<6;i++)zap(pos.clone().add(V(rand(-2,2),rand(-1,1),0)),0xffd49b,.023)}
- let targets=equipped===2?list.filter(b=>pos.distanceTo(b.root.position)<5):[primary].filter(Boolean)
+ let targets=primary?[primary]:[]
+ if(primary&&equipped===2){
+ let area=runGame?bots:[...rivals,...citizens]
+ for(let h of area)if(h!==primary&&h.hp>0&&h.root.visible&&(runGame||((h.active||h.civil)&&unobstructed(player,h)))&&primary.root.position.distanceTo(h.root.position)<3)targets.push(h)
+ }
+ if(primary)hitTime=.14
  if(!targets.length){zap(pos,c,.083);burstAt(pos,c,1.5)}
  for(let b of targets){
- let point=b.root.position.clone();if(b.active||b.civil)point.y+=1.28;zap(point,c,equipped===0?.069:.143);burstAt(point,c,.75)
+ let point=b===primary?pos:b.root.position.clone();if(b===primary)zap(pos,c,equipped===0?.069:.143);burstAt(point,c,.75)
  if(b.civil){citizenEvent(b,damage);continue}
  if(b.active){rivalHit(b,damage);continue}
  b.hp=max(0,b.hp-damage);b.hit=.14
@@ -1309,10 +1482,14 @@ function firePower(){
  }}
  shotSound()
 }
-function playerPoint(){let a=camYaw+(car?orbit:0);return V(player.x+sin(a)*22,player.y+3,player.z-cos(a)*22)}
+function playerPoint(target){
+ let pt=cursor(),ray=V(pt.x,pt.y,.5).unproject(camera).sub(camera.position).normalize()
+ let distance=target?camera.position.distanceTo(target.root.position):42
+ return camera.position.clone().addScaledVector(ray,distance)
+}
 function arcadeFrame(dt){
  arena.visible=mode==='play'&&equipped>=0
- $('arsenal').hidden=!arena.visible;$('challenge').hidden=!arena.visible||!runGame
+ $('game').style.cursor=arena.visible?'none':'';$('arsenal').hidden=!arena.visible;$('challenge').hidden=!arena.visible||!runGame
  if(!arena.visible){$('focus').hidden=true;return}
  let p=powers[equipped],a=camYaw+(car?orbit:0),v=player,sa=sin(a),ca=cos(a)
  let offset=car?1.24:.326,fwd=car?.35:.75
@@ -1322,12 +1499,12 @@ function arcadeFrame(dt){
  if(!car){hero.root.rotation.y=-a;hero.limbs[1].arm.rotation.x=1.326;hero.limbs[1].arm.rotation.z=0}
  skillCD-=dt;fireFlash=max(0,fireFlash-dt)
  if(reloading>0&&(reloading-=dt)<=0){ammo[equipped]=p[2];tone(390,.093,.18,'triangle')}
- let g=runGame;aimAt=selectRivals()[0]||null
+ let g=runGame;hitTime=max(0,hitTime-dt)
  if(g){
  g.time-=dt;g.streak-=dt
  if(g.time<=0){endGame(true);return}
  if(!bots.some(b=>b.hp>0)){g.wait+=dt;if(g.wait>.76)newWave()}
- let best=Infinity
+
  for(let b of bots)if(b.hp){
  let m=b.index,depth=11+(m%3)*4+sin(b.phase+elapsed*.87)*2,lateral=sin(b.phase+elapsed*.64)*min(7,2.7+g.wave*.57)+((m%3)-1)*2.4
  let x=v.x+sa*depth+ca*lateral,z=v.z-ca*depth+sa*lateral
@@ -1337,24 +1514,22 @@ function arcadeFrame(dt){
  b.rotor.rotation.set(.44*sin(b.phase+elapsed),elapsed*2.8,.35)
  b.hit=max(0,b.hit-dt);b.core.material=glow(b.hit?0xfffee2:0xff3178);b.core.rotation.y=elapsed*2
  b.root.scale.setScalar(b.hit?.79:1)
- let d=abs(lateral)+depth*.08
- if(d<best){aimAt=b;best=d}
+
+
  }
  $('challenge').innerHTML='霓虹入侵　 <span>'+Math.ceil(g.time)+' s</span>　 ·　 第 '+g.wave+' 波　 ·　 '+g.score+' 分'+(g.streak>0?'　×'+g.combo:'')
  }
  if(held('KeyK')||held('Fire')&&equipped===1)firePower()
  for(let o of rays)if(o.visible){o.material.opacity-=dt*6.7;if(o.material.opacity<=0)o.visible=false}
  for(let o of rings)if(o.visible){let q=o.userData;q.t+=dt*2.73;o.material.opacity=1-q.t;o.scale.setScalar(.14+q.radius*q.t);if(q.t>=1)o.visible=false}
- let pos=aimAt?.root.position||playerPoint()
- markAt.copy(pos);if(aimAt?.active||aimAt?.civil)markAt.y+=1.28;markAt.project(camera)
- let focus=$('focus');focus.hidden=markAt.z>1||abs(markAt.x)>.98||abs(markAt.y)>.97
- focus.style.left=(1+markAt.x)*50+'%';focus.style.top=(1-markAt.y)*50+'%'
- focus.className=aimAt?'locked':''
- $('enemyHP').style.width=(aimAt?100*aimAt.hp/aimAt.max:0)+'%'
+ let pt=cursor(),hover=underCursor()[0],focus=$('focus')
+ focus.hidden=false;focus.style.left=(1+pt.x)*50+'%';focus.style.top=(1-pt.y)*50+'%'
+ focus.className=hitTime?'impact':hover?'over':''
+ $('enemyHP').style.width=(hover?100*hover.hp/hover.max:0)+'%'
  let color='#'+p[1].toString(16).padStart(6,'0')
  $('power').textContent=(equipped+1)+'  /  '+p[0]+'　'+(reloading>0?'换弹中':pad(ammo[equipped])+' / '+p[2])
  $('charge').style.width=(reloading>0?100*(1-reloading/p[6]):ammo[equipped]*100/p[2])+'%';$('charge').style.background=color;$('power').style.color=color
- $('howto').textContent=g?'左键 / K 射击　 R 换弹　 G 退出':'左键 / K 射击　 R 换弹　 0 收起'
+ $('howto').textContent=g?'左键 / K 射击　 R 换弹　 G 退出':'鼠标瞄准　左键 / K　 R 换弹　 0 收起'
 }
 addEventListener('pointerdown',e=>{if(mode==='play'&&e.button===0&&equipped>=0){keys.Fire=true;firePower()}})
 addEventListener('pointerup',e=>{if(e.button===0)keys.Fire=false})
@@ -1445,7 +1620,7 @@ function startClash(z){
 function endClash(win,why){
  if(op)return finishOp(false,why)
  if(!clash)return
- let z=clash.z;clash=null;zoneActors=null;clearRivals();aimAt=null
+ let z=clash.z;clash=null;zoneActors=null;clearRivals()
  if(win){z.safe=90;data.districts[z.id]++;data.cash+=z.reward;save();fanfare();toast(z.name+'恢复平静　+ '+dollars(z.reward),4)}
  else{z.safe=10;toast(why||'已退出街区冲突',3)}
 }
@@ -1455,18 +1630,6 @@ function unobstructed(from,to){
  return true
 }
 function activeRivals(){return !!clash}
-function selectRivals(){
- if(!activeRivals()&&(!zoneActors||runGame))return runGame?[]:citizenTargets()
- let targets=[]
- for(let h of rivals)if(h.active&&dist(player,h)<(activeRivals()?39:29)&&unobstructed(player,h)){
- tagVec.set(h.x,1.26,h.z).project(camera)
- if(tagVec.z<1&&tagVec.z>0&&abs(tagVec.x)<.95&&abs(tagVec.y)<.92){
- h.rank=abs(tagVec.x)*1.8+abs(tagVec.y)*.7+dist(player,h)*.005;targets.push(h)
- }}
- let civ=citizenTargets()
- if(pointerAim.valid&&keys.Fire&&civ.length)return civ
- return targets.length?targets.sort((a,b)=>a.rank-b.rank):civ
-}
 function rivalHit(h,damage){
  if(!h.active)return
  h.hp=max(0,h.hp-damage);h.hit=.17;h.stun=.24
@@ -1642,7 +1805,7 @@ function carContact(h){
  for(let v of cars){
  if(v.mode==='off'||v.y>1.18||abs(v.v)<4||abs(h.x-v.x)>3||abs(h.z-v.z)>3)continue
  let dx=h.x-v.x,dz=h.z-v.z
- if(abs(dx*cos(v.a)+dz*sin(v.a))>1.26||abs(dx*sin(v.a)-dz*cos(v.a))>2.42)continue
+ if(!carBoxes(v).some(b=>circleBox(h.x,h.z,.22,b)))continue
  h.bump=.94
  let dmg=abs(v.v)>9?30:3
  if(h.civil)citizenEvent(h,dmg,v===car)
@@ -1654,23 +1817,52 @@ function carContact(h){
  return
  }
 }
-function citizenTargets(){
- let list=[],pt=pointerAim.valid&&!held('KeyK')?pointerAim:{x:0,y:0}
- for(let h of (op?.i===2&&op.stage!=='escape'?[...citizens,reporter]:citizens))if(h.root.visible&&h.hp>0&&dist(h,player)<35){
- if(h===reporter&&(!pointerAim.valid||held("KeyK")))continue
- let q=tagVec.set(h.x,1.18,h.z).project(camera)
- if(q.z<=0||q.z>=1||abs(q.x)>.99||abs(q.y)>.99)continue
- let r=hypot((pt.x-q.x)*camera.aspect,pt.y-q.y),radius=clamp(1.38/max(1,dist(player,h)),.075,.22)
- if(r<radius&&unobstructed(player,h)){h.rank=r;list.push(h)}
- }
- return list.sort((a,b)=>a.rank-b.rank)
-}
+data.tolerance??=1
+const cursor=()=>pointerAim.valid?pointerAim:{x:0,y:0}
 function pointInput(e){
+ if(mode!=='play'||equipped<0)return
+ if(e.buttons&2){resetPointer();return}
  pointerAim.x=e.clientX/innerWidth*2-1;pointerAim.y=1-e.clientY/innerHeight*2;pointerAim.valid=true
 }
 addEventListener('pointermove',pointInput)
 addEventListener('pointerdown',pointInput,true)
 function resetPointer(){pointerAim.valid=false}
+function underCursor(){
+ const pt=cursor(),pad=[5,12,19][data.tolerance]*clamp(innerHeight/720,.85,1.6)
+ let hits=[]
+ function check(h,q,r,vertical){
+ let p=q.clone().project(camera)
+ if(p.z<0||p.z>1||abs(p.x)>1.05||abs(p.y)>1.08)return
+ let depth=-q.clone().applyMatrix4(camera.matrixWorldInverse).z
+ let px=innerHeight/(2*Math.tan(rad(camera.fov*.5))*depth)
+ let dx=abs(p.x-pt.x)*innerWidth*.5,dy=max(0,abs(p.y-pt.y)*innerHeight*.5-vertical*px)
+ let gap=hypot(dx,dy)-r*px
+ if(gap>pad)return
+ for(let v of cars){
+ if(v===car||!v.root.visible||v.mode==='off')continue
+ let dx=q.x-camera.position.x,dz=q.z-camera.position.z
+ let t=((v.x-camera.position.x)*dx+(v.z-camera.position.z)*dz)/(dx*dx+dz*dz||1)
+ if(t<=0||t>=1)continue
+ let yy=lerp(camera.position.y,q.y,t)-v.y
+ if(yy<.16||yy>[1.26,1.51,1.86,1.26][v.type])continue
+ let x=camera.position.x+t*dx-v.x,z=camera.position.z+t*dz-v.z
+ if(abs(x*cos(v.a)+z*sin(v.a))<.92&&abs(z*cos(v.a)-x*sin(v.a))<1.97)return
+ }
+ hits.push({h,depth,gap})
+ }
+ if(runGame){
+ for(let b of bots)if(b.hp>0&&b.root.visible)check(b,b.root.position,.91,.1)
+ }else{
+ let items=[...citizens,...rivals]
+ if(op?.i===2&&op.stage!=='escape')items.push(reporter)
+ for(let h of items){
+ if(!(h.civil||h.active)||!h.root.visible||h.hp<=0||dist(h,player)>39)continue
+ if(!unobstructed(player,h)||!unobstructed(camera.position,h))continue
+ check(h,V(h.x,h.root.position.y+1,h.z),.39,.61)
+ }}
+ hits.sort((a,b)=>max(0,a.gap)-max(0,b.gap)||a.depth-b.depth)
+ return hits.map(o=>o.h)
+}
 
 
 const operations=[
@@ -1694,7 +1886,7 @@ function opsBoard(){
  operations.forEach((_,i)=>$('op'+i).onclick=()=>deploy(i))
 }
 function deploy(i){
- if(mission||job||clash||runGame||heat){screen('play');toast('请先结束当前活动或脱离追逐');return}
+ if(isWet()||mission||job||clash||runGame||heat){screen('play');toast('请先结束当前活动或脱离追逐');return}
  let z=zones[i],m=operations[i];zoneActors=z;z.safe=0;z.owner=-1;z.regroup=0
  Object.assign(reporter,{hp:6,max:6,civil:true,down:0,bump:0})
  op={i,z,m,hp:100,time:m.limit,wave:0,stage:'fight',at:{x:z.x,z:z.z},brief:'',progress:0}
@@ -1783,27 +1975,31 @@ const products=[
  [['vest','街区防护',125,'防护值补至 60，抵消后续伤害'],['med','医疗补给',75,'恢复至 100 生命值'],['care','道路救援',95,'当前车辆耐久和氮气补满']]
 ]
 function deliverCar(i){
- if(clash||heat||job||mission||runGame||abs(car?.v||0)>2)return false
+ if(!mainland(player.x,player.z)||clash||heat||job||mission||runGame||abs(car?.v||0)>2)return false
  let a=camYaw,where=null
  for(let k=0;k<16;k++){
  let x=player.x+sin(a+k*PI/8)*5,z=player.z-cos(a+k*PI/8)*5
  if(!collider(x,z,2.3)&&cars.every(c=>c.mode==='off'||dist({x,z},c)>4.4)){where={x,z};break}}
  if(!where)return false
  if(car)car.mode='park'
- let v=garageCars[i]??=spawn(i,paints[[0,2,1,3][i]],where.x,where.z,a)
+ let v=garageCars[i]??=spawn(i,paints[data.tuning[i].paint],where.x,where.z,a)
  Object.assign(v,where,{a,mode:'player',v:0,y:0,vy:0,side:0,steer:0})
- car=player=v;hero.root.visible=false;near=null;orbit=0;syncCar(v,0);return true
+ v.paint.color.set(v.color=paints[data.tuning[i].paint]);car=player=v;hero.root.visible=false;near=null;orbit=0;syncCar(v,0);return true
 }
 function shop(note=''){
- screen('store')
+ screen('store');if(category===1)panel.className='wide dealer'
  panel.innerHTML='<h2>湾岸商店<small>'+dollars(data.cash)+'</small></h2><div class="tabs">'+['武器','车辆','服装','补给'].map((s,i)=>'<button id="cat'+i+'" class="'+(category===i?'primary':'')+'">'+s+'</button>').join('')+'</div><div id="shelf"></div><p id="receipt" role="status"></p>'+btn('back','离开商店','P',true)
- $('receipt').textContent=note||['永久解锁，G 挑战可免费体验全部装备。','购车后可免费召回，需在空旷处停稳并结束委托和追逐。','更换步行角色的外套，退出后自动保存。','当前防护 '+data.armor+' / 60　·　补给即时生效。'][category]
+ $('receipt').textContent=note||['永久解锁，G 挑战可免费体验全部装备。','列出当前改装数据。购车后可免费召回，前往紫色 G 改装。','更换步行角色的外套，退出后自动保存。','当前防护 '+data.armor+' / 60　·　补给即时生效。'][category]
  for(let i=0;i<products.length;i++)$('cat'+i).onclick=()=>{category=i;shop()}
  products[category].forEach(([id,name,price,detail],i)=>{
  let active=category===0?equipped===i:category===1?car===garageCars[i]:category===2?data.skin===i:id==='vest'?data.armor>=60:id==='med'?data.life>=100:!car||car.hp>=100&&car.boost>=99
  let label=active?(category===3?(id==='care'&&!car?'需上车':'已满'):'使用中'):owned(id)?['装备','召回','穿上'][category]:dollars(price)
  let b=document.createElement('button');b.id='buy'+i;b.className='venue';b.disabled=active
  b.innerHTML='<span class="icon" style="background:#'+hex((category===2?clothes[i]:category===0?powers[i][1]:paints[i])).getHexString()+'"></span><div><strong>'+name+'</strong><small>'+detail+'</small></div><b>'+label+'</b>'
+ if(category===1){
+ b.classList.add('vehicleRow')
+ b.innerHTML='<div><strong>'+name+'</strong><small>'+specs[i].trait+'</small></div>'+statGrid(i)+'<b>'+label+'</b>'
+ }
  $('shelf').appendChild(b)
  b.onclick=()=>{
  let pay=owned(id)?0:price
@@ -1892,12 +2088,13 @@ function heal(){
  if(data.cash<40)return toast('资金不足，离开危险后可自然恢复至 60')
  data.cash-=40;data.life=100;save();toast('星光医院　·　恢复至 100　− $40');tone(620,.3)
 }
-function harm(amount){
- if(grace>0||runGame||amount<=0||mode!=='play')return
- let block=min(data.armor,amount);data.armor-=block;amount-=block
+function harm(amount,fall=false){
+ if((!fall&&(grace>0||runGame))||amount<=0||mode!=='play')return
+ let block=fall?0:min(data.armor,amount);data.armor-=block;amount-=block
  data.life=max(0,data.life-amount);hitFlash=.36;recovery=9;grace=.45
  if(data.life>0)return
- let fee=min(150,data.cash)
+ resetSwimmer();let fee=min(150,data.cash)
+ if(runGame)endGame(false)
  if(op)finishOp(false,'已送医');else if(clash)endClash(false)
  mission=job=waypoint=null
  if(car){car.v=car.side=0;car.mode='park';car=null}
@@ -1916,6 +2113,695 @@ function lifeStep(dt){
  if(!car&&grace<=0&&hero.y<.95){
  for(let v of cars)if(v.mode!=='off'&&abs(v.v)>6&&dist(v,hero)<1.73){harm(20);grace=max(grace,1.8);break}
  }
+}
+
+const sights=[
+ ['南岬灯塔','海浪下的条纹塔',312,242,348,12,303,31],
+ ['海湾之眼','摩天轮与天际线',304,-63,302,20,-112,54],
+ ['回声舞台','公园深处的灯牌',111,-97,110,4.2,-111,55],
+ ['西港巨臂','码头的橙色起重机',-276,71,-320,16,40,48]
+].map(([name,note,x,z,tx,ty,tz,fov],id)=>{
+ let flag=markerArt(group(scene,x,0,z),0xffb668,2.6)
+ flag.pin.visible=false
+ let board=sign(flag.p,'PHOTO   /   0'+(id+1),0,2.7,0,3.1,.72,0,'#ffda86')
+ board.material.side=T.DoubleSide
+ return {name,note,x,z,tx,ty,tz,fov,id,flag,board}
+})
+data.album??={}
+let lens=null
+const photoFree=()=>!race&&!mission&&!job&&!runGame&&!clash&&!heat&&!op&&!pendingAlarm
+function sightNear(){return sights.find(s=>dist(s,player)<4.6)}
+function photoHUD(){
+ for(let s of sights){
+ s.flag.p.visible=!race&&mode==='play'&&dist(s,player)<125&&!clash&&!runGame
+ s.board.quaternion.copy(camera.quaternion)
+ s.flag.m.color.set(data.album[s.id]?0x6affdf:0xffbf61)
+ }
+ if(mode!=='play'||!photoFree())return
+ const s=sightNear()
+ if(s)$('hint').textContent=car?'F　下车拍照 · '+s.name:'E　取景 · '+s.name+(data.album[s.id]?'　✓':'　+$180')
+}
+function album(){
+ if(mode==='album')return back()
+ if(!['play','pause','map'].includes(mode))return
+ if(mode!=='map')before=mode
+ screen('album');panel.className='wide'
+ panel.innerHTML='<h2>海湾摄影册<small>POSTCARDS　/　'+Object.keys(data.album).length+' OF 4</small></h2><p>选择地点导航，到橙色标记处下车，按 E 取景。首次拍摄每处 $180，集齐另得 $800。重拍会替换旧照片。</p><div class="prints">'+sights.map(s=>{
+ let pic=data.album[s.id]
+ return '<article><div class="print" id="pic'+s.id+'"><b>0'+(s.id+1)+'</b></div><h3>'+s.name+'</h3><small>'+s.note+'</small>'+btn('loc'+s.id,'导航',round(dist(s,player))+' m')+(pic?'<a id="down'+s.id+'" download="SunsetBay-0'+(s.id+1)+'.jpg">保存照片 ↓</a>':'<small>等待拍摄</small>')+'</article>'
+ }).join('')+'</div>'+btn('back','返回','L',true)
+ for(let s of sights){
+ let pic=data.album[s.id]
+ if(typeof pic==='string'&&pic.startsWith('data:image/jpeg;base64,')){
+ let im=new Image();im.src=pic;$('pic'+s.id).replaceChildren(im);$('down'+s.id).href=pic
+ }
+ $('loc'+s.id).onclick=()=>{if(!photoFree()){toast('请先结束当前行动或追逐');screen('play');return}
+ waypoint={name:'取景 · '+s.name,x:s.x,z:s.z,photo:true};screen('play')}
+ }
+ bind({back})
+}
+function enterLens(s){
+ lens={s,yaw:.21,pitch:-.07,fov:s.fov,oldFov:camera.fov}
+ screen('lens');$('overlay').classList.add('viewfinder');hero.root.visible=false
+ panel.innerHTML='<div class="filmhead">SB　/　0'+(s.id+1)+'　　 '+s.name+'　　 <span id="mm"></span></div><div class="sightbox"></div><div class="filmfoot"><b id="expose"></b><br>WASD 或拖动构图　 滚轮变焦　 Q 对正　 E 拍照　 Esc 离开</div>'
+ photoView(0)
+}
+function leaveLens(){
+ camera.fov=lens.oldFov;lens=null;hero.root.visible=true
+ $('overlay').classList.remove('viewfinder');before='play';follow(0);screen('play')
+}
+function photoView(dt){
+ let l=lens,s=l.s
+ l.yaw=clamp(l.yaw+(+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'))*dt*.74,-1,1)
+ l.pitch=clamp(l.pitch+(+held('KeyW','ArrowUp')-held('KeyS','ArrowDown'))*dt*.54,-.6,.6)
+ let a=atan2(s.tx-hero.x,hero.z-s.tz)+l.yaw,p=atan2(s.ty-2.45,hypot(s.tx-hero.x,s.tz-hero.z))+l.pitch
+ camera.position.set(hero.x,2.45,hero.z)
+ camera.lookAt(hero.x+sin(a)*cos(p),2.45+sin(p),hero.z-cos(a)*cos(p))
+ camera.fov=l.fov;camera.updateProjectionMatrix();camera.updateMatrixWorld()
+ let screenPt=V(s.tx,s.ty,s.tz).project(camera)
+ l.good=abs(screenPt.x)<.32&&abs(screenPt.y)<.37
+ $('mm').textContent=round(18/Math.tan(rad(l.fov/2)))+' mm'
+ $('expose').textContent=l.good?'构图就绪　·　E 拍摄':(screenPt.x<-.32?'向左转　':screenPt.x>.32?'向右转　':'')+(screenPt.y>.37?'向上抬　':screenPt.y<-.37?'向下压　':'')+'·　将地标移到中心'
+ panel.classList.toggle('ready',l.good)
+}
+function snapPhoto(){
+ photoView(0)
+ if(!lens.good)return
+ let id=lens.s.id,first=!data.album[id]
+ renderer.render(scene,camera)
+ let snap=canvas(840,525,(ctx,w,h)=>{
+ let src=$('game'),scale=Math.min(w/src.width,h/src.height)
+ ctx.fillStyle='#18152e';ctx.fillRect(0,0,w,h)
+ ctx.drawImage(src,(w-src.width*scale)/2,(h-src.height*scale)/2,src.width*scale,src.height*scale)
+ ctx.fillStyle='#11132abb';ctx.fillRect(0,h-46,w,46)
+ ctx.font='bold 18px Arial,Microsoft YaHei';ctx.fillStyle='#ffdb86';ctx.fillText('SUNSET BAY   /   1987      +      '+lens.s.name,24,h-16)
+ ctx.textAlign='right';ctx.fillStyle='#fff';ctx.fillText(pad(hour)+':'+pad((hour%1)*60)+'     0'+(id+1)+' / 04',w-24,h-16)
+ })
+ data.album[id]=snap.toDataURL('image/jpeg',.86)
+ let bonus=first?(Object.keys(data.album).length===4?980:180):0
+ data.cash+=bonus
+ let saved=true;try{localStorage.setItem(saveKey,JSON.stringify(data))}catch{saved=false}
+ leaveLens();fanfare();toast((saved?'已收录':'仅本次游戏保存')+'　'+Object.keys(data.album).length+' / 4　'+(bonus?' + $'+bonus:'已重拍')+'　按 L 查看相册',4)
+}
+function lensKey(k){
+ if(k==='Escape')leaveLens()
+ else if(k==='KeyQ')Object.assign(lens,{pitch:0,yaw:0,fov:lens.s.fov})
+ else if(k==='KeyE'||k==='Enter')snapPhoto()
+ else keys[k]=true
+}
+addEventListener('wheel',e=>{if(lens)lens.fov=clamp(lens.fov+Math.sign(e.deltaY)*3,20,74)})
+addEventListener('pointermove',e=>{if(lens&&e.buttons){lens.yaw+=e.movementX*.003;lens.pitch-=e.movementY*.003}})
+
+data.arrests??=0;data.parole??=false
+const prison={x:-44,z:-10.7,name:'海湾监狱'}
+const gate=group(scene,prison.x,0,-15.3)
+function grating(parent,x,y,z,w,h){
+ const g=group(parent,x,y,z)
+ for(let i=0;i<=Math.ceil(w/.36);i++)box(g,0x26334b,-w/2+i*w/Math.ceil(w/.36),0,0,.063,h,.085)
+ for(let f of [-1,0,1])box(g,0x192337,0,f*h*.45,0,w,.095,.127)
+ return g
+}
+box(gate,0x39466a,0,2,-.7,8.5,4,1.4)
+box(gate,0x131933,0,1.7,.17,4.2,3.4,.3)
+grating(gate,0,1.73,.4,4.2,3.38)
+for(let s of [-1,1]){
+ box(gate,0x707997,s*3,2,.28,1.52,4,.89)
+ box(gate,glow(0x85f9ff),s*3,3,.76,.22,1.52,.08)
+}
+box(gate,0x1e2547,0,4.1,.31,8.4,1.42,1.45)
+sign(gate,'BAY   PRISON',0,4.08,1.06,7,1.18,0,'#ffd998')
+block(-44,-16,8.5,1.4,4)
+block(-44,-14.9,4.2,.127,3.38)
+for(let s of [-1,1])block(-44+s*3,-15.02,1.52,.89,4)
+const jail=group(scene,665,6,0),lot=group(jail),cell=group(jail)
+jail.visible=false
+box(jail,0x434460,0,-.16,0,42,.32,34)
+box(jail,0x50617b,0,5,-4.4,35,12,.5)
+for(let i=-7;i<=7;i++){
+ box(jail,0x20263c,i*2,2.5,-4.07,.08,6,.15)
+ box(jail,0x202942,i*2+1,3.4,-4.08,1.66,1.36,.18)
+ grating(jail,i*2+1,3.4,-3.96,1.63,1.33)
+}
+box(jail,0x172645,0,.54,-4,35,1.08,.33)
+sign(lot,'SUNSET   BAY     /     STATE   PRISON',.75,2.18,-3.81,8.7,.9,0,'#ffd897')
+for(let i=-3;i<=3;i++)box(lot,0xfed490,i*3,.01,-1,.1,.016,5)
+const van=makeCar(1,0xf9f9ff,true);lot.add(van.root)
+Object.assign(van,{x:-1.28,z:-1.94,a:-1.88});van.root.visible=true
+const officers=[human(false,4),human(false,1)]
+for(let h of officers){
+ lot.add(h.root)
+ box(h.g,0x1e3150,0,1.18,0,.496,.61,.381)
+ box(h.g,0xffc36c,-.132,1.31,-.208,.078,.1,.025)
+ box(h.g,0x151c32,0,.92,0,.506,.088,.411)
+ box(h.g,0x1f3151,0,1.89,0,.41,.144,.389)
+ box(h.g,0x161c32,0,1.84,-.188,.405,.052,.235)
+ for(let {arm} of h.limbs)box(arm,0x203850,0,-.098,0,.209,.307,.26)
+}
+const bars=grating(cell,0,1.94,1,10,3.98)
+for(let i=-3;i<=3;i++)box(cell,0x566480,0,.01,i,.034,.012,1)
+box(cell,0x171b36,-2.8,.49,-1,1.73,.72,4.52)
+box(cell,0x9da6b9,-2.8,.895,-1,1.68,.18,4.3)
+box(cell,0xffead9,-2.8,1,-2.55,1.48,.26,.8)
+box(cell,0x23283c,2.9,1.85,-1.32,.39,4,5)
+sign(cell,'SB    /    07',0,2.13,-3.79,2.5,.81,0,'#ffb466')
+let sentence=null
+function arrest(){
+ if(sentence)return
+ resetSwimmer();data.arrests++;data.booked={hour,stars:heat}
+ if(runGame)endGame(false)
+ if(clash)endClash(false)
+ mission=job=waypoint=null
+ if(car){car.v=car.side=0;car.mode='park';car=null}
+ player=hero;clearHeat();panic=pendingAlarm=null;near=talkNear=null
+ equip(-1);drift=airTime=0;impact=0;keys.Fire=false
+ save();beginSentence(false)
+}
+function beginSentence(resume){
+ sentence={t:resume?4.95:0,serve:0,stage:'film'}
+ jail.visible=true;jail.add(hero.root);hero.root.visible=true
+ screen('arrest');$('overlay').classList.add('booking')
+ panel.innerHTML='<div class="caseNo">SB　 /　'+String(data.arrests).padStart(4,'0')+'　　　 '+'★'.repeat(data.booked.stars)+'</div><div id="filmTitle">被捕</div><div id="filmSub">海湾监狱　 /　 押送中</div>'
+ if(!resume){tone(280,.5,.18);tone(175,.75,.22,'triangle',.38)}
+}
+function prisonChoices(){
+ sentence.stage='choice';screen('prison');panel.className='verdict'
+ panel.innerHTML='<small class="teal">SUNSET BAY　 /　 STATE PRISON</small><h2>海湾监狱</h2><p>入狱第 '+data.arrests+' 次　·　随身现金 '+dollars(data.cash)+'<br>当前委托已中止。选择一种出狱方式。</p>'+[['保释出狱',200,'保留当前生命，下次追逐增派 1 辆巡逻车，最多 3 辆。'],['贿赂狱方',500,'恢复满生命，保留防护，不增加下次警力。'],['服刑 6 小时',0,'等待 8 秒，推进游戏时间，不花钱也不增加警力。']].map(([name,cost,n],i)=>'<button class="option" id="opt'+i+'" '+(data.cash<cost?'disabled':'')+'><strong>'+(i+1)+'　'+name+'</strong><b>'+(cost?dollars(cost):'免费')+'</b><small>'+n+(data.cash<cost?'　余额不足':'')+'</small></button>').join('')
+ for(let i=0;i<3;i++)$('opt'+i).onclick=()=>chooseRelease(i)
+ tone(95,.4,.35,'triangle')
+}
+function chooseRelease(i){
+ if(sentence?.stage!=='choice'||data.cash<[200,500,0][i])return
+ if(i===2){
+ sentence.stage='serve';sentence.serve=8
+ panel.innerHTML='<small class="teal">CELL　07</small><h2>服刑中</h2><p id="jtime"></p><progress id="jbar" max="8" value="0"></progress>'
+ }else release(i)
+}
+function release(i){
+ let cost=[200,500,0][i]
+ data.cash-=cost;data.parole=i===0
+ if(i===1)data.life=100
+ hour=(data.booked.hour+(i===2?6:0))%24
+ delete data.booked;sentence=null;save()
+ $('overlay').classList.remove('booking')
+ scene.add(hero.root);jail.visible=false
+ Object.assign(hero,{x:prison.x,z:prison.z,y:0,vy:0,a:PI})
+ hero.g.rotation.set(0,0,0);animateHuman(hero,0,0)
+ car=null;player=hero;recovery=7;grace=6;camMode=0;camYaw=PI;orbit=0;tilt=.21;showHelp=9;before='play'
+ camera.fov=61;follow(0);screen('play')
+ toast(['已保释　− $200　·　下次追逐增派警力','已出狱　− $500　·　满生命，防护保留','已刑满释放　·　6 小时后'][i]+'　/　P 可召车',5)
+}
+function prisonFrame(dt){
+ const s=sentence
+ s.t+=dt
+ let t=s.t,inside=t>=3.65
+ lot.visible=!inside;cell.visible=inside
+ const smooth=n=>{n=clamp(n);return n*n*(3-2*n)}
+ let setCam=(x,y,z,tx,ty,tz,fov)=>{
+ camera.position.set(665+x,6+y,z);camera.lookAt(665+tx,6+ty,tz)
+ camera.fov=fov;camera.updateProjectionMatrix()
+ }
+ function pose(h,x,z,a,v){
+ Object.assign(h,{x,z,a,y:0});animateHuman(h,v,dt);h.root.position.y=abs(sin(h.phase))*v*.018
+ }
+ if(!inside){
+ syncCar(van,dt)
+ let u=smooth((t-1.52)/.82),move=clamp(t-2.13)*1.55+max(0,t-3.13)*1.55,f=smooth((t-.17)/.72)*(1-u)
+ pose(hero,move,.34,PI-u*PI/2,move?1.68:0)
+ hero.g.rotation.x=-.08-.16*u
+ for(let {arm,s} of hero.limbs){arm.rotation.x=.14+f*2.63-u*.83;arm.rotation.z=s*(.15+f*.43-u*.39)}
+ for(let [i,h] of officers.entries()){
+ let d=i?1:-1,a=smooth(t/1.62)
+ pose(h,d*(2.4-1.45*a)+move-u*.44,.03+d*u*.6,-d*PI/2*(1-u)+u*PI/2,t<1.65||move?1.6:0)
+ if(t>1.35)h.limbs[i].arm.rotation.x=.93
+ }
+ setCam(2.76-t*.46+move,1.54+t*.083,5.17-t*.33,move-.28,1.19,0,42)
+ $('filmTitle').textContent=t<2.1?'被 捕':'押 送'
+ }else{
+ let closing=smooth((t-3.65)/1.05)
+ bars.position.x=-10*(1-closing)+.17
+ pose(hero,0,0,PI,0);hero.g.rotation.x=-.12
+ setCam(.12,1.38,4.68,1.08*closing,1.14,0,36)
+ if(s.stage==='film'){
+ $('filmTitle').textContent='入 狱';$('filmSub').textContent='海湾监狱　 /　 07 号牢房'
+ if(t>=4.95)prisonChoices()
+ }else if(s.stage==='serve'){
+ s.serve=max(0,s.serve-dt)
+ let left=s.serve*6/8
+ $('jtime').textContent='剩余刑期　'+pad(left)+' 小时 '+pad(left%1*60)+' 分钟'
+ $('jbar').value=8-s.serve
+ if(!s.serve)release(2)
+ }
+ }
+}
+
+data.tuning??=specs.map((s,i)=>({engine:i?0:data.level,tires:0,nitro:0,paint:i?[0,2,1,3][i]:data.paint}))
+function performanceFor(i){
+ const m=data.tuning[i],b=specs[i]
+ return {top:b.top*(1+.09*m.engine),acc:b.acc*(1+.09*m.engine),grip:b.grip*(1+.12*m.tires),turn:b.turn*(1+.045*m.tires),brake:b.brake*(1+.1*m.tires),dirt:min(1,b.dirt+.06*m.tires),drain:31-4*m.nitro,refill:6+2*m.nitro,armor:b.armor}
+}
+function statGrid(i){
+ let s=performanceFor(i)
+ let stats=[['极速 km/h',round(s.top*3.6)],['加速 m/s²',+s.acc.toFixed(1)],['抓地系数',s.grip.toFixed(1)],['转向 °/s',round(s.turn*180/PI)],['越野保速',round(s.dirt*100)+'%'],['刹车 m/s²',+s.brake.toFixed(1)],['氮气时长',(100/s.drain).toFixed(1)+' s'],['碰撞减损',round(s.armor*100)+'%']]
+ return '<div class="statgrid">'+stats.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>'
+}
+const shopSet=group(scene,-650,6,0),turntable=group(shopSet)
+shopSet.visible=false
+let previews=[],workAngle=.74
+box(shopSet,0x292743,0,-.19,0,45,.3,45)
+for(let i=-14;i<=14;i++){
+ box(shopSet,0x585075,i,-.04,0,.015,.017,30)
+ box(shopSet,0x585075,0,-.04,i,30,.017,.015)
+}
+box(shopSet,0x202040,1,5,7.9,40,14,.45)
+for(let i=-10;i<10;i++){
+ box(shopSet,0x343756,i*2,4,7.46,1.92,10,.22)
+ box(shopSet,glow(i%2?0x79fff1:0xff519b),i*2,3.88,7.32,.072,8,.07)
+}
+box(shopSet,0x0e1028,-.4,3,6.96,7.2,1.6,.41)
+sign(shopSet,'BAY    /    CUSTOMS',-.4,3.1,6.69,6.8,1.26,PI,'#9effe5')
+for(let j of [0,1,2])cyl(shopSet,j===1?glow(0x36f7df):0x414364,0,.035+j*.041,0,3.87-j*.07,.054,96)
+let rimLight=mesh(shopSet,new T.TorusGeometry(3.49,.018,6,96),glow(0xf779ac),0,.16,0)
+rimLight.rotation.x=PI/2;turntable.position.y=.155
+let showLamp=new T.HemisphereLight(0xffeddc,0x9483ed,1.86);shopSet.add(showLamp)
+function workshopFrame(dt){
+ workAngle+=dt*.22;turntable.rotation.y=workAngle
+ camera.position.set(-650,2.71+6,-8.2)
+ camera.lookAt(-652.69,7.13,0);camera.fov=clamp(80/camera.aspect,45,68);camera.updateProjectionMatrix()
+}
+function leaveWorkshop(){
+ shopSet.visible=false;$('overlay').classList.remove('workshop')
+ camera.fov=62;follow(.016)
+}
+function garage(note=''){
+ before='play';screen('garage')
+ let i=car.type,m=data.tuning[i],s=specs[i]
+ let o=previews[i]??=makeCar(i,car.color)
+ turntable.add(o.root);shopSet.visible=true
+ for(let v of previews)if(v)v.root.visible=v===o
+ o.paint.color.set(car.color)
+ $('overlay').classList.add('workshop')
+ const upgrades=[['engine','引擎','极速与加速',600,400],['tires','轮胎','抓地、刹车、越野',350,250],['nitro','氮气','持续与恢复',420,280]]
+ panel.innerHTML='<h2>'+s.name+'<small>'+dollars(data.cash)+'</small></h2><p>'+s.trait+'　/　耐久 '+round(car.hp)+'%　/　按车型保存</p>'+statGrid(i)+'<div class="swatches">'+paints.map((p,i)=>'<button aria-label="车漆 '+(i+1)+'" class="swatch '+(car.color===p?'selected':'')+'" data-i="'+i+'" style="background:#'+p.toString(16).padStart(6,'0')+'"></button>').join('')+'</div>'+upgrades.map(([k,name,tip,c,d])=>btn("tune"+k,name+'　'+m[k]+' / 3　·　'+tip,m[k]>=3?'已满级':dollars(c+d*m[k]))).join('')+btn('fix','修复车身 · 补满氮气','$ 80')+'<p id="feedback"></p>'+btn('back','驶出车库','Esc',true)
+ $('feedback').textContent=note||'车漆免费更换，改装后自动保存。'
+ for(let b of panel.querySelectorAll('.swatch'))b.onclick=()=>{
+ m.paint=+b.dataset.i
+ if(i===0)data.paint=m.paint
+ for(let v of [car,garageCars[i]])if(v)v.paint.color.set(v.color=paints[m.paint])
+ save();garage('车漆已更新')
+ }
+ function pay(n,f,msg){if(data.cash<n){$('feedback').textContent='余额不足，还差 '+dollars(n-data.cash);return}data.cash-=n;f();save();tone(550,.18);garage(msg+'　− '+dollars(n))}
+ for(let [k,name,tip,c,d] of upgrades){
+ $("tune"+k).disabled=m[k]>=3
+ $("tune"+k).onclick=()=>{if(m[k]<3)pay(c+d*m[k],()=>{m[k]++;if(i===0)data.level=m.engine},name+'已升级')}
+ }
+ bind({back,fix:()=>{if(car.hp===100&&car.boost>=99){$('feedback').textContent='车况良好，无需修理';return}pay(80,()=>{car.hp=car.boost=100},'维修完成')}})
+}
+
+let race=null
+data.records??={}
+const course=[[267,216],[267,115],[267,8],[267,-85],[267,-174],[267,-259],[305,-256],[302,-155],[302,-65],[302,45],[302,178],[302,259],[264,265],[178,265],[176,178],[177,89],[260,88],[264,180],[264,216]].map(([x,z],i)=>({x,z,name:'计时门 '+i}))
+const sections=['滨海直线','沙地穿越','南城弯道']
+const checkpoints=[5,11,18],raceLimit=105
+let ghost=null
+const timeText=t=>t==null?'—':t.toFixed(2)+' s'
+function raceMenu(){
+ if(race)return stopRace()
+ if(mode==='rally')return back()
+ if(!['play','pause'].includes(mode))return
+ before=mode;screen('rally')
+ let eligible=car&&photoFree()
+ panel.innerHTML='<h2>潮汐杯<small>TIME TRIAL　/　01</small></h2><p>封闭赛道　·　18 道计时门　·　105 秒<br>滨海直线 → 沙地穿越 → 南城弯道。按顺序穿门，挑战同车型的个人纪录。完赛 $550，每款车首次完赛另奖 $350。</p>'+specs.map((s,i)=>'<div class="keyline">'+(car?.type===i?'▸ ':'')+s.name+'<kbd>'+timeText(data.records[i]?.time)+'</kbd></div>').join('')+'<p>'+(eligible?'驾驶 '+specs[car.type].name+' 参赛。蓝色幽灵车会重现你的最佳路线。':'请先上车并结束委托、挑战和追逐。')+'</p>'+(eligible?btn('grid','前往发车区','↗',true):'')+btn('back','返回','Y')
+ bind({back});if(eligible)$('grid').onclick=gridStart
+}
+const checkpointArch=group(),ghostMat=new T.MeshBasicMaterial({color:0x50caff,transparent:true,opacity:.22,depthWrite:false})
+checkpointArch.visible=false
+for(let s of [-1,1]){
+ box(checkpointArch,glow(0x43ffdf),s*8,3,0,.18,6,.18)
+ for(let j=0;j<3;j++)box(checkpointArch,glow(0xffd472),s*8,1+j,0,.53,.4,.5)
+}
+box(checkpointArch,glow(0x49ffda),0,6,0,16,.16,.16)
+for(let i=-15;i<=15;i++)for(let j=0;j<2;j++)box(checkpointArch,((i+j)%2)?0xf6f5ff:0x221e38,i*.5,.04,j*.5,.5,.016,.5,false)
+let gateSign=sign(checkpointArch,'TIDE   /   CUP',0,5.54,0,5.88,1.18,0,'#79ffe2')
+gateSign.material.side=T.DoubleSide
+function gridStart(){
+ let record=data.records[car.type]
+ race={time:0,count:3,index:1,splits:[],samples:[],best:record,old:race?.old||{boost:car.boost,waypoint,equipped},added:0}
+ if(record){
+ if(!ghost||ghost.type!==car.type){
+ if(ghost)scene.remove(ghost.root)
+ ghost=makeCar(car.type,0x6beaff)
+ ghost.root.traverse(o=>{if(o.isMesh)o.material=ghostMat})
+ }}
+ equip(-1);clearKeys();waypoint=null;ambientGroup(null);zoneNear=talkNear=null
+ Object.assign(car,{x:267,z:216,a:0,v:0,steer:0,side:0,y:0,vy:0,boost:100})
+ for(let c of cars)c.root.visible=c===car
+ for(let h of [...citizens,...tokens])h.root.visible=false
+ camYaw=orbit=camMode=0;tilt=.21;impact=drift=airTime=0;boostOn=skid=false
+ $('toast').classList.remove('show');msgTime=0
+ syncCar(car,0);follow(.2);before='play';screen('play');tone(370,.16)
+}
+function stopRace(keepSpeed=false){
+ if(!race)return
+ const old=race.old;race=null;waypoint=old.waypoint
+ if(ghost)ghost.root.visible=false
+ checkpointArch.visible=false;car.boost=old.boost
+ if(!keepSpeed){car.v=car.side=car.steer=0}
+ boostOn=skid=false;drift=airTime=0
+ if(old.equipped>=0)equip(old.equipped)
+ before='play';screen('play');showHelp=6
+}
+function racePause(){
+ screen('pause')
+ panel.innerHTML='<h2>潮汐杯<small>PAUSED</small></h2><p>计时已暂停。按顺序穿过拱门，撞击障碍每次加时 1 秒。<br>按 F 下车会退出比赛，车速过高会扣血。</p>'+btn('resume','继续比赛','Esc',true)+btn('retry','重新发车')+btn('quit','退出比赛','Y')
+ bind({resume:()=>screen('play'),retry:gridStart,quit:()=>stopRace()})
+}
+function raceResult(win){
+ let r=race
+ if(r.done)return
+ r.done=true;car.v=car.side=0
+ let pay=win?(r.best?550:900):0,record=win&&(!r.best||r.time<r.best.time)
+ if(win){
+ if(record)data.records[car.type]={time:r.time,splits:r.splits,samples:r.samples}
+ data.cash+=pay;save();fanfare()
+ }else tone(180,.51)
+ screen('results')
+ panel.innerHTML='<h2>'+(win?(record?'刷新纪录':'完赛'):'挑战超时')+'<small>'+specs[car.type].name+'</small></h2><p>潮汐杯　·　'+timeText(r.time)+'　·　碰撞加时 '+r.added+' s</p>'+sections.map((n,i)=>'<div class="keyline">'+n+'<kbd>'+timeText(r.splits[i])+'</kbd></div>').join('')+'<p>个人最佳　'+timeText(data.records[car.type]?.time)+'　　 本次奖金　'+dollars(pay)+'</p>'+btn('retry','再跑一场','Enter',true)+btn('quit','返回城市','Esc')
+ bind({retry:gridStart,quit:()=>stopRace()})
+}
+function raceStep(dt){
+ const r=race
+ if(r.count>0){
+ let prev=Math.ceil(r.count);r.count-=dt
+ if(prev!==Math.ceil(r.count))tone(r.count>0?380:880,.18)
+ return
+ }
+ r.time+=dt
+ if(r.time>=raceLimit)return raceResult(false)
+ drive(dt);syncCar(car,dt);if(r.time>=raceLimit)return raceResult(false)
+ while(r.samples.length<=r.time*10)r.samples.push([round(car.x*10),round(car.z*10),round(car.a*1000),round(car.y*10)])
+ let next=course[r.index]
+ if(dist(car,next)<8.2){
+ if(checkpoints.includes(r.index)){
+ let k=r.splits.length,split=r.time-r.splits.reduce((a,b)=>a+b,0);r.splits.push(split)
+ let diff=r.best?split-r.best.splits[k]:0
+ toast(sections[k]+'　'+timeText(split)+(r.best?'　'+(diff>0?'+':'')+timeText(diff):''),1.8)
+ }
+ if(++r.index===course.length){r.index--;return raceResult(true)}
+ tone(840,.16)
+ }
+}
+function raceFrame(dt){
+ if(!race)return
+ let r=race,t=course[r.index],p=course[r.index-1]
+ checkpointArch.visible=mode==='play';marker.visible=false
+ checkpointArch.position.set(t.x,0,t.z);checkpointArch.rotation.y=atan2(p.x-t.x,p.z-t.z)
+ if(ghost&&r.best){
+ let a=r.best.samples,i=floor(r.time*10),f=r.time*10-i
+ ghost.root.visible=mode==='play'&&!!a[i+1]
+ if(ghost.root.visible){
+ let v=a[i],w=a[i+1]
+ ghost.x=lerp(v[0],w[0],f)/10;ghost.z=lerp(v[1],w[1],f)/10;ghost.a=v[2]/1000+wrap((w[2]-v[2])/1000)*f;ghost.y=lerp(v[3],w[3],f)/10
+ ghost.root.visible=dist(car,ghost)>1.7;syncCar(ghost,dt)
+ }}
+ if(mode!=='play')return
+ $('tag').textContent='TIDE CUP　/　'+pad(r.index)+' · 18'
+ $('task').textContent=sections[r.splits.length]
+ $('desc').textContent='剩余 '+timeText(max(0,raceLimit-r.time))+'　+ '+r.added+' s 处罚'
+ $('count').textContent=timeText(r.time)+'　/　最佳 '+timeText(r.best?.time)
+ $('hint').textContent=r.count>0?'倒计时　'+Math.ceil(r.count):r.time<1?'出发！':'Y 退出　·　Esc 暂停 / 重试'
+ $('combo').textContent=''
+}
+
+// White Palm River, south of the city, opens into the bay on both sides.
+const seaY=-.64
+const mainland=(x,z)=>x>=-282.5&&x<=332&&abs(z)<=282.5
+const sandbar=(x,z)=>x>=-253&&x<=252&&z>=345&&z<=387
+const shores=[[-282.5,332,-282.5,282.5],[-253,252,345,387]]
+const river=(x,z)=>z>282.5&&z<345&&x>=-253&&x<=252
+const swimmersWater=(x,z)=>!mainland(x,z)&&!sandbar(x,z)
+const isWet=()=>!car&&swimmersWater(hero.x,hero.z)
+const nautical=group(),fleet=[],landmarks=[],jetty=[]
+const launches=[
+ [338,209,0,'日落海滩'],[338,38,PI,'海湾东岸'],[338,-186,0,'北岬'],
+ [180,289,-PI/2,'白棕榈河东'],[-86,289,PI/2,'白棕榈河西'],[-288,5,0,'西港'],
+ [9,-289,PI/2,'北岸'],[46,339,PI/2,'白棕榈岛']
+]
+const seaLights=[[348,303],[-276,303],[348,-307],[-276,-307]]
+const quays=[-170,-65,40,140,215].map(z=>[-355.5,-282.5,z-18,z+18])
+const riverPier=[-4,4,310,317]
+let vessel=null,swimPhase=0,strokeSpeed=0
+const inBox=(x,z,[x0,x1,z0,z1],pad=0)=>x>x0-pad&&x<x1+pad&&z>z0-pad&&z<z1+pad
+function waterBlocked(x,z,pad=0,boat=false){
+ if(x< -456+pad||x>456-pad||z< -341+pad||z>450-pad)return true
+ if(boat&&shores.some(b=>inBox(x,z,b,pad)))return true
+ if(quays.some(b=>inBox(x,z,b,pad))||inBox(x,z,riverPier,pad))return true
+ for(let [lx,lz] of seaLights)if(hypot(x-lx,z-lz)<11+pad)return true
+ return false
+}
+box(nautical,sand,-.5,-.766,366,505,1.5,42)
+box(nautical,0x71a563,-.5,.016,370,492,.064,17)
+for(let j=-236;j<247;j+=18){
+ let x=j+4*sin(j),z=368+5*cos(j)
+ cyl(nautical,0x805347,x,3.94,z,.238,8,8,.48)
+ for(let i=0;i<8;i++){
+ let leaf=mesh(nautical,leafGeo,foliage[i%4],x,7.79,z,4.8,4.8,4.8);leaf.rotation.y=i*PI/4+j
+ }
+ if(j%3)box(nautical,pastel[abs(j)%6],x,1.6,377,10,3.2,8)
+}
+for(let x of [-176,-85,93,169]){
+ box(nautical,0xffd0ab,x,2.1,376,20,4.2,7)
+ box(nautical,0xbf5a51,x,4.27,376,21,.41,8)
+ for(let i=-3;i<=3;i++)box(nautical,glow(i%2?0xfaa67d:0xffdea5),x+i*2.62,2.2,372.46,1.46,1.59,.11)
+}
+// Two navigable spans, striped concrete pier and running lights.
+box(nautical,0x4d475e,0,7.45,314,9,.65,76)
+for(let z of [280,348]){
+ box(nautical,0x756379,0,3.55,z,9,7.1,4)
+ for(let s of [-1,1])box(nautical,glow(0xf8cc72),s*4.55,4,z,.14,6.1,.2)
+ block(0,z,9,4,7.1)
+}
+box(nautical,0x938188,0,3.35,313.5,8,7.6,7)
+for(let s of [-1,1]){
+ box(nautical,glow(0xff799f),s*4.55,7.39,314,.14,.13,76)
+ for(let i=0;i<17;i++){
+ let z=278+i*4.5
+ cyl(nautical,0xeee1da,s*4.4,8.21,z,.07,1.16)
+ if(i%4===0){
+ cyl(nautical,0x173354,s*4.4,9.61,z,.11,4)
+ ball(nautical,glow(0xffe298),s*4.4,11.69,z,.33,.33,.33)
+ }}
+ beam(nautical,0xff887c,V(s*4,7.95,280),V(s*4,18,313.5),.37)
+ beam(nautical,0xff887c,V(s*4,7.95,347),V(s*4,18,313.5),.37)
+ box(nautical,0xff725e,s*4,12.43,313.5,.8,12.3,.89)
+ for(let j=0;j<4;j++)box(nautical,glow(0xffd763),s*4.02,1+j*1.5,313.5,.08,.36,7)
+ box(nautical,0xe2dbd1,s*4.4,8.76,314,.15,.12,76)
+ sign(nautical,'PALM    RIVER',s*4.63,6.46,313.5,12,1.32,s*PI/2,'#aceeff')
+}
+for(let j=-7;j<=7;j++){
+ let z=313.5+j*4
+ for(let s of [-1,1])box(nautical,0xffccad,s*4,7.88+(10-abs(j)*1.2)/2,z,.077,10-abs(j)*1.2,.077)
+}
+for(let [x,z,a,name] of launches){
+ let bank={x:clamp(x,-278,328),z:z===339?349:clamp(z,-278,278),name}
+ jetty.push(bank)
+ let p=group(scene,bank.x,0,bank.z);landmarks.push(p)
+ p.rotation.y=-a
+ for(let s of [-1,1]){
+ cyl(p,0x79494c,1,.97,1.51*s,.102,2.17)
+ cyl(p,glow(0xffce71),1,2.08,1.51*s,.139,.14)
+ }
+ let signB=sign(p,'BOAT    /    F',1,1.65,0,3.14,.81,PI/2,'#9affde')
+ sign(p,'BOAT    /    F',.94,1.65,0,3.14,.81,-PI/2,'#9affde')
+}
+batch(nautical)
+const seaColors=[0xf54055,0x0ec7ba,0xfeae39,0x8853e7]
+function speedboat(x,z,a,name,i){
+ let root=group(),body=group(root),c=seaColors[i%4],white=0xfff3d6
+ shell(body,c,[[-3.12,.14,.69,.42],[-2.59,.76,.57,.07],[-1.4,1.14,.55,-.24],[1.95,1.19,.43,-.29],[2.5,1.11,.42,-.22]])
+ shell(body,white,[[-3.13,.117,.77,.67],[-2.59,.798,.74,.55],[-1.4,1.18,.71,.52],[2.52,1.18,.61,.4]])
+ shell(body,c,[[-2.97,.1,.78,.67],[-1.53,.82,.749,.635],[2.51,.76,.674,.594]])
+ box(body,0x3d3040,0,.71,.62,1.85,.139,2.64)
+ box(body,0xa87c5b,0,.787,.64,1.76,.025,2.42)
+ for(let s of [-1,1]){
+ box(body,white,s*1.018,.799,.32,.29,.28,4.34)
+ box(body,c,s*1.017,.963,.52,.197,.063,3.84)
+ box(body,0x202138,s*.55,.24,2.65,.61,1.22,.7)
+ box(body,0x465270,s*.55,.73,2.75,.64,.33,.68)
+ box(body,glow(s===1?0x4cffe8:0xfa4c5d),s*1.06,.96,-1.47,.146,.12,.295)
+ beam(body,chrome,V(s*.93,.86,-.99),V(s*.92,1.43,-.68),.077)
+ }
+ box(body,white,0,.96,-.81,1.78,.51,.47)
+ box(body,glass,0,1.328,-.794,1.82,.43,.065).rotation.x=.48
+ box(body,0x313040,0,1,-.49,.81,.24,.12)
+ box(body,white,0,.948,.47,.8,.31,.79)
+ box(body,white,0,1.096,.81,.8,.58,.196)
+ box(body,c,0,1.232,.92,.69,.166,.101)
+ box(body,0xfef1e2,0,1.023,1.89,1.71,.36,.446)
+ box(body,c,0,1.25,2.15,1.72,.42,.16)
+ batch(body)
+ let b={x,z,a,name,root,v:0};root.position.set(x,seaY,z);root.rotation.y=-a;fleet.push(b)
+}
+launches.forEach((p,i)=>speedboat(...p,i))
+const bubbles=Array.from({length:90},()=>{
+ let m=new T.MeshBasicMaterial({color:0xd2fffe,map:spotMap,transparent:true,opacity:.8,depthWrite:false})
+ let o=plane(scene,m,0,seaY+.055,0,1,1);o.visible=false;return o
+})
+let bubbleI=0,wakeTime=0
+function foam(x,z,r,speed){
+ let o=bubbles[bubbleI++%bubbles.length];o.visible=true;o.position.set(x,seaY+.055,z)
+ o.userData={age:0,r,speed};o.scale.set(r,r,1)
+}
+function nearestBoat(range=6.5){
+ let found
+ for(let b of fleet){let d=dist(b,hero);if(d<range){range=d;found=b}}
+ return found
+}
+function resetSwimmer(){
+ if(vessel)vessel.v=0
+ vessel=null;strokeSpeed=0
+ hero.g.rotation.set(0,0,0);hero.g.position.set(0,0,0)
+ hero.root.rotation.set(0,-hero.a,0)
+ for(let l of hero.limbs)l.arm.rotation.y=0
+}
+function embark(b){
+ if(runGame)endGame(false)
+ if(equipped>=0)equip(-1)
+ resetSwimmer();vessel=b;b.v=0
+ Object.assign(hero,{x:b.x,z:b.z,a:b.a,y:0,vy:0});camYaw=b.a;tilt=.23;orbit=0;near=null;showHelp=8
+ tone(274,.23);toast('海风快艇　·　W 加速　A / D 转向　F 离船')
+}
+function disembark(){
+ let b=vessel
+ for(let i of [1,-1,2,0]){
+ let x=b.x+sin(b.a+i*PI/2)*3.32,z=b.z-cos(b.a+i*PI/2)*3.32
+ if(waterBlocked(x,z,.3)||abs(x)<4.8&&[280,348].some(p=>abs(z-p)<2.3))continue
+ resetSwimmer();Object.assign(hero,{x,z,a:b.a,vy:0,y:0})
+ if(!isWet())animateHuman(hero,0,0)
+ tone(376,.14);return
+ }
+ resetSwimmer()
+}
+function moveBoat(dt){
+ let b=vessel,turn=+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),gas=held('KeyW','ArrowUp'),back=held('KeyS','ArrowDown')
+ let fast=held('ShiftLeft','ShiftRight')
+ b.v=damp(b.v,held('Space')?0:back?-7:gas?(fast?36:23):0,held('Space')?6:back?2.8:1.25,dt)
+ let a=wrap(b.a+turn*dt*(1.92-abs(b.v)*.021)),v=b.v*dt
+ const blocked=(x,z,a)=>{
+ for(let k of [-1.95,0,1.95])if(waterBlocked(x+sin(a)*k,z-cos(a)*k,1.14,true))return true
+ return false}
+ if(!blocked(b.x,b.z,a))b.a=a
+ let x=b.x+sin(b.a)*v,z=b.z-cos(b.a)*v
+ if(blocked(x,z,b.a)){
+ if(abs(b.v)>8)toast('接近岸边或障碍　·　S 倒船　F 下船',1.6)
+ b.v=0
+ }else{b.x=x;b.z=z}
+ Object.assign(hero,{x:b.x,z:b.z,a:b.a,y:0,vy:0})
+ camYaw=wrap(camYaw+wrap(b.a-camYaw)*(1-Math.exp(-dt*6.7)))
+}
+function swimStep(dt){
+ let f=+held('KeyW','ArrowUp')-held('KeyS','ArrowDown'),turn=+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft')
+ camYaw=wrap(camYaw+turn*dt*2.64);hero.a=camYaw
+ let fast=held('ShiftLeft','ShiftRight')
+ strokeSpeed=damp(strokeSpeed,f*(fast?6.7:3.64),6,dt);swimPhase+=dt*(2.4+abs(strokeSpeed)*1.12)
+ let x=hero.x+sin(camYaw)*dt*strokeSpeed,z=hero.z-cos(camYaw)*dt*strokeSpeed
+ if(!waterBlocked(x,hero.z,.24)&&!(abs(x)<4.78&&[280,348].some(z=>abs(hero.z-z)<2.29)))hero.x=x
+ if(!waterBlocked(hero.x,z,.24)&&!(abs(hero.x)<4.78&&[280,348].some(p=>abs(z-p)<2.29)))hero.z=z
+ near=null;hero.y=hero.vy=0
+ if(!isWet()){
+ resetSwimmer();animateHuman(hero,0,0);showHelp=5;tone(515,.135);return
+ }
+}
+function waterStep(dt){
+ if(vessel)moveBoat(dt);else swimStep(dt)
+ if(!isWet())return
+ let speed=abs(vessel?vessel.v:strokeSpeed)
+ if(speed>.55&&(wakeTime-=dt)<=0){
+ wakeTime=vessel?.048:.145
+ for(let s of [-1,1]){
+ let n=vessel?1.09:.37,d=vessel?2.43:.24
+ foam(hero.x-sin(hero.a)*d+cos(hero.a)*s*n,hero.z+cos(hero.a)*d+sin(hero.a)*s*n,n*1.62,speed)
+ }}
+}
+function waterFrame(dt){
+ for(let p of landmarks)p.visible=!isWet()&&dist(p.position,player)>7&&dist(p.position,camera.position)>3
+ for(let b of fleet){
+ b.root.visible=dist(b,player)<220&&!sentence
+ if(!b.root.visible)continue
+ let phase=elapsed*2.3+b.z*.14
+ b.root.position.set(b.x,seaY+.063*sin(phase),b.z)
+ b.root.rotation.set(.031*sin(phase)+b.v*.0016,-b.a,.045*cos(phase*.71),'YXZ')
+ }
+ for(let o of bubbles)if(o.visible){
+ let q=o.userData;q.age+=dt*.81
+ if(q.age>=1){o.visible=false;continue}
+ let size=q.r*(1+q.age*1.46)
+ o.scale.set(size,size,1);o.material.opacity=.93*(1-q.age)
+ }
+ if(mode!=='play'||!isWet())return
+ let root=hero.root,g=hero.g,t=swimPhase
+ g.position.set(0,0,0);g.rotation.set(0,0,0)
+ if(vessel){
+ root.position.copy(vessel.root.position);root.rotation.copy(vessel.root.rotation)
+ root.translateZ(.419);root.translateY(.27);g.rotation.x=-.139
+ for(let {leg,shin,arm,s} of hero.limbs){
+ leg.rotation.x=1.55;shin.rotation.x=-1.38;arm.rotation.set(1.13,0,s*.04)
+ }
+ }else{
+ let power=clamp(abs(strokeSpeed)/3.6),pitch=.24+power*.94
+ root.rotation.set(-pitch,-hero.a,.125*sin(t),'YXZ')
+ root.position.set(hero.x,seaY+.065-cos(pitch)*1.52+.062*sin(t*2),hero.z)
+ root.position.x-=sin(hero.a)*sin(pitch)*1.2;root.position.z+=cos(hero.a)*sin(pitch)*1.2
+ for(let {arm,leg,shin,s} of hero.limbs){
+ arm.rotation.set(.86+sin(t)*s*1.49*power,0,s*(1.28+.48*cos(t*s)-power*.16))
+ leg.rotation.x=.31*s*sin(2*t);shin.rotation.x=-.38-.28*s*cos(2*t)
+ }}
+}
+function waterHUD(){
+ $('hint').style.right='';$('hint').style.left='';$('hint').style.transform=''
+ let b=!car&&!vessel?nearestBoat():null
+ if(b)$('hint').textContent='F　驾驶海风快艇'
+ if(!isWet())return
+ $('controls').innerHTML=vessel?'<b>F 下船</b>　 WASD 驾驶　 Shift 加速　 Space 刹车　 M 地图':'<b>W / S 游泳</b>　 A / D 转身　 Shift 加速　 R 返回岸边　 M 地图'
+ if(vessel){$('hint').style.left='auto';$('hint').style.right='3vw';$('hint').style.bottom='14%';$('hint').style.transform='none'}
+ $('hint').textContent=vessel?'海风快艇　·　'+round(abs(vessel.v)*3.6)+' km/h':b?'F　驾驶海风快艇':'游到岸边自动上岸'
+ $('combo').textContent=''
+}
+function rescueSwimmer(){
+ let s=jetty.slice(0,7).sort((a,b)=>dist(hero,a)-dist(hero,b))[0]
+ resetSwimmer();Object.assign(hero,{x:s.x,z:s.z,y:0,vy:0});animateHuman(hero,0,0);toast('已回到岸边 · '+s.name)
+}
+function boatRoute(){
+ let list=fleet.map(b=>({x:b.x,z:b.z,name:'快艇 · '+b.name,boat:true}))
+ waypoint=list.sort((a,b)=>dist(player,a)-dist(player,b))[0]
+ screen('play')
+}
+function footTravel(dx,dz){
+ let x=hero.x+dx,z=hero.z+dz
+ if(sandbar(hero.x,hero.z)||!mainland(x,z)||x>331.5||x< -282||abs(z)>282){
+ if(!waterBlocked(x,z,.24)&&!(abs(x)<4.78&&[280,348].some(p=>abs(z-p)<2.29))){
+ hero.x=x;hero.z=z
+ if(isWet()){
+ if(runGame)endGame(false)
+ if(equipped>=0)equip(-1)
+ hero.y=hero.vy=0;near=null;strokeSpeed=0;tilt=.23
+ toast('进入水域　·　按住 Shift 快游　靠近快艇按 F',2.5)
+ }
+ }
+ }else collisionMove(hero,dx,dz,.31)
+}
+function launchKey(k){
+ if(k==='KeyF'&&!car){
+ if(vessel){disembark();return true}
+ let b=nearestBoat()
+ if(b){embark(b);return true}
+ }
+ if(!isWet())return false
+ if(k==='KeyR'&&!vessel){rescueSwimmer();return true}
+ if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space','KeyB'].includes(k)){keys[k]=true;return true}
+ if(['KeyM','Escape','KeyH'].includes(k))return false
+ if(k==='KeyF')toast('靠近浅蓝色船标，再按 F 上船')
+ else if(!k.startsWith('Shift'))toast('上岸后可用　·　M 地图')
+ return true
 }
 
 let ac,mixOut,motor,motorGain,beat=0,nextBeat=0
@@ -1940,8 +2826,8 @@ function audio(){
  let t=ac.currentTime,active=mode==='play'&&data.sound
  mixOut.gain.setTargetAtTime(active?.29:0,t,.045)
  if(!active)return
- let s=abs(car?.v||0)
- motorGain.gain.setTargetAtTime(car?.095+s*.0019:0,t,.06)
+ let s=abs(vessel?.v||car?.v||0)
+ motorGain.gain.setTargetAtTime(vessel?.07+s*.002:car?.095+s*.0019:0,t,.06)
  motor.frequency.setTargetAtTime(42+s*1.54+s%13*3.45+sin(t*24)*1.4+(boostOn?33:0),t,.056)
  if(t>nextBeat){
  nextBeat=t+(data.radio===2?.19:.144)
@@ -1955,11 +2841,22 @@ function audio(){
  if(b%8===4)tone(156,.12,.14,'triangle')
  }beat++
  }}
-function start(){initSound();screen('play');showHelp=12;camYaw=player.a;orbit=0;tilt=.21;follow(.1)}
+function start(){initSound();if(data.booked)return beginSentence(true);screen('play');showHelp=12;camYaw=player.a;orbit=0;tilt=.21;follow(.1)}
 bind({start,guide:help})
 addEventListener('keydown',e=>{
  const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(k))e.preventDefault()
  if(e.repeat)return
+ if(sentence){if(mode==='prison'&&/^Digit[123]$/.test(k))chooseRelease(+k.slice(-1)-1);return}
+ if(mode==='lens'){lensKey(k);return}
+ if(mode==='play'&&launchKey(k))return
+ if(race){
+ if(mode==='results'){if(k==='Enter')gridStart();else if(k==='Escape'||k==='KeyY')stopRace();return}
+ if(k==='KeyY'){stopRace();return}
+ if(k==='KeyF'&&mode==='play'){stopRace(true);exitEnter();return}
+ if(!['Escape','KeyW','KeyS','KeyA','KeyD','KeyC','KeyB','KeyT','ShiftLeft','ShiftRight','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))return
+ }
+ if(k==='KeyY'){raceMenu();return}
+ if(k==='KeyL'){album();return}
  if(k==='Escape'){if(mode==='play')pause();else if(mode==='pause')screen('play');else if(mode!=='menu')back();return}
  if(mode==='hospital'&&k==='Enter'){back();return}
  if(mode==='talk'){if(k==='Digit1'||k==='Enter')$('agree').click();if(k==='Digit2')$('chat').click();return}
@@ -1974,6 +2871,7 @@ addEventListener('keydown',e=>{
  if(k==='Digit0'){if(runGame)endGame(false);equip(-1);return}
  if(k==='KeyG'){toggleGame();return}
  if(k==='KeyR'&&equipped>=0){reloadGame();return}
+ if(k==='KeyE'&&!car&&photoFree()&&sightNear()){enterLens(sightNear());return}
  if(k==='KeyE'&&runGame){toast('按 G 退出挑战后即可交谈或接取委托');return}
  if(k==='KeyX'){if(clash)endClash(false);else if(zoneNear&&!runGame&&!job&&!mission)startClash(zoneNear);else toast('按 V 查看可介入的街区，先完成当前委托');return}
  if(k==='KeyE'&&op){meetReporter();return}
@@ -1983,8 +2881,8 @@ addEventListener('keydown',e=>{
  if(k==='KeyE'&&dist(player,clinic)<5){delete keys[k];heal();return}
  if(k==='KeyE'&&talkNear&&(!car||abs(car.v)<6)){delete keys[k];if(car&&abs(car.v)>4)toast('先减速停车');else talk(talkNear);return}
  if(k==='KeyE'&&job?.kind==='walk'&&dist(player,job.dest)<5&&!car){completeJob();return}
- if(k==='KeyE'&&car){if(!mission&&!job&&dist(player,goal())<20)begin();else if(garages.some(g=>dist(g,player)<10))garage()}
- if(k==='Space'&&!car&&hero.y<=.01)hero.vy=6.35
+ if(k==='KeyE'&&car){if(garages.some(g=>dist(g,player)<10))garage();else if(!mission&&!job&&dist(player,goal())<20)begin()}
+ if(k==='Space'&&!car&&hero.y<=supportY(hero)+.01)hero.vy=6.35
  if(k==='KeyC'&&car){camMode=(camMode+1)%3;orbit=0}
  if(k==='KeyT'){data.radio=(data.radio+1)%3;toast(stations[data.radio]);save()}
  if(k==='KeyR'&&car){repark(car);toast('车辆已复位')}
@@ -1995,7 +2893,7 @@ addEventListener('pagehide',save)
 addEventListener('pointermove',e=>{
  if(equipped>=0&&e.buttons===1)return
  if(!e.buttons||mode!=='play')return
- if(car){orbit+=e.movementX*.005;lookDelay=1.6}else camYaw+=e.movementX*.005
+ if(vessel){camYaw+=e.movementX*.005}else if(car){orbit+=e.movementX*.005;lookDelay=1.6}else hero.a=camYaw=wrap(camYaw+e.movementX*.005)
  tilt=clamp(tilt+e.movementY*.002,.02,.85)
 })
 addEventListener('contextmenu',e=>e.preventDefault())
@@ -2019,17 +2917,20 @@ function frame(){
  showcase.root.visible=titleMode
  if(mode==='play'){
  hero.root.visible=!car
- for(let t of tokens)t.root.visible=!data.found.includes(t.id)
+ for(let t of tokens)t.root.visible=!race&&!data.found.includes(t.id)
  for(let rem=dt;rem>0&&mode==='play';rem-=1/90)step(min(rem,1/90))
- follow(dt);hud()
+ if(mode==='play'){follow(dt);hud()}
  }else if(titleMode){
  menuCam();showcase.paint.color.copy(home.paint.color);syncCar(showcase,0)
  for(let h of [...cars,...walkers,...friends,hero,...tokens])h.root.visible=false
  }
+ if(sentence)prisonFrame(dt)
+ if(mode==='garage')workshopFrame(dt)
+ if(mode==='lens')photoView(dt)
  if(mode==='talk')talkCamera(dt)
  camera.updateMatrixWorld();arcadeFrame(dt);personLabels();audio()
- oceanTraffic();wheel.rotation.z=elapsed*.077;for(let g of cabins)g.rotation.z=-wheel.rotation.z
- markers();conflictHUD();lifeHUD();lighting(camera.position.x,camera.position.z);updateFX(dt)
+ oceanTraffic();waterFrame(dt);wheel.rotation.z=elapsed*.077;for(let g of cabins)g.rotation.z=-wheel.rotation.z
+ markers();conflictHUD();lifeHUD();photoHUD();raceFrame(dt);lighting(camera.position.x,camera.position.z);updateFX(dt)
  renderer.render(scene,camera)
  requestAnimationFrame(frame)
 }
