@@ -66,7 +66,7 @@ h1{font-size:min(3.4vh,3vw);letter-spacing:.47em;margin:1.8vh 0 5vh .7vw;transfo
 <section id="menu" hidden>
 <div class="mast"><span class="emblem"></span>　BAY CITY　<span class="sep">/</span>　OPEN WORLD</div>
 <div class="intro">
-<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 03</div>
+<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 03.1</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落 日 海 湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
@@ -1220,8 +1220,11 @@ function markerArt(p,color,r){
 }
 let beacon=markerArt(marker,0x42ffe3,4)
 for(let g of garages){let a=markerArt(group(scene,g.x,0,g.z),0xbc83ff,2.4);garageMarks.push(a);sign(a.p,'GARAGE',0,3,0,3.4,.95,0,'#ecbcff').material.side=T.DoubleSide}
+function hasRoute(){
+ return !runGame&&!clash&&!!(race||mission||jobTarget()||waypoint)
+}
 function markers(){
- let t=target();marker.position.set(t.x,0,t.z);marker.visible=mode==='play'&&!runGame&&(!job||job.kind!=='drift'||!!waypoint)
+ let t=target();marker.position.set(t.x,0,t.z);marker.visible=mode==='play'&&hasRoute()&&!race
  for(let a of garageMarks){a.p.visible=mode==='play';a.pin.visible=false}
  beacon.pin.position.y=4.7+sin(elapsed*3)*.48;beacon.pin.rotation.y=elapsed*1.6
  let col=waypoint||jobTarget()?0xff74c7:0x47ffda
@@ -1259,7 +1262,7 @@ function drawMap(el,large=false){
  for(let [x0,x1,z0,z1] of quays)c.fillRect(x0,z0,x1-x0,z1-z0)
  for(let [x,z] of seaLights){c.fillStyle='#e6ccc7';c.beginPath();c.arc(x,z,11,0,TAU);c.fill()}
  let path=race?[[player.x,player.z],...course.slice(race.index).map(p=>[p.x,p.z])]:route(player,t)
- c.beginPath();if(!clash&&!(job?.kind==="drift"&&!waypoint))for(let [x,z] of path)c.lineTo(x,z)
+ c.beginPath();if(hasRoute())for(let [x,z] of path)c.lineTo(x,z)
  c.lineJoin='round';c.lineWidth=large?4:3.5;c.strokeStyle=waypoint||jobTarget()?'#ff73bb':'#48ffdf';c.stroke()
  function dot(o,col,r,s=''){
  c.save();c.translate(o.x,o.z);c.rotate(a);c.beginPath();c.arc(0,0,r,0,TAU);c.fillStyle=col;c.fill();c.lineWidth=1.3;c.strokeStyle='#11142a';c.stroke()
@@ -1279,7 +1282,7 @@ function drawMap(el,large=false){
  for(let tok of tokens)if(tok.root.visible)dot(tok,'#ffdf61',large?4:2.8)
  for(let c of cops)if(c.mode==='cop')dot(c,floor(elapsed*6)%2?'#ff445f':'#4586fe',5)
  if(jobTarget())dot(jobTarget(),'#ff96be',large?10:7,'!')
- dot(goal(),'#51fbdd',large?11:7,'!')
+ dot(goal(),'#51fbdd',mission?(large?11:7):(large?8:4.4),'!')
  if(waypoint)dot(waypoint,'#ff74c7',large?9:6,'×')
  }
  c.save();c.translate(player.x,player.z);c.rotate(player.a);c.beginPath();c.moveTo(0,-10);c.lineTo(7,8);c.lineTo(0,4);c.lineTo(-7,8);c.closePath();c.fillStyle='white';c.strokeStyle='#11142a';c.lineWidth=2;c.fill();c.stroke();c.restore();c.restore()
@@ -1295,7 +1298,8 @@ function toast(msg,time=3){$('toast').textContent=msg;$('toast').classList.add('
 function hud(){
  let t=current(),dest=target(),d=round(dist(player,dest)),path=race?[[player.x,player.z],[dest.x,dest.z]]:route(player,dest)
  while(path.length>2&&hypot(player.x-path[1][0],player.z-path[1][1])<10)path.splice(1,1)
- $('gps').hidden=!!runGame||job?.kind==='drift'&&!waypoint
+ $('gps').hidden=!hasRoute()
+ $('tag').parentElement.hidden=!(race||mission||job||clash||waypoint)
  let ang=atan2(path[1][0]-player.x,player.z-path[1][1])-camYaw-(car?orbit:0)
  $('gps').innerHTML='<b style="transform:rotate('+ang+'rad)">↑</b>'+d+' m'
  $('tag').textContent=waypoint?'GPS　/　自定目的地':'STORY　/　'+pad(data.chapter%6+1)+'　·　'+(mission?'进行中':'可接取')
@@ -1335,7 +1339,7 @@ function bind(obj){for(let k in obj)$(k).onclick=obj[k]}
 function back(){if(before==='pause')pause();else screen(before)}
 function help(){
  before=mode;screen('help')
- panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['游泳 / 快游 / 返回岸边','WASD / Shift / R'],['驾驶快艇 / 下船','靠近浅蓝船标按 F'],['潮汐杯混合计时赛','Y'],['海湾摄影册','L'],['湾岸商店','P'],['街区列表 / 介入或撤离','V / X'],['选择手枪 / 步枪 / 霰弹枪','1 / 2 / 3'],['手动瞄准 / 转视角','移动鼠标 / 右键拖动'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['无人机挑战 / 退出挑战','G'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车 · 超过 30 km/h 扣血','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转身 · 镜头跟随','A / D　或 ← →'],['切换镜头 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>P 可买医疗补给，受伤后脱离危险可自然恢复至 60。按 J 可找人接支线。青色光圈可接主线。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或改装所有车型。撞车可能引发追逐，拉开距离 6 秒即可脱离。</p>'+btn('back','返回','Esc',true)
+ panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['游泳 / 快游 / 返回岸边','WASD / Shift / R'],['驾驶快艇 / 下船','靠近浅蓝船标按 F'],['潮汐杯混合计时赛','Y'],['海湾摄影册','L'],['湾岸商店','P'],['街区列表 / 介入或撤离','V / X'],['选择手枪 / 步枪 / 霰弹枪','1 / 2 / 3'],['手动瞄准 / 转视角','移动鼠标 / 右键拖动'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['无人机挑战 / 退出挑战','G'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车 · 超过 30 km/h 扣血','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转身 · 镜头跟随','A / D　或 ← →'],['切换镜头 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>P 可买医疗补给，受伤后脱离危险可自然恢复至 60。按 J 可找人接支线。地图上的青色 ! 是主线起点，靠近后按 E 接单。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或改装所有车型。撞车可能引发追逐，拉开距离 6 秒即可脱离。</p>'+btn('back','返回','Esc',true)
  bind({back})
 }
 function pause(){
@@ -1351,12 +1355,12 @@ function pause(){
 }
 function openMap(){
  before=mode;screen('map')
- panel.innerHTML='<div class="mapgrid"><canvas id="bigmap" width="1200" height="1200"></canvas><div id="mapdetail"><h2>海湾地图<small>GPS</small></h2><b class="teal">任务　'+(job?job.npc.title:current()[0])+'</b><p>'+(job?jobInfo():current()[2])+'</p><p>青色 !　任务目标<br>绿色 ＋　医院（E 治疗）<br>蓝色 ▥　海湾监狱<br>红色 ϟ　街区冲突（V）<br>粉色人物　街头委托<br>紫色 G　湾岸车库<br>橙色 ›　特技跳台<br>金色 ●　日落徽章 '+data.found.length+' / 15</p><p>浅蓝 ⚓ 快艇　·　下水游近按 F。</p>'+btn('boating','导航到最近快艇','⚓')+btn('photos','◎　海湾摄影册','L')+btn('route','导航到任务目标')+btn('groute','导航到最近车库')+btn('hospitalRoute','导航到星光医院','＋')+btn('back','返回','M',true)+'</div></div>'
+ panel.innerHTML='<div class="mapgrid"><canvas id="bigmap" width="1200" height="1200"></canvas><div id="mapdetail"><h2>海湾地图<small>GPS</small></h2><b class="teal">任务　'+(job?job.npc.title:current()[0])+'</b><p>'+(job?jobInfo():current()[2])+'</p><p>青色 !　任务目标<br>绿色 ＋　医院（E 治疗）<br>蓝色 ▥　海湾监狱<br>红色 ϟ　街区冲突（V）<br>粉色人物　街头委托<br>紫色 G　湾岸车库<br>橙色 ›　特技跳台<br>金色 ●　日落徽章 '+data.found.length+' / 15</p><p>浅蓝 ⚓ 快艇　·　下水游近按 F。</p>'+btn('boating','导航到最近快艇','⚓')+btn('photos','◎　海湾摄影册','L')+btn('route',waypoint?'取消自定导航':mission||job?'返回当前任务':'导航到主线起点')+btn('groute','导航到最近车库')+btn('hospitalRoute','导航到星光医院','＋')+btn('back','返回','M',true)+'</div></div>'
  let el=$('bigmap');drawMap(el,true)
  el.onclick=e=>{let b=el.getBoundingClientRect();waypoint={x:clamp(((e.clientX-b.x)/b.width-.5)*940,-454,454),z:clamp(((e.clientY-b.y)/b.height-.5)*940,-340,448),name:'自定目的地'}
  if(mainland(waypoint.x,waypoint.z)&&collider(waypoint.x,waypoint.z,1)){if(abs(waypoint.x-snap(waypoint.x))<abs(waypoint.z-snap(waypoint.z)))waypoint.x=snap(waypoint.x);else waypoint.z=snap(waypoint.z)}
  drawMap(el,true)}
- bind({boating:boatRoute,photos:album,back,hospitalRoute:()=>{waypoint={...clinic,medical:true};screen('play')},route:()=>{waypoint=null;screen('play')},groute:()=>{waypoint=garages.slice().sort((a,b)=>dist(a,player)-dist(b,player))[0];screen('play')}})
+ bind({boating:boatRoute,photos:album,back,hospitalRoute:()=>{waypoint={...clinic,medical:true};screen('play')},route:()=>{waypoint=waypoint||mission||job||runGame||clash?null:{...goal(),story:true};screen('play')},groute:()=>{waypoint=garages.slice().sort((a,b)=>dist(a,player)-dist(b,player))[0];screen('play')}})
 }
 function contacts(){
  before=mode;screen('contacts')
