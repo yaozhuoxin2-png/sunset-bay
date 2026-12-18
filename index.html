@@ -126,13 +126,19 @@ h1{margin:2.1vh 0 5.7vh .35vw;transform:none;font-size:min(3.14vh,3.3vw);font-we
 #panel button{border-radius:3px}
 @media(max-width:800px){#controls{font-size:10px;line-height:1.35;padding:.48em .6em;max-width:55vw}#assistance{transform:scale(.83);transform-origin:right top}#menu .footer{font-size:9px}}
 
+
+/* Keep chase information legible against the sun and palm silhouettes. */
+#stars:has(small:not([hidden])){margin-left:auto;min-width:9.35em;width:fit-content;box-sizing:border-box;padding:.08em .53em .21em;line-height:1.12;background:linear-gradient(110deg,#101b26d9,#0b1524eb);border-radius:3px;font-variant-numeric:tabular-nums}
+#stars small{font-size:.65em;color:#fff5d7;letter-spacing:.015em;line-height:1.35;font-weight:600}
+#dispatch{font-size:.91em;color:#ffe1d8;min-width:14.39em;text-align:right;letter-spacing:.01em;font-variant-numeric:tabular-nums;border-radius:2px}
+@media(max-height:540px){#stars:has(small:not([hidden])){padding-top:0;padding-bottom:0}#stars small{line-height:1.2}#dispatch{padding-block:.32em}}
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading">SUNSET BAY　 /　正在载入城市…</div>
 <section id="menu" hidden>
 <div class="mast"><svg aria-hidden="true" viewBox="0 0 52 38" width="49" height="36"><defs><linearGradient id="baySun" x2="0%" y2="100%"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ff8258"/></linearGradient></defs><path d="M5 23a21 21 0 1 1 42 0Z" fill="url(#baySun)"/><path d="M2 26h48M6 30h40M12 34h28" stroke="#ffbd86" stroke-width="2"/></svg>　SOUTH COAST　<span class="sep">/</span>　1987</div>
 <div class="intro">
-<div class="kicker"><b></b> BAY CITY　 /　 VOL. 05</div>
+<div class="kicker"><b></b> BAY CITY　 /　 VOL. 05.1</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落日海湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
@@ -336,8 +342,9 @@ scene.add(sky)
 const tideCam=new T.PerspectiveCamera(60,1,.09,1250)
 const tideRT=new T.WebGLRenderTarget(640,360,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType})
 Object.assign(skyU,{mirrorView:{value:new T.Matrix4()},reflection:{value:tideRT.texture},coastal:{value:0},roadMirror:{value:0}})
-let mirrorTick=-1,lastTide=V(),tideDir=V(),lastYaw=V()
+let mirrorRendered=false,mirrorTick=-1,lastTide=V(),tideDir=V(),lastYaw=V()
 function reflectCoast(){
+ mirrorRendered=false
  let p=camera.position
  const nearSea=p.x>300||p.x< -263||abs(p.z)>262||isWet()
  const streets=!nearSea&&skyU.rain.value>.12&&p.y>.25&&mode==='play'
@@ -362,7 +369,7 @@ function reflectCoast(){
  skyU.mirrorView.value.multiplyMatrices(proj,tideCam.matrixWorldInverse)
  skyU.reflection.value=null;skyU.roadMirror.value=0
  water.visible=false;renderer.setRenderTarget(tideRT);renderer.render(scene,tideCam)
- renderer.setRenderTarget(null);water.visible=true;mirrorTick=elapsed;skyU.coastal.value=streets?0:1;skyU.roadMirror.value=streets?1:0;skyU.reflection.value=tideRT.texture
+ renderer.setRenderTarget(null);water.visible=true;mirrorRendered=true;mirrorTick=elapsed;skyU.coastal.value=streets?0:1;skyU.roadMirror.value=streets?1:0;skyU.reflection.value=tideRT.texture
 }
 const water=plane(scene,new T.ShaderMaterial({uniforms:skyU,vertexShader:vert,fragmentShader:skyCode+`
 uniform sampler2D reflection;
@@ -752,6 +759,91 @@ for(let {x,z,s} of ramps){
  for(let i=-4;i<=4;i+=2)for(let j of [-1,1]){let o=box(stat,glow(0xffb442),x+j,1.112+i*.213,z+s*i,2.23,.025,.48);o.rotation.order='XYZ';o.rotation.x=-s*.21;o.rotation.y=s*j*.45}
 }
 batch(stat);batch(far,false)
+
+// The city batches are in world space and generated in street order. Keep
+// contiguous neighbourhoods as views into the original buffers. Compaction
+// preserves draw order, colours and a single draw per material and geometry.
+function indexCityBatches(...roots){
+ const entries=[],matrix=new T.Matrix4(),box=new T.Box3()
+ let radius=0
+ for(let root of roots)for(let o of root.children){
+  const geo=o.geometry
+  if(!o.isInstancedMesh||o.material.transparent||o.count<40||o.count*(geo.index||geo.attributes.position).count<48000)continue
+  if(Object.values(geo.attributes).some(a=>a.isInstancedBufferAttribute))continue
+  if(!geo.boundingBox)geo.computeBoundingBox()
+  // Cache full bounds before the first subset is submitted to Three.
+  o.computeBoundingSphere()
+  radius=max(radius,o.boundingSphere.center.length()+o.boundingSphere.radius+1)
+  const a=o.instanceMatrix.array.slice(),c=o.instanceColor?.array.slice(),runs=[]
+  for(let i=0;i<o.count;){
+   let start=i,x=a[16*i+12],z=a[16*i+14],bounds=new T.Box3()
+   do{
+    matrix.fromArray(a,16*i)
+    bounds.union(box.copy(geo.boundingBox).applyMatrix4(matrix))
+    i++
+   }while(i<o.count&&abs(a[16*i+12]-x)<66&&abs(a[16*i+14]-z)<66)
+   if(geo===leafGeo)bounds.expandByScalar(.5) // maximum wind displacement
+   runs.push({bounds,n:i-start,ms:a.subarray(16*start,16*i),cs:c?.subarray(3*start,3*i),visible:true})
+  }
+  entries.push({o,runs})
+ }
+ // A cached plane still encloses the new half-space throughout the city
+ // if the change of its normal times the city radius fits the spare margin.
+ // Walking within that margin costs just six plane tests and no GPU upload.
+ const scratch=new T.Frustum()
+ let mainView,reflection,shadow,dirty=false
+ function refresh(view,old){
+  if(old&&view.planes.every((p,i)=>{
+   const q=old.planes[i]
+   return q.constant-p.constant>=radius*q.normal.distanceTo(p.normal)
+  }))return old
+  dirty=true
+  old=(old||new T.Frustum()).copy(view)
+  for(let p of old.planes)p.constant+=14
+  return old
+ }
+ function cameraView(cam,previous){
+  return refresh(scratch.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)),previous)
+ }
+ function upload(attribute,n){
+  if(!attribute||!n)return
+  attribute.clearUpdateRanges()
+  attribute.addUpdateRange(0,n*attribute.itemSize)
+  attribute.needsUpdate=true
+ }
+ const previous=scene.onBeforeRender
+ scene.onBeforeRender=function(r,s,cam,target){
+  previous.call(this,r,s,cam,target)
+  // Three uploads shared instance buffers before its shadow pass. Keep the
+  // union of the camera, planar reflection and even off-screen sun casters.
+  mainView=cameraView(camera,mainView)
+  if(cam!==camera)reflection=cameraView(cam,reflection)
+  else if(reflection&&!skyU.roadMirror.value&&!skyU.coastal.value){reflection=null;dirty=true}
+  if(r.shadowMap.enabled&&sun.castShadow&&(sun.shadow.autoUpdate||sun.shadow.needsUpdate)){
+   sun.shadow.updateMatrices(sun)
+   shadow=refresh(sun.shadow.getFrustum(),shadow)
+  }
+  if(!dirty)return
+  dirty=false
+  for(let {o,runs} of entries){
+   let changed=false
+   for(let g of runs){
+    const visible=mainView.intersectsBox(g.bounds)||!!reflection?.intersectsBox(g.bounds)||(o.castShadow&&!!shadow?.intersectsBox(g.bounds))
+    if(visible!==g.visible){g.visible=visible;changed=true}
+   }
+   if(!changed)continue
+   let n=0
+   for(let g of runs)if(g.visible){
+    o.instanceMatrix.array.set(g.ms,n*16)
+    if(g.cs)o.instanceColor.array.set(g.cs,n*3)
+    n+=g.n
+   }
+   o.count=n
+   upload(o.instanceMatrix,n)
+   upload(o.instanceColor,n)
+  }
+ }
+}
 
 // Distinct landmarks at the harbor, boardwalk and market.
 const priorSeed=seed
@@ -1919,6 +2011,7 @@ for(let mat of [cityShop,cityGlass,cityFacade,cityDoor]){
   }
  }
  batch(coast,false)
+ indexCityBatches(stat,harbor,cityDetail,coast)
 
  // Replace the individual world-aimed spokes with two batched trusses in the
  // hub's own XY plane. Give the suspended cabins clearance between the rims.
@@ -2104,50 +2197,8 @@ function assembleGT(body,type,paint,brake,tyres,r,police,lights){
   mesh(t,coupeAsset[7],m.trim,0,0,0,s,radiusScale,radiusScale,false)
  }
 }
-// Low detail road traffic shares a single trim buffer per silhouette.
-const roadLods=new Map(),roadFinish=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
-function roadProxy(root,type,police,paint){
- const far=group(root),key=type+(police?10:0)
- let [hull,details]=cached(roadLods,key,()=>{
-  let suv=type===2,sedan=type===1,h=suv?1.15:sedan?.94:.826,r=suv?.436:.357,roof=suv?1.88:sedan?1.52:1.275,g=new T.Group()
-  let geo=shell(g,paint,[[-2.34,.885,h-.2,.19],[-2.1,.99,h-.09,.18],[-1.4,1.046,h+.018,.173],[0,.985,h,.157],[1.47,1.059,h+.087,.159],[2.131,1.027,h+.06,.184],[2.302,.931,h-.012,.204]]).geometry
-  g.clear()
-  shell(g,0x192637,[[-1.11,.87,h+.035,h-.04],[-.26,.736,roof-.036,h-.05],[suv?1.61:.526,.739,roof-.033,h-.05],[suv?2.02:1.69,.83,h+.093,h-.012]])
-  box(g,0x353746,0,roof-.04,suv?.642:.136,1.38,.064,suv?1.907:.834)
-  box(g,0x131722,0,.233,0,1.87,.17,4.687)
-  box(g,0x141820,0,h-.389,-2.344,.987,.17,.067)
-  box(g,0x0b1014,0,h-.147,2.301,1.77,.174,.048)
-  if(type===3)box(g,0x181b21,0,h+.31,2.054,2.12,.083,.32)
-  for(let s of [-1,1]){
-   if(police)box(g,s>0?0x0052ff:0xff1229,s*.37,roof+.05,0,.623,.126,.302)
-   box(g,0xff1d32,s*.528,h-.13,2.338,.731,.075,.032)
-   box(g,0xfffae9,s*.587,h-.273,-2.365,.538,.083,.089)
-   for(let z of [-1.42,1.42]){
-    cyl(g,0x17181c,s*.94,r,z,r,.304,12).rotation.z=PI/2
-    cyl(g,0x969eaa,s*1.098,r,z,r*.643,.018,10).rotation.z=PI/2
-   }
-  }
-  let v=[],n=[],c=[],ids=[],p=V()
-  for(let o of g.children){
-   o.updateMatrix()
-   let j=v.length/3,attr=o.geometry.attributes,nm=new T.Matrix3().getNormalMatrix(o.matrix)
-   for(let i=0;i<attr.position.count;i++){
-    v.push(...p.fromBufferAttribute(attr.position,i).applyMatrix4(o.matrix).toArray())
-    n.push(...p.fromBufferAttribute(attr.normal,i).applyNormalMatrix(nm).toArray())
-    c.push(...o.material.color.toArray())
-   }
-   for(let i of o.geometry.index.array)ids.push(i+j)
-  }
-  let d=new T.BufferGeometry()
-  for(let [k,list] of [['position',v],['normal',n],['color',c]])d.setAttribute(k,new T.Float32BufferAttribute(list,3))
-  d.setIndex(ids)
-  return [geo,d]
- })
- mesh(far,hull,paint,0,0,0)
- mesh(far,details,roadFinish,0,0,0,1,1,1,false)
- far.visible=false
- return far
-}
+// Every vehicle uses this same indexed body, glass and wheel kit at every distance.
+for(let g of coupeAsset||[]){g.computeBoundingBox();g.computeBoundingSphere()}
 
 const paints=[0xe2204d,0xffaa13,0x0bdcc0,0x7244f9,0xd4efff,0x202138,0xff5b19,0xef399b]
 const specs=[
@@ -2270,17 +2321,13 @@ function makeCar(type,color,police=false){
  if(type===2){for(let s of [-1,1]){box(g,intake,s*.79,top+.07,.65,.055,.07,2.4,false);box(g,metal,s*.79,top+.1,.65,.028,.02,2.4,false)}}
  batch(g)
  }
- let far=typeof roadProxy==='function'?roadProxy(root,type,police,paint):null
+ // Skip the hidden wheel hierarchies. Precision ray casts explicitly refresh their matrices.
+ root.updateMatrixWorld=function(force){if(this.visible)T.Group.prototype.updateMatrixWorld.call(this,force)}
  root.visible=false
- return {root,body,far,paint,brake,lights,tyres,r,type,color,police,x:0,z:0,a:0,y:0,vy:0,v:0,side:0,steer:0,roll:0,hp:100,boost:100,mode:'park',delay:0}
+ return {root,body,paint,brake,lights,tyres,r,type,color,police,x:0,z:0,a:0,y:0,vy:0,v:0,side:0,steer:0,roll:0,hp:100,boost:100,mode:'park',delay:0}
 }
 function syncCar(c,dt){
  c.root.position.set(c.x,c.y,c.z);c.root.rotation.y=-c.a
- if(c.far){
-  c.far.visible=c.mode!=='player'&&camera.position.distanceToSquared(c.root.position)>(c.far.visible?225:324)
-  c.body.visible=!c.far.visible
-  if(c.far.visible)return
- }
  c.body.rotation.z=damp(c.body.rotation.z,-c.steer*min(abs(c.v)*.0014,.018),10,dt)
  c.body.rotation.x=damp(c.body.rotation.x,(c.y>.18?clamp(c.vy*.04,-.23,.22):0)+(c.braking?-.012:0),9,dt)
  c.body.updateMatrix()
@@ -2291,7 +2338,7 @@ function syncCar(c,dt){
   t.position.y=c.y>.18?c.r:(c.r-m[1]*t.position.x-m[9]*t.position.z)/m[5]
  }
  c.brake.color.set(c.braking?0xffb7ad:0xff3750)
- c.lights.forEach((l,i)=>{l.visible=(floor(elapsed*8)+i)%2===0;l.userData.m.color.set(l.visible?(i?0x33afff:0xff202c):0x30263c)})
+ c.lights.forEach((l,i)=>{l.visible=!c.claimed&&(c.mode==='cop'||c.mode==='park')&&(floor(elapsed*8)+i)%2===0;l.userData.m.color.set(l.visible?(i?0x33afff:0xff202c):0x30263c)})
 }
 // Tailored, articulated residents. Geometry authored in millimetres, Y-up, facing -Z.
 // One indexed skin per resident; only the player's interchangeable jacket uses a second draw.
@@ -2307,7 +2354,7 @@ const bayWardrobe=(()=>{
   c.putImageData(q,0,0)
  }))
  const fabric=color=>new T.MeshStandardMaterial({color,roughness:.84,vertexColors:true,map:cloth})
- const shared=fabric(0xffffff),distant=new T.MeshLambertMaterial({vertexColors:true})
+ const shared=fabric(0xffffff)
  shared.onBeforeCompile=p=>{
   p.vertexShader='attribute vec2 finish; varying vec2 vFinish;\n'+p.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFinish=finish;')
   p.fragmentShader='varying vec2 vFinish;\n'+p.fragmentShader
@@ -2340,15 +2387,17 @@ const bayWardrobe=(()=>{
   const jacket=main?-1:top,ink=0x181f2d,cream=0xfff7e7,gold=0xffc361,steel=0xc6d1d3,sole=0x202634
   const legX=female?91:96,armX=(female?191:216)*build
   const coords=[],uv=[],colors=[],weights=[],joints=[],faces=[],tint=[],finish=[]
+  const vertex=V(),sweepPoint=V()
   let bone=0,bind=null,transform=null
   function point(x,y,z,c,k=1){
-   let v=V(x,y,z)
+   let v=vertex.set(x,y,z)
    if(transform)v.applyMatrix4(transform)
-   let col=cached(shade,c,()=>hex(c===-1?0xffffff:c))
+   let col=shade.get(c)
+   if(!col){col=hex(c===-1?0xffffff:c);shade.set(c,col)}
    coords.push(v.x*.001,v.y*.001,v.z*.001)
    let metallic=c===gold||c===steel,glass=c===0x253345||c===0x140f15
    let grain=c===skin||metallic||glass?5:1
-   if(near)finish.push(metallic?.29:glass?.13:c===skin?.61:c===hair||tresses?.72:.83,metallic?.74:glass?.31:0)
+   finish.push(metallic?.29:glass?.13:c===skin?.61:c===hair||tresses?.72:.83,metallic?.74:glass?.31:0)
    uv.push((v.x+v.z*.73)*grain/228,(v.y+v.z*.41)*grain/228)
    colors.push(col.r*k,col.g*k,col.b*k)
    let mix=bind?bind(v.y,v.x,v.z):0
@@ -2399,7 +2448,7 @@ const bayWardrobe=(()=>{
      z=h.clone().cross(axis).normalize();axis=z.clone().cross(h).normalize()
      w=r*(path[j][3]??1)
     }
-    let p=pts[j].clone().addScaledVector(axis,sin(t*TAU)*w).addScaledVector(z,cos(t*TAU)*w*flat)
+    let p=sweepPoint.copy(pts[j]).addScaledVector(axis,sin(t*TAU)*w).addScaledVector(z,cos(t*TAU)*w*flat)
     point(p.x,p.y,p.z,c,.85+.15*sin(TAU*t))
    })
   }
@@ -2674,6 +2723,14 @@ const bayWardrobe=(()=>{
     }
    }
   }
+  if(!near){
+   if(id===5||id===4){
+    let apr=id===5?cream:0xe98330
+    panel(apr,927,1355,125,0,19)
+    for(let s of sides)panel(apr,1075,1470,29,s*105,19)
+   }
+   if(crew||police)loft(ink,[[1014,192,146],[1334,226,174,-6],[1414,204,163],[1477,96,94]],8,.78)
+  }
   rigid(2)
   // Facial contours share one continuous skin, from the forehead down to the chin.
   const portrait=near&&(id>=0||main||police)
@@ -2704,7 +2761,22 @@ const bayWardrobe=(()=>{
    let [,w,d,z]=headRow(y)
    return z-d*pow(max(0,1-pow(abs(x)/w,2.18)),1/2.18)+relief(x,y)
   }
-  if(!near)loft(skin,[[1570,25,45,-52],[1608,68,73,-29],[1679,86,108],[1740,88,110,4],[1790,61,81,8],[1807,0,0]],8)
+  if(!near){
+   // Keep the same hairline, eye sockets and facial contrast across the LOD boundary.
+   loft(skin,[[1570,25,45,-52],[1608,68,73,-29],[1651,80,107],[1679,86,108],[1740,88,110,4],[1790,61,81,8],[1807,0,0]],8,1,(x,y,z,c,k,p,v)=>{
+    point(x,y,z-(y===1651&&v<-.96?12:0),c,beard&&y<1610?.32:y===1679?.78:.96)
+   })
+   // At this distance the entire eye occupies a few pixels. Conform a
+   // tapered band to the cheek instead of adding several tiny spheres.
+   for(let s of sides)surface(skin,5,2,(t,j)=>{
+    let u=t*2-1,x=s*eyeSpace+u*(shades?32:19),y=1681+(2*j-1)*(shades?17:6)*(1-u*u*.82)
+    point(x,y,-113+.5*abs(x),shades?ink:abs(u)<.4?brow:skinDeep)
+   },false)
+   surface(skinWarm,5,2,(t,j)=>{
+    let u=t*2-1
+    point(23*u,1614+(2*j-1)*4*(1-u*u*.8),-106+10*abs(u),skinWarm)
+   },false)
+  }
   else{
    let rows=outline.flatMap(([y],i)=>i===0?[headRow(y)]:seq(Math.ceil((y-outline[i-1][0])/(y<=1710?(portrait?2.65:5.3):12)),t=>headRow(lerp(outline[i-1][0],y,t))).slice(1))
    let n=portrait?88:52
@@ -2933,7 +3005,7 @@ const bayWardrobe=(()=>{
   geo.setAttribute('position',new T.Float32BufferAttribute(coords,3))
   geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
-  if(near)geo.setAttribute('finish',new T.Float32BufferAttribute(finish,2))
+  geo.setAttribute('finish',new T.Float32BufferAttribute(finish,2))
   geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(joints,4))
   geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4))
   geo.setIndex(faces.concat(tint));geo.computeVertexNormals()
@@ -2971,35 +3043,62 @@ const bayWardrobe=(()=>{
    limbs.push({leg,arm,shin,foot,elbow,s})
   }
   let eyes=joint(head,0,.111),mouth=joint(head,0,.042),outfit=main?fabric(spec.top):null
-  let body=new T.SkinnedMesh(main?(spec.hi??=sew(spec,true)):(spec.low??=sew(spec,false)),main?[shared,outfit]:distant)
+  let body=new T.SkinnedMesh(main?(spec.hi??=sew(spec,true)):(spec.low??=sew(spec,false)),main?[shared,outfit]:shared)
   body.castShadow=body.receiveShadow=true;body.boundingSphere=new T.Sphere(V(0,1,0),1.58)
   g.add(body);root.updateMatrixWorld(true);body.bind(new T.Skeleton(bones))
   if(spec.female)g.scale.set(.96,.958,.96)
   return {root,g,limbs,body,spec,outfit,chest,head,hips,eyes,mouth,phase:0,x:0,z:0,y:0,a:0,vy:0,stepSpeed:0,air:0}
  }
+ // Prepare nearby residents one style at a time while the browser has spare
+ // time. The synchronous close-up path remains available for instant travel.
+ const upcoming=new Set()
+ let idle=0
+ function prepare(spec){
+  if(spec.hi||!window.requestIdleCallback||upcoming.has(spec))return
+  upcoming.add(spec)
+  if(!idle)idle=requestIdleCallback(warm)
+ }
+ function warm(deadline){
+  idle=0
+  for(let spec of upcoming){
+   if(!spec.hi&&deadline.timeRemaining()<9)break
+   upcoming.delete(spec)
+   if(spec.hi)continue
+   spec.hi=sew(spec,true)
+   break
+  }
+  if(upcoming.size)idle=requestIdleCallback(warm)
+ }
  function detail(h){
   let d=(camera.position.x-h.x)**2+(camera.position.z-h.z)**2
-  let rich=d<(h.body.material===shared?324:225)||h.root.parent!==scene
+  let rich=d<(h.body.geometry===h.spec.hi?324:225)||h.root.parent!==scene
+  if(!rich&&d<784&&!h.spec.hi&&h.civil)prepare(h.spec)
   h.body.geometry=rich?(h.spec.hi??=sew(h.spec,true)):h.spec.low
-  h.body.material=rich?shared:distant
+  if(h.body.material!==shared)h.body.material=shared
   h.body.castShadow=d<1024||rich
  }
  function portrait(h){
   h.body.geometry=h.spec.hi??=sew(h.spec,true)
   h.body.material=closeUp
  }
- return {make,detail,portrait}
+ return {make,detail,portrait,prepare}
 })()
 function human(main=false,who=-1,uniform=null){return bayWardrobe.make(main,who,uniform)}
-function animateHuman(h,speed,dt){
+function animateHuman(h,speed,dt,defer=false){
  h.root.position.set(h.x,h.y+((h.x<273&&roadDist(h.x,h.z)>9)?.134:0),h.z);h.root.rotation.y=-h.a
- if(!h.spec.main)bayWardrobe.detail(h)
  let v=h.stepSpeed=dt?damp(h.stepSpeed,min(speed,9),16,dt):speed
+ h.air=dt?damp(h.air,abs(h.vy)>.15?1:0,13,dt):0
+ h.gaitOffset=h.spec.main?0:(((h.id??h.idx??h.spec.id)|0)+1)*2.4
+ h.cadence=1+.041*sin(h.gaitOffset)
+ h.phase+=dt*clamp(v/1.5)*(4.55+min(v,2)*1.38+clamp((v-1.7)/3)*2.27+clamp((v-4.6)/4)*2.2)*h.cadence
+ h.posePending=defer;h.poseGesture=0
+ if(!defer)poseHuman(h)
+}
+function poseHuman(h){
+ h.posePending=false
+ if(!h.spec.main)bayWardrobe.detail(h)
+ let v=h.stepSpeed,air=h.air,offset=h.gaitOffset,cadence=h.cadence
  let stride=clamp(v/1.5),run=clamp((v-1.7)/3),sprint=clamp((v-4.6)/4)
- let air=h.air=dt?damp(h.air,abs(h.vy)>.15?1:0,13,dt):0
- let offset=h.spec.main?0:(((h.id??h.idx??h.spec.id)|0)+1)*2.4
- let cadence=1+.041*sin(offset)
- h.phase+=dt*stride*(4.55+min(v,2)*1.38+run*2.27+sprint*2.2)*cadence
  let t=h.phase+offset,f=sin(t),r=cos(t),breath=sin(elapsed*2.16*cadence+offset)
  let armed=h.spec.main&&equipped>=0&&mode==='play',duck=armed?aim.crouch:0
  let talking=mode==='talk'&&h===partner
@@ -3041,6 +3140,7 @@ function animateHuman(h,speed,dt){
  // Keep a planted sole in the walk cycle, then allow a short flight phase as cadence rises.
  let walk=-ground+.003,flight=-.039+.034*f*f
  h.g.position.y=lerp(lerp(walk,flight,run*clamp((ground-.04)*8)),0,air)+.002*breath
+ if(h.poseGesture)gesture(h,h.poseGesture)
 }
 
 
@@ -3335,7 +3435,7 @@ function begin(){
  if(car.hp<=0)return toast('车辆抛锚，请先维修或换车')
  if(current()[7]==='care'&&car.hp<51)return toast('车辆耐久不足，请到车库修理')
  mission={stage:1,time:current()[4],last:0};waypoint=null
- if(current()[7]==='chase')wanted(2)
+ if(current()[7]==='chase')wanted(2,'任务追击')
  toast(current()[1]+'  /  '+current()[2],5);tone(660,.2)
 }
 function finish(){
@@ -3372,9 +3472,10 @@ function checkGoals(dt){
  }}
 }
 const keys={},held=(...ks)=>ks.some(k=>keys[k]),clearKeys=()=>{for(let k in keys)keys[k]=false}
-let lastReport=null,searching=false
-function wanted(n){
- if(n>0){lastReport={x:player.x,z:player.z};searching=false;evade=0}
+let lastReport=null,searching=false,charge='',pursuitGap=Infinity
+const escapeSeconds=[0,3,4.5,6],breakRange=[0,28,34,41]
+function wanted(n,reason='警方通报'){
+ if(n>0){lastReport={x:player.x,z:player.z};charge=reason;searching=false;pursuitGap=Infinity;evade=0;gunReport=null;reportTime=0}
  if(!heat&&data.parole&&n>0){n++;data.parole=false;save();tone(210,.42)}
  heat=clamp(heat+n,0,3)
  for(let i=0;i<heat;i++){
@@ -3395,7 +3496,12 @@ function wanted(n){
  placeOnRoad(c,v)
  }
 }
-function clearHeat(){lastReport=null;searching=false;heat=evade=busted=0;for(let c of cops){if(!c.claimed){c.mode='off';c.root.visible=false}}policeClear()}
+function clearHeat(){
+ lastReport=gunReport=null;searching=false;charge='';pursuitGap=Infinity
+ heat=evade=busted=reportTime=panicDelay=0
+ for(let c of cops)if(!c.claimed){c.mode='off';c.officer=null;c.root.visible=false;if(near===c)near=null}
+ policeClear()
+}
 function repark(c){
  if(c.hp<=0||serviceBusy(c))return false
  let vertical=abs(c.x-snap(c.x))<=abs(c.z-snap(c.z))
@@ -3457,8 +3563,8 @@ function exitEnter(){
  grace=max(grace,.7)
  return
  }else if(near&&near.mode!=='off'&&dist(near,hero)<5.3&&doorReachable(near,hero.x,hero.z)){
- if(near.mode==='traffic'){wanted(1);toast('街头换车引起了注意')}
- if(near.police&&!near.claimed){near.claimed=true;wanted(1);toast('已夺取巡逻车 · 警方增援正在赶来')}
+ if(near.mode==='traffic'){wanted(1,'抢夺车辆');toast('街头换车引起了注意')}
+ if(near.police&&!near.claimed){near.claimed=true;wanted(1,'抢夺警车');toast('已夺取巡逻车 · 警方增援正在赶来')}
  car=player=near;near=null;hero.root.visible=false;car.mode='player';car.root.visible=true;camYaw=car.a;orbit=0;tone(230,.19)
  }else toast('靠近一辆车再按 F')
 }
@@ -3470,12 +3576,15 @@ function damage(v){
  if(car.hp<=0)stallEngine(car)
  }
 function patrol(dt){
+ if(!heat)return
  policeStep(dt)
- let nearest=Infinity,seen=false
- for(let h of policeUnits)if(h.active&&dist(h,player)<78&&clearSight(h,player)){seen=true;nearest=min(nearest,dist(h,player));lastReport={x:player.x,z:player.z}}
+ if(!heat)return
+ let nearest=Infinity
+ for(let h of policeUnits)if(h.active&&h.tracking)nearest=min(nearest,dist(h,player))
+ if(nearest<Infinity){lastReport.x=player.x;lastReport.z=player.z}
  for(let c of cops)if(c.mode==='cop'){
  let visible=dist(c,player)<78&&clearSight(c,player)
- if(visible){seen=true;lastReport={x:player.x,z:player.z};nearest=min(nearest,dist(c,player))}
+ if(visible){lastReport.x=player.x;lastReport.z=player.z;nearest=min(nearest,dist(c,player))}
  let goal=lastReport||player,d=dist(c,goal),dx=goal.x-c.x,dz=goal.z-c.z
  let via=false
  for(let i=1;i<=6;i++)if(collider(c.x+dx*i/7,c.z+dz*i/7,1.17)){via=true;break}
@@ -3492,10 +3601,12 @@ function patrol(dt){
  if(bump){c.delay+=dt;c.v*=.9}else c.delay=0
  if(c.delay>1.25){c.x=snap(c.x);c.z=snap(c.z);placeOnRoad(c,true);c.delay=0}
  }
- if(!heat)return
- searching=!seen
- if(nearest>41)evade+=dt;else evade=max(0,evade-dt*.8)
- if(evade>6){clearHeat();toast('已甩开追逐');tone(717,.2);return}
+ // The HUD, search behaviour and timer use the same contact test. Brief
+ // sightings pause progress. Only a fresh offence restarts the countdown.
+ pursuitGap=nearest
+ searching=nearest>breakRange[heat]
+ if(searching)evade+=dt
+ if(evade+1e-7>=escapeSeconds[heat]){clearHeat();toast('已甩开追逐');tone(717,.2);return}
 }
 
 let boostOn=false,skid=false
@@ -3565,7 +3676,7 @@ function traffic(dt){
  for(let c of cars){
  if(c.mode==='coast')coast(c,dt)
  if(c.mode==='traffic')streetDriver(c,dt)
- let d=dist(c,player);c.root.visible=c.mode!=='off'&&d<173
+ let d=dist(c,player);c.root.visible=c.mode!=='off'
  if(!c.root.visible)continue
  if(car&&c!==car&&d<5.4){
  let contact=vehicleContact(car,c)
@@ -3573,7 +3684,9 @@ function traffic(dt){
  let dx=car.x-c.x,dz=car.z-c.z
  collisionMove(car,contact.x*(contact.amount+.001),contact.z*(contact.amount+.001),1.45)
  let closing=((c.v*sin(c.a)-car.v*sin(car.a))*dx+(car.v*cos(car.a)-c.v*cos(c.a))*dz)/(d||1)
- if(abs(car.v)>3&&closing>3&&impact<.05){if(closing>15&&!c.police&&heat<3&&impact===0)wanted(1);damage(closing*.56);car.v*=closing>11?-.24:.44;car.side=0}
+ if(abs(car.v)>3&&closing>3&&impact<.05){let approach=(car.v*(cos(car.a)*dz-sin(car.a)*dx)-car.side*(cos(car.a)*dx+sin(car.a)*dz))/(d||1)
+ if(closing>15&&approach>12&&!c.police&&heat<3&&impact===0)wanted(1,'危险撞车')
+ damage(closing*.56);car.v*=closing>11?-.24:.44;car.side=0}
  c.v*=.68
  }}
  syncCar(c,dt)
@@ -3665,7 +3778,13 @@ function sparks(){
 }
 function updateFX(dt){
  let c=showcase.root.visible?showcase:car
- effects.visible=!!c
+ // Keep the same shader light layout in and out of the car.
+ for(let flare of tailLights)flare.visible=!!c
+ if(!c){
+  pool.visible=false
+  for(let l of headlights)l.intensity=0
+  for(let j of jets)j.visible=false
+ }
  if(c){
  effects.position.copy(c.root.position);effects.rotation.y=-c.a;effects.rotation.x=0;pool.visible=c.y<.1
  poolMat.opacity=c.braking?.94:.2+night*.5;poolMat.color.set(boostOn?0x218dff:0xff1537)
@@ -3737,6 +3856,7 @@ for(let i=0;i<12;i++){
 }
 for(let i=0;i<walkers.length;i++){let h=walkers[i];h.id=i;h.wait=0;h.homeX=h.x;h.flee=0;h.root.scale.setScalar(rand(.94,1.08))}
 function gesture(h,f=1){
+ if(h.posePending){h.poseGesture=f;return}
  let q=h.limbs[1].arm;q.rotation.z=.64*f+.18;q.rotation.x=f*(1.67+.44*sin(elapsed*3+h.id))+.24
 }
 function updatePeople(dt){
@@ -3750,23 +3870,24 @@ function updatePeople(dt){
  if(d< (car?8.6:4.7)&&(!talkNear||dist(talkNear,player)>d))talkNear=h
  let a=d<11?atan2(player.x-h.x,h.z-player.z):h.base
  h.a+=wrap(a-h.a)*(1-Math.exp(-dt*5))
- animateHuman(h,0,dt)
+ animateHuman(h,0,dt,true)
  if(d<11)gesture(h,.84+.11*sin(elapsed*4))
  }
  for(let h of walkers){
- if(respawnTick(h,dt)||evadeCrowd(h,dt))continue
- let d=dist(h,player)
- h.root.visible=d<58
+ if((h.down||h.bump||h.flash)&&respawnTick(h,dt))continue
+ if((h.alarmed>0||h.returnPoint)&&evadeCrowd(h,dt))continue
+ let dx=h.x-player.x,dz=h.z-player.z
+ h.root.visible=dx*dx+dz*dz<3364
  if(!h.root.visible){if(!h.chat)pedestrianStep(h,h.v,dt);continue}
  carContact(h);if(h.down)continue
- if(h.chat){animateHuman(h,0,dt);gesture(h,max(.05,sin(elapsed*1.45+PI*h.id)*.68));continue}
+ if(h.chat){animateHuman(h,0,dt,true);gesture(h,max(.05,sin(elapsed*1.45+PI*h.id)*.68));continue}
  let danger=car&&abs(car.v)>5&&hypot(h.x-car.x-sin(car.a)*car.v*.24,h.z-car.z+cos(car.a)*car.v*.24)<4.6
  if(danger){h.flee=1.13;h.dir=h.x>car.x?1:-1;h.wait=0}
  h.flee-=dt;h.wait-=dt
  if(h.flee<=0&&h.wait<0&&rng()<dt*.057)h.wait=rand(1.5,4.1)
  let v=h.flee>0?5.8:h.wait>0?0:h.v
  let speed=pedestrianStep(h,v,dt,h.flee>0)
- animateHuman(h,speed,dt)
+ animateHuman(h,speed,dt,true)
  if(h.flee>0)h.root.rotation.y=-h.dir*PI/2
  else if(h.wait>0)gesture(h,.69)
  else h.root.rotation.y-=h.walkTilt||0
@@ -3774,7 +3895,6 @@ function updatePeople(dt){
 const labelPos=V()
 function personLabels(){
  if(mode!=='play')return
- camera.updateMatrixWorld()
  for(let h of friends){
  let d=dist(h,player);labelPos.set(h.x,2.45+sin(elapsed*2)*.06,h.z).project(camera)
  let ok=!h.down&&h.root.visible&&d<36&&(!armed()||!keys.ADS&&d<17)&&clearSight(camera.position,h)&&labelPos.z<1&&labelPos.z>0&&abs(labelPos.x)<.98&&abs(labelPos.y)<.92
@@ -3900,27 +4020,38 @@ function drawMap(el,large=false){
  c.fillStyle='#74819a';c.fillRect(-4.5,280,9,69)
  for(let [x0,x1,z0,z1] of quays)c.fillRect(x0,z0,x1-x0,z1-z0)
  for(let [x,z] of seaLights){c.fillStyle='#e6ccc7';c.beginPath();c.arc(x,z,11,0,TAU);c.fill()}
- let path=race?[[player.x,player.z],...course.slice(race.index).map(p=>[p.x,p.z])]:route(player,t)
- c.beginPath();if(hasRoute())for(let [x,z] of path)c.lineTo(x,z)
- c.lineJoin='round';c.lineWidth=large?4:3.5;c.strokeStyle=waypoint||jobTarget()?'#ff73bb':'#48ffdf';c.stroke()
+ if(hasRoute()){
+  c.beginPath()
+  if(race){
+   c.moveTo(player.x,player.z)
+   for(let i=race.index;i<course.length;i++)c.lineTo(course[i].x,course[i].z)
+  }else for(let [x,z] of route(player,t))c.lineTo(x,z)
+  c.lineJoin='round';c.lineWidth=large?4:3.5;c.strokeStyle=waypoint||jobTarget()?'#ff73bb':'#48ffdf';c.stroke()
+ }
+ // The circular radar clips everything outside its radius, regardless of heading.
+ const radius=dim/(2*scale)
  function dot(o,col,r,s=''){
+ if(!large&&(o.x-player.x)**2+(o.z-player.z)**2>(radius+r+2)**2)return
  c.save();c.translate(o.x,o.z);c.rotate(a);c.beginPath();c.arc(0,0,r,0,TAU);c.fillStyle=col;c.fill();c.lineWidth=1.3;c.strokeStyle='#11142a';c.stroke()
  if(s){c.font='bold '+r*1.43+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#140c25';c.fillText(s,0,.4)}
  c.restore()}
  if(large){c.font='bold 16px Microsoft YaHei';c.textAlign='center';c.fillStyle='#f9f5ffae'
  for(let [x,z] of [[0,40],[218,-124],[-210,-127],[42,-219],[-39,218],[304,60],[82,322],[70,376],[396,22]])c.fillText(district({x,z}),x,z)}
  if(race){for(let p of course.slice(race.index))dot(p,p===t?'#ffda70':'#6fffe2',p===t?7:3)}else{
- if(panic){c.beginPath();c.arc(panic.x,panic.z,30,0,TAU);c.strokeStyle='#ff697b';c.lineWidth=1.25;c.stroke()}
+ if(gunReport){c.beginPath();c.arc(gunReport.x,gunReport.z,30,0,TAU);c.strokeStyle='#ff697b';c.lineWidth=1.25;c.stroke()}
  conflictMap(c,dot,large)
  for(let f of friends)if(!f.down&&!(job?.kind==="taxi"&&job.npc===f))dot(f,data.friends.includes(f.id)?'#fafafa':'#ff96be',large?10:5,large?f.name[0]:'?')
  for(let g of garages)dot(g,'#d0a0ff',large?10:6,'G')
- for(let c of cars)if(c.mode!=='off'&&(c.hp<=0||serviceBusy(c)))dot(c,'#ffb95f',large?11:6,'!')
+ for(let c of cars)if(c.mode!=='off'&&(c.hp<=0||serviceOrder?.car===c&&!serviceOrder.done))dot(c,'#ffb95f',large?11:6,'!')
  for(let r of ramps)dot(r,'#fa9964',large?7:4,'›')
  for(let b of fleet)dot(b,'#69dfff',large?13:6,large?'⚓':'')
  dot(prison,'#85aeef',large?10:5,large?'▥':'')
  for(let s of sights)dot(s,data.album[s.id]?'#68ffca':'#ffbb6b',large?10:5,large?'◎':'')
  for(let tok of tokens)if(tok.root.visible)dot(tok,'#ffdf61',large?4:2.8)
- for(let c of cops)if(c.mode==='cop')dot(c,floor(elapsed*6)%2?'#ff445f':'#4586fe',5)
+ if(heat){
+  for(let c of cops)if(c.mode==='cop')dot(c,floor(elapsed*6)%2?'#ff445f':'#4586fe',5)
+  for(let h of policeUnits)if(h.active)dot(h,h.tracking?'#ff455c':'#649fff',large?7:4.4,large?'警':'')
+ }
  if(jobTarget())dot(jobTarget(),'#ff96be',large?10:7,'!')
  dot(goal(),'#51fbdd',mission?(large?11:7):(large?8:4.4),'!')
  if(waypoint)dot(waypoint,'#ff74c7',large?9:6,'×')
@@ -3933,35 +4064,125 @@ function drawMap(el,large=false){
  }
  if(!large){c.font='bold 27px Arial';c.fillStyle='#fff';c.textAlign='center';c.fillText('N',220-191*sin(a),229-191*cos(a))}
 }
-const pad=n=>String(floor(n)).padStart(2,'0'), dollars=n=>'$ '+floor(n).toLocaleString('en-US')
+const usdFormatter=new Intl.NumberFormat('en-US')
+const pad=n=>String(floor(n)).padStart(2,'0'), dollars=n=>'$ '+usdFormatter.format(floor(n))
 function toast(msg,time=3){$('toast').textContent=msg;$('toast').classList.add('show');msgTime=time}
-function hud(){
- let t=current(),dest=target(),d=round(dist(player,dest)),path=race?[[player.x,player.z],[dest.x,dest.z]]:route(player,dest)
- while(path.length>2&&hypot(player.x-path[1][0],player.z-path[1][1])<10)path.splice(1,1)
- $('gps').hidden=!hasRoute()
- $('tag').parentElement.hidden=!(race||mission||job||clash||waypoint)
- let ang=atan2(path[1][0]-player.x,player.z-path[1][1])-camYaw-(car?orbit:0)
- $('gps').innerHTML='<b style="transform:rotate('+ang+'rad)">↑</b>'+d+' m'
- $('tag').textContent=waypoint?'GPS　/　自定目的地':'STORY　/　'+pad(data.chapter%6+1)+'　·　'+(mission?'进行中':'可接取')
- $('task').textContent=waypoint?dest.name:t[0]
- $('desc').textContent=waypoint?'按 M 修改路线':mission?(t[7]==='chase'&&heat?'拉开距离，保持 6 秒':t[7]==='jump'&&mission.stage===1?'以 65 km/h 以上飞跃跳台':t[6]+'　'+mission.stage+' / '+(t[5].length-1)):'前往青色标记，按 E 接单'
- $('count').textContent=mission?'◷ '+mission.time.toFixed(1)+' s　　'+dollars(t[3]):''
- if(job&&!waypoint&&!mission){$('tag').textContent='SIDE　/　'+job.npc.name;$('task').textContent=job.npc.title;$('desc').textContent=jobInfo();$('count').textContent=dollars(job.npc.reward)}
- $('stats').textContent=pad(hour)+':'+pad((hour%1)*60)+'　 ◈ '+data.found.length+' / 15'
- $('cash').textContent=dollars(data.cash)
- $('stars').innerHTML=heat?'★'.repeat(heat)+'☆'.repeat(3-heat)+'<small>'+(evade>.1?'脱离追逐 '+(6-evade).toFixed(1)+' s':'正在追逐')+'</small>':data.parole?'<small>保释中 · 下次警力 +1</small>':''
- $('district').textContent=district(player)
- $('hint').style.bottom='10.3%';$('hint').textContent=runGame?'':getPrompt();$('dash').hidden=!car
- if(car){
- $('speed').textContent=String(round(abs(car.v)*3.6)).padStart(3,'0')
- $('model').textContent=(car.v<-.3?'R　':'')+(car.police?'BAY   POLICE':specs[car.type].en)+'　·　'+Math.ceil(car.hp)+'%'
- $('nitro').style.width=car.boost+'%';$('health').style.width=car.hp+'%'
- $('radio').textContent='♫　'+stations[data.radio]+'　 [T]'
+// Shared status fields may be changed by the mission, photo and district HUDs later
+// in the frame. Compare their current text, keeping markup caches for single owners.
+function hudText(node,value){
+ if(node.textContent!==value)node.textContent=value
+}
+function hudHidden(node,value){
+ if(node.hidden!==value)node.hidden=value
+}
+const hudMarkup=new WeakMap()
+function hudHTML(node,value){
+ if(hudMarkup.get(node)===value)return
+ node.innerHTML=value;hudMarkup.set(node,value)
+}
+const gpsArrow=document.createElement('b'),gpsDistance=document.createTextNode('')
+gpsArrow.textContent='↑';$('gps').append(gpsArrow,gpsDistance)
+// Leave a gap above wrapped controls without forcing layout in the animation loop.
+const hudSpacing=new ResizeObserver(entries=>{
+ for(let entry of entries){
+  let height=entry.borderBoxSize[0].blockSize
+  if(entry.target.id==='controls'){
+   const bottom='max(10.3vh, calc(4.6vh + '+Math.ceil(height+5)+'px))'
+   $('hint').style.setProperty('--keys-top',bottom)
+   $('captureTip').style.setProperty('--keys-top',bottom)
+  }else $('captureTip').style.setProperty('--prompt-height',Math.ceil(height+6)+'px')
  }
+})
+hudSpacing.observe($('controls'));hudSpacing.observe($('hint'))
+$('district').style.lineHeight='1.15';$('district').style.marginTop='.3em'
+$('nav').style.bottom='min(4.3vh,calc(8vh - 1.65em - 3px))'
+const wantedStars=document.createTextNode(''),wantedStatus=document.createElement('small')
+$('stars').append(wantedStars,wantedStatus)
+let lastCash=null,radarTime=-1,lastWaterState=null
+function hudControls(wet){
+ const el=$('controls'),order=serviceOrder&&!serviceOrder.done
+ if(wet){
+  // Water inputs change only at boarding range, on a speed readout change or on dispatch.
+  const state=(vessel?round(abs(vessel.v)*3.6):nearestBoat()?-1:-2)*2+(order?1:0)
+  if(lastWaterState===state)return
+  lastWaterState=state
+  waterHUD()
+  hudMarkup.delete(el)
+  if(order)el.insertAdjacentHTML('beforeend','　<b>N 取消维修</b>')
+  return
+ }
+ if(!car||lastWaterState!==null)waterHUD()
+ lastWaterState=null
  let risk=car&&exitCost(car)
- $('controls').innerHTML=(car?'<b class="'+(risk?'unsafe':'')+'">F 下车'+(risk?' −'+risk+' HP':'')+'</b>':'<b>F 上车</b>')+'　'+(showHelp>0?(car?'WASD 驾驶　 Shift 加速　 Space 手刹　 M 地图　 H 帮助':'W / S 前后　 A / D 转身　 Shift 奔跑　 H 帮助'):'Y 潮汐杯　 V 街区　 P 商店　 M 地图　 L 相册　 H 帮助')
- $('combo').textContent=airTime>.29?'AIR　'+airTime.toFixed(2)+' s':drift>10?'DRIFT　'+floor(drift):''
- waterHUD();if(!armed()||elapsed-(hud.lastMap||0)>.055){drawMap($('radar'));hud.lastMap=elapsed}
+ let exit=car?'<b'+(risk?' class="unsafe"':'')+'>F 下车'+(risk?' −'+risk+' HP':'')+'</b>':'<b>F 上车</b>'
+ let text=exit+'　'
+ if(order)text+='<b>N 取消维修</b>　'
+ if(armed()){
+  if(!car)text+=(prefs.strafe||held('ADS','AltLeft','AltRight')?'← →':'A D')+' 转身　B 回身　'
+  if(prefs.help)text+='左键 射击　右键 瞄准　R 换弹　Tab 切枪　0 收起　'
+  text+='<b>Q 急救 ×'+prefs.kits+'</b>　I 军械库'
+ }else if(order)text+=serviceOrder.eta>0?'请勿开动车辆':'可在附近寻找掩护'
+ else{
+  text+=showHelp>0?(car?'WASD 驾驶　 Shift 加速　 Space 手刹　 M 地图　 H 帮助':'W / S 前后　 A / D 转身　 Shift 奔跑　 H 帮助'):'Y 潮汐杯　 V 街区　 P 商店　 M 地图　 L 相册　 H 帮助'
+  if(!race)text+='　<b>G 试枪　I 军械库</b>'
+ }
+ hudHTML(el,text)
+}
+function hud(){
+ const gps=hasRoute(),visible=!!(race||mission||job||clash||waypoint)
+ hudHidden($('gps'),!gps)
+ hudHidden($('tag').parentElement,!visible)
+ if(gps){
+  let dest=target(),next=dest
+  if(!race){
+   const path=route(player,dest)
+   let i=1
+   while(i<path.length-1&&hypot(player.x-path[i][0],player.z-path[i][1])<10)i++
+   next={x:path[i][0],z:path[i][1]}
+  }
+  let ang=atan2(next.x-player.x,player.z-next.z)-camYaw-(car?orbit:0)
+  gpsArrow.style.transform='rotate('+ang+'rad)'
+  hudText(gpsDistance,round(dist(player,dest))+' m')
+ }
+ // Race and clash objectives are populated directly by their own frame handlers.
+ if(visible&&!race&&!clash){
+  if(job&&!waypoint&&!mission){
+   hudText($('tag'),'SIDE　/　'+job.npc.name);hudText($('task'),job.npc.title)
+   hudText($('desc'),jobInfo());hudText($('count'),dollars(job.npc.reward))
+  }else{
+   let t=current()
+   hudText($('tag'),waypoint?'GPS　/　自定目的地':'STORY　/　'+pad(data.chapter%6+1)+'　·　'+(mission?'进行中':'可接取'))
+   hudText($('task'),waypoint?target().name:t[0])
+   hudText($('desc'),waypoint?'按 M 修改路线':mission?(t[7]==='chase'&&heat?'拉开距离，避开警方视线':t[7]==='jump'&&mission.stage===1?'以 65 km/h 以上飞跃跳台':t[6]+'　'+mission.stage+' / '+(t[5].length-1)):'前往青色标记，按 E 接单')
+   hudText($('count'),mission?'◷ '+mission.time.toFixed(1)+' s　　'+dollars(t[3]):'')
+  }
+ }
+ hudText($('stats'),pad(hour)+':'+pad((hour%1)*60)+'　 ◈ '+data.found.length+' / 15')
+ if(data.cash!==lastCash){lastCash=data.cash;hudText($('cash'),dollars(lastCash))}
+ hudText(wantedStars,heat?'★'.repeat(heat)+'☆'.repeat(3-heat):'')
+ hudHidden(wantedStatus,!heat&&!data.parole)
+ const left=heat?(Math.ceil(max(0,escapeSeconds[heat]-evade)*10)/10).toFixed(1)+' s':''
+ hudText(wantedStatus,heat?(searching?'脱离追逐 '+left:evade>0?'被发现 · 暂停 '+left:'避开视线或拉开 '+breakRange[heat]+' m'):data.parole?'已保释 · 下次警力 +1':'')
+ hudText($('district'),district(player))
+ const wet=isWet()
+ if(!wet){
+  $('hint').style.bottom='var(--keys-top,10.3vh)'
+  if(!race&&!clash)hudText($('hint'),runGame?'':getPrompt())
+ }
+ hudHidden($('dash'),!car)
+ if(car){
+  hudText($('speed'),String(round(abs(car.v)*3.6)).padStart(3,'0'))
+  hudText($('model'),(car.v<-.3?'R　':'')+(car.police?'BAY   POLICE':specs[car.type].en)+'　·　'+Math.ceil(car.hp)+'%')
+  $('nitro').style.width=car.boost+'%';$('health').style.width=car.hp+'%'
+  hudText($('radio'),'♫　'+stations[data.radio]+'　 [T]')
+ }
+ if(!wet)hudText($('combo'),airTime>.29?'AIR　'+airTime.toFixed(2)+' s':drift>10?'DRIFT　'+floor(drift):'')
+ hudControls(wet)
+ // Target ~30 Hz while driving and ~20 Hz on foot, independent of display refresh.
+ if(elapsed>=radarTime){
+  drawMap($('radar'))
+  radarTime=elapsed+(car||vessel||race?1/30:1/20)-.0001
+ }
 }
 const panel=$('panel')
 let before='play'
@@ -3971,7 +4192,7 @@ function screen(to){
  mode=to;clearKeys();resetPointer();$('menu').hidden=to!=='menu';$('hud').hidden=to!=='play'
  $('overlay').hidden=to==='play'||to==='menu';panel.className=to==='map'?'wide':''
  if(to==='menu'){$('start').innerHTML=(driveTime?'继续游戏':'开始游戏')+'<span>ENTER　↵</span>';$('saved').textContent='本地自动存档　·　'+data.chapter+' 项委托完成'}
- if(to==='play'){hud();captureAim()}
+ if(to==='play'){radarTime=-1;lastWaterState=null;hud();captureAim()}
  if(ac)ac.resume().catch(()=>{})
 }
 function btn(id,name,key='',main=false){return '<button class="action '+(main?'primary':'')+'" id="'+id+'">'+name+'<span>'+key+'</span></button>'}
@@ -3979,7 +4200,7 @@ function bind(obj){for(let k in obj)$(k).onclick=obj[k]}
 function back(){if(before==='pause')pause();else screen(before)}
 function help(){
  before=mode;screen('help')
- panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['游泳 / 快游 / 返回岸边','WASD / Shift / R'],['驾驶快艇 / 下船','靠近浅蓝船标按 F'],['快艇驾驶位 / 船尾视角','C'],['潮汐杯混合计时赛','Y'],['海湾摄影册','L'],['湾岸商店','P'],['电话叫修 $180 / 进店 $80','N / 紫色 G 处按 E'],['街区列表 / 介入或撤离','V / X'],['手枪 / 步枪 / 霰弹 / 冲锋 / 狙击','1 至 5'],['武器轮盘 / 切枪 / 军械库','Tab / 滚轮 / I'],['移动鼠标转向 / 精瞄','右键按住'],['持枪转身 / 快速回身','← → / B'],['持枪 A D / 开镜时 A D',(prefs.strafe?'横移':'转身')+' / 横移'],['蹲伏 / 急救包','Ctrl / Q'],['持枪切换第一人称与越肩','C'],['狙击镜 2.4× / 5× 切换','Z'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['免费试枪 / 退出无人机挑战','G'],['特别行动 / 放弃行动','V → 特别行动 / X'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车 · 超过 30 km/h 扣血','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转身 · 镜头跟随','A / D　或 ← →'],['驾驶切镜 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>G 在停车后可试用五种武器。I 可改装、换涂装或进入战斗设置。开火前先瞄准，准星不会自动跟随敌人。战斗中按 Q 急救，P 购买补给，脱离追逐后等待 7 秒可自然恢复至 60。按 J 可找人接支线。地图上的青色 ! 是主线起点，靠近后按 E 接单。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或改装所有车型。警方会下车开火。躲开视线 6 秒可脱离追捕。只有警员的致命枪击会让你入狱。</p>'+btn('back','返回','Esc',true)
+ panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['游泳 / 快游 / 返回岸边','WASD / Shift / R'],['驾驶快艇 / 下船','靠近浅蓝船标按 F'],['快艇驾驶位 / 船尾视角','C'],['潮汐杯混合计时赛','Y'],['海湾摄影册','L'],['湾岸商店','P'],['电话叫修 $180 / 进店 $80','N / 紫色 G 处按 E'],['街区列表 / 介入或撤离','V / X'],['手枪 / 步枪 / 霰弹 / 冲锋 / 狙击','1 至 5'],['武器轮盘 / 切枪 / 军械库','Tab / 滚轮 / I'],['移动鼠标转向 / 精瞄','右键按住'],['持枪转身 / 快速回身','← → / B'],['持枪 A D / 开镜时 A D',(prefs.strafe?'横移':'转身')+' / 横移'],['蹲伏 / 急救包','Ctrl / Q'],['持枪切换第一人称与越肩','C'],['狙击镜 2.4× / 5× 切换','Z'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['免费试枪 / 退出无人机挑战','G'],['特别行动 / 放弃行动','V → 特别行动 / X'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车 · 超过 30 km/h 扣血','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转身 · 镜头跟随','A / D　或 ← →'],['驾驶切镜 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['帧率 / 显卡信息','F8'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>G 在停车后可试用五种武器。I 可改装、换涂装或进入战斗设置。开火前先瞄准，准星不会自动跟随敌人。战斗中按 Q 急救，P 购买补给，脱离追逐后等待 7 秒可自然恢复至 60。按 J 可找人接支线。地图上的青色 ! 是主线起点，靠近后按 E 接单。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或改装所有车型。警方会下车开火。右上角显示通缉原因。躲开视线或拉开距离即可脱逃，一至三星分别需要 3、4.5、6 秒。被发现会暂停计时，再犯会重新计时。只有警员的致命枪击会让你入狱。</p>'+btn('back','返回','Esc',true)
  bind({back})
 }
 function pause(){
@@ -4419,28 +4640,31 @@ function conflictHUD(){
  dispatchUI()
  let playing=mode==='play'
  let nearby=playing&&zoneNear&&zoneActors===zoneNear&&!clash
- clashBanner.hidden=!playing||(!clash&&!nearby)
- let counts=crews.map((c,i)=>rivals.filter(h=>h.active&&h.team===i).length)
- let balance=crews.map((c,i)=>'<span style="color:'+c.ink+'">'+c.name+' '+counts[i]+'</span>').join('　/　')
+ hudHidden(clashBanner,!playing||(!clash&&!nearby))
+ let balance=''
+ if(!clashBanner.hidden){
+ const counts=crews.map((c,i)=>rivals.filter(h=>h.active&&h.team===i).length)
+ balance=crews.map((c,i)=>'<span style="color:'+c.ink+'">'+c.name+' '+counts[i]+'</span>').join('　/　')
+ }
  if(nearby){
  $('gps').hidden=true
- clashBanner.innerHTML=zoneNear.owner>=0?crews[zoneNear.owner].name+' 暂占 · '+Math.ceil(zoneNear.regroup)+'s 后再集结':balance
+ hudHTML(clashBanner,zoneNear.owner>=0?crews[zoneNear.owner].name+' 暂占 · '+Math.ceil(zoneNear.regroup)+'s 后再集结':balance)
  }
  if(clash&&playing){
  $('tag').textContent='街区风云　/　争夺中';$('task').textContent=clash.z.name;$('desc').textContent='令两派撤离　·　奖金 '+dollars(clash.z.reward);$('count').textContent=''
- clashBanner.innerHTML=clash.left?balance+'　<small>X 撤出</small>':'冲突结束　·　街区恢复平静'
+ hudHTML(clashBanner,clash.left?balance+'　<small>X 撤出</small>':'冲突结束　·　街区恢复平静')
  $('hint').textContent='';$('gps').hidden=true;marker.visible=false
  }else if(playing&&!runGame&&!job&&!mission&&zoneNear)$('hint').textContent='X　'+(zoneNear.owner>=0?crews[zoneNear.owner].name+'占领　'+Math.ceil(zoneNear.regroup)+'s':'介入冲突')+' · '+zoneNear.name+'　'+dollars(zoneNear.reward)
  let usedTags=[]
  for(let h of rivals){
- if(!playing||!h.active||dist(h,player)>(h.state==='日常'&&!clash&&!op?armed()?20:10:38)||!clearSight(camera.position,h)){h.tag.hidden=true;continue}
+ if(!playing||!h.active||dist(h,player)>(h.state==='日常'&&!clash&&!op?armed()?20:10:38) ){hudHidden(h.tag,true);continue}
  tagVec.set(h.x,2.62,h.z).project(camera)
- h.tag.hidden=tagVec.z>1||tagVec.z<0||abs(tagVec.x)>.93||abs(tagVec.y)>.84
+ hudHidden(h.tag,tagVec.z>1||tagVec.z<0||abs(tagVec.x)>.93||abs(tagVec.y)>.84||!clearSight(camera.position,h))
  if(!h.tag.hidden){
  let x=(tagVec.x+1)*innerWidth/2,y=(1-tagVec.y)*innerHeight/2,ht=max(23,innerHeight*.036)
  for(let j=0;j<10&&usedTags.some(o=>abs(o.x-x)<ht*2.45&&abs(o.y-y)<ht);j++)y-=ht
  if(y<innerHeight*.14){h.tag.hidden=true;continue}
- usedTags.push({x,y});h.tag.style.left=x+'px';h.tag.style.top=y+'px';h.bar.style.width=100*h.hp/h.max+'%';h.stateTag.textContent=h.windup>0?'准备攻击':h.state||'日常'
+ usedTags.push({x,y});h.tag.style.left=x+'px';h.tag.style.top=y+'px';h.bar.style.width=100*h.hp/h.max+'%';hudText(h.stateTag,h.windup>0?'准备攻击':h.state||'日常')
  }
  }
  if(op)missionHUD()
@@ -4486,7 +4710,7 @@ function citizenEvent(h,dmg,caused=true){
  if(job?.npc===h){job=null;waypoint=null}
  if(caused||h.name)toast(h.name?h.name+' 已倒下　·　24 秒后返回':'路人倒下　·　通缉升级',2.3)
  }
- if(caused&&(alarmCooldown<=0||!h.hp)){wanted(!h.hp?2:1);alarmCooldown=3}
+ if(caused&&(alarmCooldown<=0||!h.hp)){wanted(!h.hp?2:1,!h.hp?'致人倒地':'伤害行人');alarmCooldown=3}
  pendingAlarm={x:h.x,z:h.z}
 }
 function carContact(h){
@@ -4726,16 +4950,14 @@ function marketKey(){
  else if(mode==='play'||mode==='pause'){if(runGame||clash){toast('请先结束当前挑战');return}shop()}
 }
 
-let panic=null,panicDelay=0,reportTime=0
+let panic=null,panicDelay=0,reportTime=0,gunReport=null
 const dispatch=document.createElement('div');dispatch.id='dispatch';$('hud').appendChild(dispatch)
 function disturbance(where,police=false){
- let fresh=!panic||panic.left<3||dist(panic,where)>28
- if(fresh)panic={x:where.x,z:where.z,left:5.5,call:false}
- else panic.left=5.5
+ panic={x:where.x,z:where.z,left:5.5}
  if(police&&panicDelay<=0){
- panic.call=true;panicDelay=6.5
+ panicDelay=6.5
  let witness=citizens.some(h=>h.root.visible&&!h.down&&dist(h,where)<32&&clearSight(h,where))
- if(!heat){reportTime=witness?1.25:2.6;panic.witness=witness;tone(420,.12)}else wanted(1)
+ if(!heat){reportTime=witness?1.25:2.6;gunReport={x:where.x,z:where.z,witness};tone(420,.12)}else wanted(1,'街头开枪')
  }
  for(let h of citizens)if(!h.down&&dist(h,where)<30){
  h.alarmed=4.4+1.3*sin(h.id);h.avoid={x:where.x,z:where.z}
@@ -4768,13 +4990,24 @@ function evadeCrowd(h,dt){
 }
 function cityResponse(dt){
  panicDelay=max(0,panicDelay-dt)
- if(reportTime>0&&(reportTime-=dt)<=0&&panic&&panic.call&&!heat&&!runGame&&!clash){wanted(1);lastReport={x:panic.x,z:panic.z}}
+ if(reportTime>0&&(reportTime-=dt)<=0){
+  const report=gunReport
+  reportTime=0;gunReport=null
+  if(report&&!heat&&!runGame&&!clash){wanted(1,'街头开枪');lastReport=report}
+ }
  if(pendingAlarm){disturbance(pendingAlarm);pendingAlarm=null}
  if(panic&&(panic.left-=dt)<=0)panic=null
 }
 function dispatchUI(){
- dispatch.hidden=!panic&&!heat
- if(!dispatch.hidden)dispatch.textContent=heat?(searching?'搜索失踪地点　':'警方追击　')+'警车 '+cops.filter(c=>c.mode==='cop').length+' · 警员 '+policeUnits.filter(h=>h.active).length+(panic?'　·　人群疏散':''):reportTime>0?(panic?.witness?'目击者正在报警':'正在调查枪声'):'街区警报　·　人群疏散中'
+ const hidden=!heat&&!gunReport
+ if(dispatch.hidden!==hidden)dispatch.hidden=hidden
+ if(hidden){if(dispatch.textContent)dispatch.textContent='';return}
+ let label
+ if(heat){
+  const info=pursuitGap===Infinity?'已脱离视线':(searching?'已拉开距离':'最近警力 '+round(pursuitGap)+' m')
+  label=charge+'　·　'+info
+ }else label=gunReport.witness?'目击者正在报警':'正在调查枪声'
+ if(dispatch.textContent!==label)dispatch.textContent=label
 }
 
 
@@ -6106,7 +6339,7 @@ function battleSound(type,source,index=0){battleAtmos.sound(type,source,index)}
 function atmosphereFrame(dt){battleAtmos.frame(dt)}
 
 // Dedicated first-person layer; all resources are constructed once.
-let makeDisplayGun;
+let makeDisplayGun,prepareHands;
 const drawHands=(()=>{
  const layer=new T.Scene(), cam=new T.PerspectiveCamera(52,1,.01,20), rig=new T.Group();layer.add(rig);
  const fill=new T.HemisphereLight(0xcbd9e7,0x8b786c,1.25),key=new T.DirectionalLight(0xffd5ad,2.8),rim=new T.DirectionalLight(0x9cd5ff,1.6)
@@ -6450,6 +6683,11 @@ const drawHands=(()=>{
  }
  // Unparented group facing -Z. Bounds are in local coordinates.
  // Geometries and non-paint materials are shared; only paintMaterial is disposable.
+ prepareHands=()=>{
+  // Match the direct-to-canvas lighting of the first-person pass.
+  renderer.compileAsync(layer,cam)
+  for(const map of [brush,weave,insignia,serial.map])renderer.initTexture(map)
+ }
  makeDisplayGun=function(index,skin){
   const i=Math.max(0,Math.min(4,index|0)),result=models[i].clone(true);
   for(const name of ['viewmodel-hands','viewmodel-flash']){const item=result.getObjectByName(name);if(item)item.parent.remove(item)}
@@ -6731,8 +6969,8 @@ function coverRay(at,dir,limit,from,to,fast=false,pad=0){
  record(boxDistance(x,y-lerp(hood,roof,t),z-(z0+z1)/2,ax,v,az,lerp(.899,[.71,.76,.799,.71][i],t)+pad,(roof-hood)/6+pad,(z1-z0)/2+pad),'metal',b)
  }
  }else{
- b.root.updateMatrixWorld(true);bulletRay.set(at,dir);bulletRay.far=distance
- for(let h of bulletRay.intersectObject(b.far?.visible?b.far:b.body,true)){
+ b.root.updateWorldMatrix(true,true);bulletRay.set(at,dir);bulletRay.far=distance
+ for(let h of bulletRay.intersectObject(b.body,true)){
  if(!h.object.visible||h.object.isSprite||h.object.material===shadowMat||h.object.material.transparent&&h.object.material!==glassBroken)continue
  record(h.distance,isCarGlass(h.object.material)?'glass':'metal',b);break
  }}
@@ -6920,7 +7158,18 @@ $('hud').insertAdjacentHTML('beforeend','<canvas id="reticle"></canvas><div id="
 let dial=$('wheelUI'),ctxAim=$('reticle').getContext('2d')
 function drawReticle(){
  let w=innerWidth,h=innerHeight,c=ctxAim,r=c.canvas
- if(r.width!==w||r.height!==h){r.width=w;r.height=h}
+ if(r.width!==w||r.height!==h){r.width=w;r.height=h;drawReticle.idle=false}
+ // Canvas pixels persist. Reuse a steady crosshair until its spread, zoom or feedback changes.
+ if(aim.dial&&aim.injury<=0&&data.life>=30&&!drawReticle.idle&&!drawReticle.wasFull&&drawReticle.dial)return
+ drawReticle.dial=aim.dial
+ const idle=armed()&&!aim.dial&&!clash&&aim.injury<=0&&data.life>=30&&aim.ads<.0001&&
+  hitTime<=0&&aim.kill<=0&&aim.notice<=0&&reloading<=0
+ if(idle){
+  const gap=clamp(4+spreadAngle(equipped)*h/(2*Math.tan(rad(camera.fov/2))),4,52)
+  if(drawReticle.idle&&drawReticle.gun===equipped&&drawReticle.gap===gap)return
+  drawReticle.gap=gap;drawReticle.gun=equipped
+ }
+ drawReticle.idle=idle
  let full=aim.injury>0||data.life<30||equipped===4&&aim.ads>.7
  if(!full&&!drawReticle.wasFull)c.clearRect(w/2-105,h/2-105,210,210)
  else c.clearRect(0,0,w,h)
@@ -6949,8 +7198,8 @@ function drawReticle(){
  if(scoping){
  c.save();c.globalAlpha=clamp((aim.ads-.73)/.2)
  let radius=h*.414
- c.font='bold 14px Arial';c.fillStyle='#a9ffec';c.textAlign='center';c.fillText(prefs.scopeWide?'2.4×   /   Z':'5×   /   Z',0,radius+21)
  c.fillStyle='#080914ed';c.beginPath();c.rect(-w/2,-h/2,w,h);c.arc(0,0,radius,0,TAU);c.fill('evenodd')
+ c.font='bold 14px Arial';c.fillStyle='#a9ffec';c.textAlign='center';c.fillText(prefs.scopeWide?'2.4×   /   Z':'5×   /   Z',-.8*radius,.81*radius)
  c.strokeStyle='#151620';c.lineWidth=6;c.beginPath();c.arc(0,0,radius,0,TAU);c.stroke()
  c.lineWidth=1.25;c.beginPath()
  for(let i=0;i<4;i++){
@@ -6959,7 +7208,7 @@ function drawReticle(){
  }
  c.stroke();c.restore()
  }
- let gap=clamp(4+spreadAngle(equipped)*h/(2*Math.tan(rad(camera.fov/2))),4,52)
+ let gap=idle?drawReticle.gap:clamp(4+spreadAngle(equipped)*h/(2*Math.tan(rad(camera.fov/2))),4,52)
  c.shadowBlur=3;c.shadowColor='#101326';c.lineWidth=2;c.strokeStyle='#fff';c.fillStyle=scoping?'#ff433c':'#fff'
  if(!scoping){
  c.beginPath()
@@ -6977,32 +7226,47 @@ function drawReticle(){
  if(reloading>0){c.beginPath();c.strokeStyle='#84ffdf';c.arc(0,0,26,-PI/2,TAU*(1-reloading/reloadDuration(equipped))-PI/2);c.stroke();c.fillText('换弹中',0,69)}
  c.restore()
 }
+// The five slots and ammunition readout remain mounted across pause and weapon changes.
+dial.innerHTML=powers.map((p,i)=>'<div style="left:'+(50+37*sin(i*TAU/5))+'%;top:'+(50-37*cos(i*TAU/5))+'%"><small>0'+(i+1)+'</small>'+p[0]+'<small></small></div>').join('')+'<strong><small>松开 Tab 确认</small></strong>'
+const dialSlots=Array.from(dial.querySelectorAll('div')),dialLabel=document.createTextNode('')
+dial.lastElementChild.prepend(dialLabel)
+const powerReadout=$('power'),chargeFill=$('charge'),captureTip=$('captureTip')
+captureTip.style.bottom='max(17vh,calc(var(--keys-top,10.3vh) + var(--prompt-height,0px)))'
+powerReadout.innerHTML='<small></small><b></b> <em></em>'
+const [weaponHeading,weaponRounds,weaponCapacity]=powerReadout.children
+let lastGunPaint,lastGunColor
 function combatHUD(){
- let show=armed()
- $('game').style.cursor=show&&!aim.fallback?'none':''
- $('focus').hidden=true;$('arsenal').hidden=!show;$('challenge').hidden=!runGame||!show
- $('captureTip').hidden=!show||captured()||aim.dial
- $('captureTip').textContent=aim.fallback?'浏览器限制了鼠标锁定　·　← → 转身　移动鼠标瞄准　K 开火':'单击画面进入鼠标控制　·　Esc 暂停'
- dial.hidden=!aim.dial
+ const show=armed(),game=$('game')
+ game.style.cursor=show&&!aim.fallback?'none':''
+ game.style.filter=show&&prefs.motion&&aim.sprint>.18?'blur('+(aim.sprint*prefs.motion*.013)+'px)':''
+ hudHidden($('focus'),true);hudHidden($('arsenal'),!show);hudHidden($('challenge'),!runGame||!show)
+ const tip=show&&!captured()&&!aim.dial
+ hudHidden(captureTip,!tip)
+ if(tip)hudText(captureTip,aim.fallback?'浏览器限制了鼠标锁定　·　← → 转身　移动鼠标瞄准　K 开火':'单击画面进入鼠标控制　·　Esc 暂停')
+ hudHidden(dial,!aim.dial)
  if(mode!=='play')return
- if(show||aim.injury>0||data.life<30){$('reticle').hidden=false;drawReticle()}else $('reticle').hidden=true
+ const reticle=show||aim.injury>0||data.life<30
+ hudHidden(ctxAim.canvas,!reticle)
+ if(reticle)drawReticle()
  if(aim.dial){
- let id=aim.choice,selected=id<0?'收起武器':runGame||owned('p'+id)?powers[id][5]:'尚未解锁 · P 购买'
- dial.innerHTML=powers.map((p,i)=>'<div class="'+(i===id?'picked':'')+'" style="left:'+(50+37*sin(i*TAU/5))+'%;top:'+(50-37*cos(i*TAU/5))+'%"><small>0'+(i+1)+'</small>'+p[0]+'<small>'+(runGame||owned('p'+i)?ammo[i]+' / '+capacity(i):'未解锁')+'</small></div>').join('')+'<strong>'+selected+'<small>松开 Tab 确认</small></strong>'
+  let id=aim.choice
+  hudText(dialLabel,id<0?'收起武器':runGame||owned('p'+id)?powers[id][5]:'尚未解锁 · P 购买')
+  for(let i=0;i<dialSlots.length;i++){
+   const slot=dialSlots[i];slot.classList.toggle('picked',i===id)
+   hudText(slot.lastElementChild,runGame||owned('p'+i)?ammo[i]+' / '+capacity(i):'未解锁')
+  }
  }
- if(!show){
- $('game').style.filter=''
- if(!race&&!isWet())$('controls').innerHTML+='　<b>G 试枪　I 军械库</b>'
- return
+ if(!show)return
+ const i=equipped,paint=paintGun(i),cap=capacity(i)
+ if(lastGunPaint!==paint){
+  lastGunPaint=paint;lastGunColor='#'+hex(paint).getHexString()
+  chargeFill.style.background=lastGunColor
  }
- let i=equipped,p=powers[i],color='#'+hex(paintGun(i)).getHexString()
- $('power').innerHTML='<small>'+p[0]+'　/　LV '+pad(levelGun(i))+'</small><b>'+pad(ammo[i])+'</b> <em> / '+capacity(i)+'</em>'
- $('power').style.color=ammo[i]<capacity(i)*.22?'#ff8264':color
- $('charge').style.width=(reloading>0?100*(1-reloading/reloadDuration(i)):ammo[i]*100/capacity(i))+'%';$('charge').style.background=color
- $('howto').textContent=reloading>0?'正在换弹':i===4?'Z 变倍　'+(prefs.scopeWide?'2.4×':'5×')+(runGame?'　G 退出':''):runGame?'G 退出试枪':car?'车内射击':prefs.first?'第一人称　/　C 越肩':'越肩　/　C 第一人称'
- let exit=car?$('controls').querySelector('b')?.outerHTML||'<b>F 下车</b>':'<b>F 上车</b>'
- $('controls').innerHTML=exit+'　'+(!car?(prefs.strafe?'← →':'A D')+' 转身　B 回身　':'')+(prefs.help?'左键 射击　右键 瞄准　R 换弹　Tab 切枪　0 收起　':'')+'<b>Q 急救 ×'+prefs.kits+'</b>　I 军械库'
- $('game').style.filter=prefs.motion&&aim.sprint>.18?'blur('+(aim.sprint*prefs.motion*.013)+'px)':''
+ hudText(weaponHeading,powers[i][0]+'　/　LV '+pad(levelGun(i)))
+ hudText(weaponRounds,pad(ammo[i]));hudText(weaponCapacity,' / '+cap)
+ powerReadout.style.color=ammo[i]<cap*.22?'#ff8264':lastGunColor
+ chargeFill.style.width=(reloading>0?100*(1-reloading/reloadDuration(i)):ammo[i]*100/cap)+'%'
+ hudText($('howto'),reloading>0?'正在换弹':i===4?'Z 变倍　'+(prefs.scopeWide?'2.4×':'5×')+(runGame?'　G 退出':''):runGame?'G 退出试枪':car?'车内射击':prefs.first?'第一人称　/　C 越肩':'越肩　/　C 第一人称')
 }
 
 // Patrol officers use the same cover and damage rules as other combatants.
@@ -7029,7 +7293,7 @@ function policeClear(){
 }
 function policeHit(h,damage,caused=true){
  if(!h.active)return
- if(caused)wanted(1)
+ if(caused)wanted(1,'袭击警员')
  h.hp=max(0,h.hp-damage);h.hit=.25;h.stun=.35;h.windup=0
  if(!h.hp){h.active=false;h.fall=2.5;h.cool=0;if(h.vehicle)h.vehicle.officer=null;toast('警员倒地 · 警方请求增援',1.5)}
 }
@@ -7050,8 +7314,9 @@ function policeStep(dt){
  for(let h of policeUnits){
  if(!h.active){if(h.fall>0){h.fall-=dt;h.g.rotation.z=1.5*clamp((2.5-h.fall)/.4);h.root.visible=h.fall>0}continue}
  h.hit=max(0,h.hit-dt);h.stun=max(0,h.stun-dt);h.cool-=dt;h.bump=max(0,(h.bump||0)-dt);carContact(h);if(!h.active)continue
- let see=heat&&clearSight(h,player),d=dist(h,player)
- if(see){h.lastSeen={x:player.x,z:player.z};h.search=5}else{h.search=max(0,h.search-dt);h.windup=0}
+ let d=dist(h,player),see=heat&&d<78&&clearSight(h,player)
+ h.tracking=!!see
+ if(see){h.lastSeen??={};h.lastSeen.x=player.x;h.lastSeen.z=player.z;h.search=5}else{h.search=max(0,h.search-dt);h.windup=0}
  let goal=see?player:h.search>0?h.lastSeen:null,velocity=0
  if(goal){let a=atan2(goal.x-h.x,h.z-goal.z);h.a=a
  if(h.stun<=0){velocity=see?(d>12?2.1:d<5?-1.2:0):1.5;let x=h.x,z=h.z;collisionMove(h,sin(a)*velocity*dt,-cos(a)*velocity*dt,.43);if(cars.some(v=>v.mode!=='off'&&abs(v.x-h.x)<3.6&&abs(v.z-h.z)<3.6&&carBoxes(v).some(b=>circleBox(h.x,h.z,.43,b)))){h.x=x;h.z=z}}
@@ -7090,7 +7355,7 @@ function policeStep(dt){
  }
  if(!heat)return
  for(let i=0;i<heat;i++){let c=cops[i],h=policeUnits[i];if(!h.active&&h.fall<=0&&c.mode==='cop'&&dist(c,player)<27)policeDeploy(h,c)}
- if((policeReinforce-=dt)<=0){
+ if(!searching&&(policeReinforce-=dt)<=0){
  policeReinforce=9
  for(let i=0;i<heat;i++){
  let c=cops[i],h=policeUnits[i]
@@ -7426,11 +7691,11 @@ function serviceStep(dt){
 const assistance=document.createElement('div')
 assistance.id='assistance';$('hud').appendChild(assistance)
 assistance.innerHTML='<small></small><strong></strong><span></span><i><b></b></i>'
+const [serviceLabel,serviceState,serviceHint,serviceProgress]=assistance.children
 let smokeClock=0
 function serviceHUD(){
- const o=serviceOrder,v=o?.car||car||serviceTarget()
- assistance.hidden=mode!=='play'||!!race||!!runGame||!v||(!o&&v.hp>28)
- if(mode==='play'&&elapsed>=smokeClock){
+ if(mode!=='play'){hudHidden(assistance,true);return}
+ if(elapsed>=smokeClock){
  smokeClock=elapsed+.16
  for(let c of cars)if(c.hp<=0&&c.mode!=='off'&&dist(c,player)<55){
  let x=c.x+sin(c.a)*1.59,z=c.z-cos(c.a)*1.59
@@ -7439,15 +7704,18 @@ function serviceHUD(){
  p.material.color.set(0x77797b);p.userData.h=1.13;p.userData.life=1.35
  }
  }
- if(assistance.hidden)return
- if(o&&!o.done)$('controls').innerHTML=(car?'<b>F 下车</b>':vessel?'<b>F 下船</b>':isWet()?'':near?'<b>F 上车</b>':'')+'　N 取消维修　·　'+(o.eta>0?'请勿开动车辆':'可在附近寻找掩护')
- let [label,state,hint,progress]=assistance.children
+ const o=serviceOrder,v=o?.car||car||serviceTarget()
+ const hidden=!!race||!!runGame||!v||(!o&&v.hp>28)
+ hudHidden(assistance,hidden)
+ if(hidden)return
+ assistance.style.top=car&&heat&&innerHeight<=630?'calc(23vh + 32px)':''
  let phase=o?.eta>0?'师傅赶来':onSite?.ready?'检修中':'正在靠近'
  let seconds=o?(o.eta>0?o.eta:o.duration-o.work):0
- label.textContent=(o?'湾岸救援':'车辆状况')+'　/　'+(v.police?'巡逻车':specs[v.type].name)
- state.textContent=o?(o.done?(o.aborted?'维修中断':'维修完成'):phase+'　'+max(0,seconds).toFixed(1)+' s'):v.hp<=0?'车辆抛锚':'耐久偏低　'+Math.ceil(v.hp)+'%'
- hint.textContent=o?(o.done?'':(heat?'追捕仍在继续　':'')+'N 取消并退款　·　'+round(dist(player,v))+' m'):'停车按 N 叫修 $180　·　进店 $80'
- progress.hidden=!o||o.done;if(o)progress.firstChild.style.width=(o.eta>0?(1-o.eta/8):o.work/o.duration)*100+'%'
+ hudText(serviceLabel,(o?'湾岸救援':'车辆状况')+'　/　'+(v.police?'巡逻车':specs[v.type].name))
+ hudText(serviceState,o?(o.done?(o.aborted?'维修中断':'维修完成'):phase+'　'+max(0,seconds).toFixed(1)+' s'):v.hp<=0?'车辆抛锚':'耐久偏低　'+Math.ceil(v.hp)+'%')
+ hudText(serviceHint,o?(o.done?'':(heat?'追捕仍在继续　':'')+'N 取消并退款　·　'+round(dist(player,v))+' m'):'停车按 N 叫修 $180　·　进店 $80')
+ hudHidden(serviceProgress,!o||o.done)
+ if(o&&!o.done)serviceProgress.firstChild.style.width=(o.eta>0?(1-o.eta/8):o.work/o.duration)*100+'%'
 }
 
 // Fill the sidewalk lanes with pedestrians; keep all story, race and spawn seeds intact.
@@ -7484,6 +7752,18 @@ function serviceHUD(){
  }
  seed=before
 }
+// Animation phase and position advance on every physics tick. Resolve the
+// last pose before rendering or a precise bullet query, whichever comes first.
+// Three traverses even invisible children when updating world transforms.
+for(let h of citizens){
+ const sync=h.root.updateMatrixWorld
+ h.root.updateMatrixWorld=function(force){
+  if(!this.visible)return
+  if(h.posePending&&!h.down)poseHuman(h)
+  sync.call(this,force)
+ }
+}
+for(let h of citizens.filter(h=>dist(h,player)<28).sort((a,b)=>dist(a,player)-dist(b,player)))bayWardrobe.prepare(h.spec)
 // Allow for a swinging arm and the lean of tree trunks above shoulder height.
 // Repair the original random spawn only once, before anyone is visible.
 for(let h of walkers){
@@ -7685,10 +7965,10 @@ const passingLights=(()=>{
   flares.count=pools.count=0
   if((night>.03||heat)&&!race&&mode!=='menu'&&mode!=='garage'){
    for(let c of cars){
-    if(!c.root.visible||!['traffic','coast','cop'].includes(c.mode)&&!c.police||c.hp<=0||c===car&&!c.police)continue
+    if(!c.root.visible||c.mode!=='traffic'&&c.mode!=='coast'&&c.mode!=='cop'&&!c.police||c.hp<=0||c===car&&!c.police)continue
     let dx=camera.position.x-c.x,dz=camera.position.z-c.z,range=hypot(dx,dz)
     if(range>162||range<1.2)continue
-    const sa=sin(c.a),ca=cos(c.a),dot=(dx*sa-dz*ca)/range,brightness=night*clamp((170-range)/48)
+    const sa=sin(c.a),ca=cos(c.a),dot=(dx*sa-dz*ca)/range,brightness=night*clamp((162-range)/48)
     const height=[.61,.77,.914,.61][c.type],b=clamp((dot+.12)*1.42)
     if(c!==car){
      for(let s of [-1,1]){
@@ -7697,20 +7977,50 @@ const passingLights=(()=>{
       if(dot<.08)add(flares,c.x-2.41*sa+side*ca,c.y+height+.075,c.z+2.41*ca+side*sa,r*1.43,r,0xff2035,brightness*(c.braking?1:.48)*clamp((.08-dot)*1.8))
      }
      if(c.y<.08&&range<87){
-      add(pools,c.x+sa*6.28,.036,c.z-ca*6.28,4.87,10.42,0xffe5b9,.156*brightness,c.a)
-      add(pools,c.x-sa*2.92,.042,c.z+ca*2.92,2.96,3.65,0xff002c,(c.braking?.35:.15)*brightness,c.a)
+      const spill=brightness*clamp((87-range)/24)
+      add(pools,c.x+sa*6.28,.036,c.z-ca*6.28,4.87,10.42,0xffe5b9,.156*spill,c.a)
+      add(pools,c.x-sa*2.92,.042,c.z+ca*2.92,2.96,3.65,0xff002c,(c.braking?.35:.15)*spill,c.a)
      }
     }
-    if(c.police){
+    if(c.police&&!c.claimed&&heat){
      const s=floor(elapsed*8)%2?1:-1,col=s===1?0x168aff:0xff142c
-     add(flares,c.x+.45*s*ca,c.y+1.79,c.z+.45*s*sa,2.8,1.34,col,.7)
-     if(c.y<.08)add(pools,c.x+1.86*s*ca,.04,c.z+1.86*s*sa,5,6,col,.34,c.a)
+     add(flares,c.x+.45*s*ca,c.y+1.79,c.z+.45*s*sa,2.8,1.34,col,.7*clamp((162-range)/40))
+     if(c.y<.08)add(pools,c.x+1.86*s*ca,.04,c.z+1.86*s*sa,5,6,col,.34*clamp((162-range)/40),c.a)
     }
    }
   }
   for(let o of [flares,pools]){
    o.visible=o.count>0
    if(o.visible){o.instanceMatrix.needsUpdate=true;o.instanceColor.needsUpdate=true}
+  }
+ }
+})()
+
+// Keep the same body, glass, rims and lights on every street. Never cull simulation.
+const selectRoadCars=(()=>{
+ const frustum=new T.Frustum(),vp=new T.Matrix4(),ball=new T.Sphere(V(),3.4)
+ const buildings=solids.filter(b=>!b.round&&!b.prop&&b.h>=7&&b.w>5&&b.d>5)
+ function obscured(p,c,dx,dz){
+  // Intersect the entire bundle of rays with a conservatively inset solid building.
+  let invX=1/(dx||1e-9),invZ=1/(dz||1e-9)
+  for(let b of buildings){
+   if(b.h<max(p.y,c.y+3.4)+.3)continue
+   const x=(b.x-p.x)*invX,z=(b.z-p.z)*invZ
+   const w=(b.w-3.5)*abs(invX),d=(b.d-3.5)*abs(invZ)
+   if(max(.01,x-w,z-d)<min(.99,x+w,z+d))return true
+  }
+  return false
+ }
+ return ()=>{
+  if((mode!=='play'&&mode!=='lens'&&mode!=='talk')||race||sentence)return
+  const p=camera.position,mirror=data.quality&&(p.x>300||p.x< -263||abs(p.z)>262||isWet()||skyU.rain.value>.12)
+  frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+  for(let c of cars){
+   if(c===car||c.mode==='off')continue
+   let dx=c.x-p.x,dz=c.z-p.z
+   if(dx*dx+dz*dz<82*82){c.root.visible=true;continue}
+   ball.center.set(c.x,c.y+1,c.z)
+   c.root.visible=(mirror||frustum.intersectsSphere(ball))&&!obscured(p,c,dx,dz)
   }
  }
 })()
@@ -7811,15 +8121,34 @@ const cinema=(()=>{
  surface.material=mat;renderer.setRenderTarget(target);renderer.render(stage,lens)
  }
  const size=new T.Vector2()
+ // Warm the pedestrian shader against the actual lighting and render target.
+ let warmed=false,handsReady=false
+ function prepareArsenal(){
+  if(handsReady||mode!=='menu')return
+  handsReady=true
+  prepareHands()
+ }
+ function prepareWalk(){
+  if(warmed||mode!=='menu')return
+  warmed=true
+  renderer.compileAsync(hero.root,camera,scene)
+ }
  return ()=>{
- if(!capable||data.quality===0){renderer.render(scene,camera);return}
+ if(!capable||data.quality===0){renderer.render(scene,camera);prepareWalk();prepareArsenal();return}
  renderer.getDrawingBufferSize(size)
  const w=size.x,h=size.y
  if(worldBuffer.width!==w||worldBuffer.height!==h){
  worldBuffer.setSize(w,h);for(let rt of glowTargets)rt.setSize(max(1,w>>2),max(1,h>>2))
  px.set(1/w,1/h)
  }
- renderer.setRenderTarget(worldBuffer);renderer.render(scene,camera)
+ renderer.setRenderTarget(worldBuffer)
+ // Reflection and main pass share all transforms for this frame.
+ if(mirrorRendered){
+  const auto=scene.matrixWorldAutoUpdate
+  try{scene.matrixWorldAutoUpdate=false;renderer.render(scene,camera)}
+  finally{scene.matrixWorldAutoUpdate=auto;mirrorRendered=false}
+ }else renderer.render(scene,camera)
+ prepareWalk()
  u.cm.value=worldBuffer.texture;axis.set(4/w,0);draw(blur,glowTargets[0])
  u.cm.value=glowTargets[0].texture;axis.set(0,4/h);draw(blur,glowTargets[1])
  u.portrait.value=mode==='talk'?1:0;u.scale.value=h*.091
@@ -7827,7 +8156,7 @@ const cinema=(()=>{
  uvSun.copy(skyU.sunDir.value).multiplyScalar(100).add(camera.position).project(camera)
  uvSun.x=uvSun.x*.5+.5;uvSun.y=uvSun.y*.5+.5
  uvSun.z=uvSun.z>1||uvSun.x<=0||uvSun.y<=0||uvSun.x>=1||uvSun.y>=1?0:(1-night)*(1-skyU.rain.value)
- draw(final,null)
+ draw(final,null);prepareArsenal()
  }
 })()
 
@@ -7928,18 +8257,26 @@ addEventListener('pointermove',e=>{
  tilt=clamp(tilt+e.movementY*.002,.02,.85)
 })
 addEventListener('contextmenu',e=>e.preventDefault())
-let renderScale=1,scaleClock=0,scaleCount=0,scaleAt=0
+let renderScale=1,scaleClock=0,scaleCount=0,scaleAt=0,fastSeconds=0
+addEventListener('visibilitychange',()=>{scaleClock=scaleCount=fastSeconds=0;clock.getDelta()})
 function adaptResolution(dt){
- if(data.quality!==1||mode!=='play'||aim.dial||elapsed-scaleAt<1.2)return
+ if(data.quality!==1||mode!=='play'||aim.dial||elapsed-scaleAt<1.35||document.hidden)return
  scaleClock+=dt;scaleCount++
- if(scaleClock<2.6)return
- let fps=scaleCount/scaleClock
+ if(scaleClock<1.4)return
+ let fps=scaleCount/scaleClock,target=renderScale
+ fastSeconds=fps>58?fastSeconds+scaleClock*(fps>72?1:.5):0
  scaleClock=scaleCount=0
- if(fps<58&&renderScale>.84){renderScale=max(.84,renderScale-.08);scaleAt=elapsed;resize()}
- else if(fps>65&&renderScale<1){renderScale=min(1,renderScale+.08);scaleAt=elapsed;resize()}
+ if(fps<53)target=max(.70,renderScale-(fps<38?.16:.08))
+ else if(fastSeconds>4)target=min(1,renderScale+.08)
+ if(abs(target-renderScale)>.01){
+  renderScale=target;scaleAt=elapsed;fastSeconds=0;resize()
+ }
 }
 function resize(){
- const ratio=[.75,renderScale,1.5][data.quality];renderer.setPixelRatio(min(devicePixelRatio*ratio,1.75,2100/innerWidth));renderer.setSize(innerWidth,innerHeight)
+ const ceiling=min(devicePixelRatio,1.75,2100/innerWidth)
+ const ratio=[ceiling*.75,ceiling*renderScale,min(devicePixelRatio*1.5,1.75,2100/innerWidth)][data.quality]
+ renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
+ renderer.domElement.style.width=innerWidth+'px';renderer.domElement.style.height=innerHeight+'px'
  renderer.shadowMap.enabled=data.quality>0;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
 addEventListener('resize',resize)
@@ -7961,7 +8298,35 @@ function scheduleShadows(){
  lastShadow=elapsed;shadowCenter.copy(camera.position);sun.shadow.needsUpdate=true
  }
 }
+// Local performance panel. Read only the active canvas, and never send measurements off device.
+const displayBudget=(()=>{
+ const panel=document.createElement('div')
+ panel.id='edgeStats';panel.hidden=true
+ panel.style.cssText='position:fixed;top:12px;left:14px;z-index:9999;max-width:calc(100vw - 28px);background:rgba(8,18,28,.86);color:#edf7f8;border-left:3px solid #53e9c9;padding:7px 13px;border-radius:3px;font:600 12px/1.6 Segoe UI,Microsoft YaHei,sans-serif;white-space:pre-line;pointer-events:none;font-variant-numeric:tabular-nums'
+ document.body.appendChild(panel)
+ const gl=renderer.getContext(),extension=gl.getExtension('WEBGL_debug_renderer_info')
+ let driver=extension?gl.getParameter(extension.UNMASKED_RENDERER_WEBGL):''
+ let gpu=driver.match(/(?:NVIDIA GeForce |GeForce |AMD Radeon|Intel\(R\)).*?(?= \(0x| Direct3D|,|$)/)?.[0]||(/swiftshader|software|llvmpipe/i.test(driver)?'软件渲染':driver.slice(0,58)||'浏览器未提供 GPU 型号')
+ let previous=0,t0=0,n=0,worst=0,exitUntil=0,exitPeak=0,driving=false
+ addEventListener('keydown',e=>{if(e.code==='F8'&&!e.repeat){e.preventDefault();panel.hidden=!panel.hidden}})
+ document.addEventListener('visibilitychange',()=>{previous=0;exitUntil=0})
+ return ()=>{
+  if(panel.hidden){previous=0;return}
+  const t=performance.now(),delta=previous?t-previous:0
+  if(!previous){t0=t;n=0;worst=0}
+  if(driving&&!car&&mode==='play'){exitUntil=t+6500;exitPeak=0}
+  driving=!!car
+  if(t<exitUntil)exitPeak=max(exitPeak,delta)
+  if(previous){n++;worst=max(worst,delta)}
+  previous=t
+  if(t-t0<650&&panel.textContent)return
+  let hz=n?round(1000*n/(t-t0)):'…'
+  panel.textContent=gpu+'   ·   '+gl.drawingBufferWidth+' × '+gl.drawingBufferHeight+'   ·   F8 隐藏\n'+hz+' FPS   ·   最慢帧 '+worst.toFixed(1)+' ms'+(t<exitUntil?'   ·   下车峰值 '+exitPeak.toFixed(1)+' ms':'')
+  t0=t;worst=n=0
+ }
+})()
 function frame(){
+ displayBudget()
  let dt=min(.075,clock.getDelta());elapsed+=dt;adaptResolution(dt)
  let titleMode=mode==='menu'||mode==='help'&&before==='menu'
  showcase.root.visible=titleMode
@@ -7982,7 +8347,7 @@ function frame(){
  camera.updateMatrixWorld();arcadeFrame(dt);personLabels();audio()
  oceanTraffic();waterFrame(dt);wheel.rotation.z=elapsed*.077;for(let g of cabins)g.rotation.z=-wheel.rotation.z
  if(!car&&!isWet()&&!sentence&&mode==='play'&&hero.x>327)hero.root.position.y=hero.y+bankHeight(hero.x,hero.z)
- markers();conflictHUD();lifeHUD();photoHUD();raceFrame(dt);lighting(camera.position.x,camera.position.z);atmosphereFrame(dt);updateFX(dt);passingLights();combatHUD();serviceHUD()
+ markers();conflictHUD();lifeHUD();photoHUD();raceFrame(dt);lighting(camera.position.x,camera.position.z);atmosphereFrame(dt);updateFX(dt);selectRoadCars();passingLights();combatHUD();serviceHUD()
  if(mode==='locker')displayFrame()
  scheduleShadows();reflectCoast();cinema();renderWeapon(dt)
  requestAnimationFrame(frame)
