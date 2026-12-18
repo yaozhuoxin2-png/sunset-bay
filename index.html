@@ -133,6 +133,133 @@ h1{margin:2.1vh 0 5.7vh .35vw;transform:none;font-size:min(3.14vh,3.3vw);font-we
 #dispatch{font-size:.91em;color:#ffe1d8;min-width:14.39em;text-align:right;letter-spacing:.01em;font-variant-numeric:tabular-nums;border-radius:2px}
 @media(max-height:540px){#stars:has(small:not([hidden])){padding-top:0;padding-bottom:0}#stars small{line-height:1.2}#dispatch{padding-block:.32em}}
 
+#spell6,#reward6{left:50%;transform:translateX(-50%);padding:.48em 1.1em;font-weight:700;white-space:nowrap;border:1px solid #79e8dd80;background:#091921e8;color:#98fff0;border-radius:5px;letter-spacing:.04em}
+#spell6{top:13%}#reward6{top:68%;color:#ffda9c}
+#warp6{inset:0;pointer-events:none;z-index:0!important}
+#warp6.slow6{box-shadow:inset 0 0 12vw #66bfff99}#warp6.veil6{box-shadow:inset 0 0 10vw #dba0ff8c}
+#warp6.fold6{background:radial-gradient(ellipse,#8df9ff30 10%,#78ffed 74%,#fff)}
+#mapdetail .mapPins6,#mapdetail .repairs6{border-radius:6px;padding:.74em .95em;margin:.59em 0;background:#0b151dd6;border-left:3px solid #65f3da}
+#mapdetail .repairs6{border-color:#d1a7ff;color:#e3bdff}
+#mapdetail .repairs6 p,#jumpNote6,.mapLegend6{font-size:.86em;color:#b5c6d0;line-height:1.58}
+#jump6{display:block;padding:.47em .85em;background:#74e6cf;color:#0b2024;font-weight:bold;margin:.6em 0;width:100%;text-align:left}
+#jump6:disabled,.atelier6 button:disabled{opacity:.53;cursor:default}
+#mapdetail #groute{background:#d5b4ff;color:#261735;font-weight:bold;margin-bottom:0}
+#mapdetail #mroute{color:#91efda}
+.poi6{display:grid;grid-template-columns:1fr 1fr;gap:.28em}.poi6 .action{font-size:.92em;margin:0!important;padding:0 .75em;height:2.1em!important}
+#mapdetail h2{margin:0 0 .5em}#mapdetail .mapLegend6{margin:.74em 0}
+#panel.atelier6{background:radial-gradient(ellipse at 50% -25%,#295a65,transparent 60%),linear-gradient(165deg,#111c32,#121322);border:1px solid #91ffef60}
+.crystal6{display:grid;place-items:center;padding:.6em;margin:0 auto 1.4em;color:#ffe1a6}
+.crystal6 span{display:grid;place-items:center;width:2.6em;height:2.6em;border:1px solid #91ffe8;border-radius:5%;transform:rotate(45deg);box-shadow:inset 0 0 1em #6affdc52,0 0 38px #77ffee38;font-size:1.25em}
+.inventory6{display:flex;gap:.45em}.inventory6 span{flex:1;border-radius:5px;background:#122939;padding:.8em;color:#afced5;font-size:.85em}.inventory6 b{display:block;color:#95ffe8;font-size:1.6em;margin-top:.2em}
+.receipt6{color:#ffda99;padding:.33em 0;font-size:.92em}#panel.atelier6 p{font-size:.91em;line-height:1.68}
+@media(min-width:781px){#mapdetail{max-height:81vh;overflow:auto;padding-right:.3em;scrollbar-width:thin}#panel.wide:has(.mapgrid){padding:2.2vh;width:min(1100px,95vw,141vh)}.mapgrid{grid-template-columns:1.56fr 1fr;gap:2vw}}
+
+#mapdetail #groute span{color:#2a1c47}
+@media(max-height:820px){
+ #panel:has(#bottle6) .venue{padding:.42em .8em;min-height:0}
+ #panel:has(#bottle6) #shelf{max-height:49vh;overflow-y:auto}
+ #panel:has(#bottle6) h2{margin-bottom:.52em}
+}
+body:has(#bay-phone6:not([hidden])) #overlay{display:none}
+#bay-phone6{
+ position:fixed;inset:0;z-index:42;display:grid;align-items:center;justify-items:end;
+ padding:12px clamp(16px,5vw,84px);font:14px/1.4 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;
+ color:#ecf8f4;--phone-ink:#102424;--phone-text:#ecf8f4;--phone-muted:#c3d5d2;--phone-accent:#a6f7de;
+}
+.phone6-shade{position:absolute;inset:0;background:linear-gradient(90deg,#05121a49 12%,#0610188c 72%,#061018bf);backdrop-filter:blur(3px)}
+.phone6-case{
+ position:relative;isolation:isolate;width:min(365px,100%);height:min(650px,calc(100dvh - 24px));padding:7px;
+ border:1px solid #99b5b1;border-radius:31px;background:linear-gradient(135deg,#718b88 1%,#27393c 26%,#09161b 67%,#577876);
+ box-shadow:0 22px 74px #000a,0 0 0 2px #081513,inset 0 0 0 2px #a7c0b268;animation:phone6-lift .2s ease-out;
+}
+.phone6-case::after{content:"";position:absolute;z-index:-1;right:-4px;top:114px;width:3px;height:49px;border-radius:0 3px 3px 0;background:#748b86}
+.phone6-screen{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;width:100%;height:100%;overflow:hidden;
+ border:1px solid #091518;border-radius:24px;background:radial-gradient(150% 65% at 110% -8%,#274243 8%,transparent 60%),#0d1d22;
+}
+.phone6-status{display:flex;position:relative;align-items:center;justify-content:space-between;height:35px;padding:7px 17px 0;font:700 11px/1 Arial,sans-serif;letter-spacing:.08em}
+.phone6-status>span:last-child{display:flex;align-items:center;gap:5px}
+.phone6-status i{display:inline-block;width:16px;height:7px;border:1px solid #d1eee7;border-radius:2px;background:linear-gradient(90deg,#a6f7de 78%,transparent 78%)}
+.phone6-speaker{position:absolute;top:12px;left:50%;width:51px;height:7px;transform:translateX(-50%);border-radius:10px;background:#050d0f;box-shadow:inset 0 1px 2px #000,0 1px 0 #758c8b40}
+.phone6-screen header{display:grid;grid-template-columns:33px minmax(0,1fr) 33px;align-items:center;gap:10px;margin:0 13px;padding:5px 0 10px;border-bottom:1px solid #c7e6e51e}
+.phone6-screen h2{margin:0;color:var(--phone-text);font-size:20px;font-weight:750;text-align:center;letter-spacing:.045em}
+.phone6-screen button{min-width:0;background:#21353a;border:1px solid #a7e3de21;border-radius:8px;color:var(--phone-text);transition:background .13s,color .13s}
+.phone6-screen button:hover{filter:none;transform:none;background:#30494d}
+.phone6-screen button:focus-visible{outline:2px solid #befce7;outline-offset:2px}
+.phone6-screen header button{width:33px;height:32px;padding:0;font:400 21px/1 Arial,sans-serif}
+.phone6-screen header h2{grid-column:2}
+.phone6-screen header button:last-child{grid-column:3}
+.phone6-content{grid-row:3;padding:13px 13px 5px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#729594 #102126}
+.phone6-screen h3{margin:16px 0 6px;font-size:13px;color:var(--phone-accent)}
+.phone6-screen p{margin:8px 0 13px;color:var(--phone-muted);font-size:12px;line-height:1.6}
+.phone6-screen p.phone6-intro{margin:0 0 12px}
+.phone6-note{grid-row:4;margin:4px 13px;padding:8px 10px;border:1px solid #e7be7870;border-radius:7px;background:#4a3a27;color:#ffe0a2;font-size:12px}
+.phone6-screen footer{grid-row:5;display:grid;place-items:center;padding:5px 0 7px}
+.phone6-screen footer button{width:112px;height:14px;border:0;background:transparent;display:grid;place-items:center}
+.phone6-screen footer button::after{content:"";width:87px;height:4px;border-radius:4px;background:#b9d2cc9c}
+.phone6-screen footer button:hover::after{background:#e0fff5}
+.phone6-homeHero,.phone6-feature{
+ position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:start;gap:6px;min-height:136px;
+ border:1px solid #8ab5ad50;border-radius:12px;padding:16px;background:linear-gradient(126deg,#234649,#182f38 53%,#202d38);
+}
+.phone6-homeHero::before,.phone6-feature::before{
+ content:"";position:absolute;z-index:-1;right:-5%;top:-38%;width:75%;aspect-ratio:1;border-radius:50%;
+ background:repeating-radial-gradient(circle at center,transparent 0 9px,#b1e9db29 10px 11px,transparent 12px 19px);
+ transform:rotate(-30deg) scaleY(.58);pointer-events:none;
+}
+.phone6-homeHero>span,.phone6-feature>span{color:#b2f7dd;font-size:12px;font-weight:650;letter-spacing:.08em}
+.phone6-homeHero>strong,.phone6-feature>strong{font-size:29px;letter-spacing:.045em;line-height:1.16}
+.phone6-homeHero button{display:flex;align-items:baseline;gap:9px;margin-top:5px;padding:6px 9px;border-radius:6px;background:#0c2027;color:#e9f9f3}
+.phone6-homeHero button span{color:var(--phone-muted);font-size:11px}
+.phone6-homeHero button b{font:750 16px/1.2 Arial,sans-serif}
+.phone6-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.phone6-apps button{display:grid;justify-items:center;gap:6px;padding:9px 3px 8px;border-radius:10px;background:#172c32;font-size:12px;font-weight:650}
+.phone6-apps i{display:grid;place-items:center;width:43px;height:41px;border-radius:11px;color:#172636;box-shadow:inset 0 1px 1px #fff7;font:700 23px/1 Georgia,Arial,sans-serif;font-style:normal}
+.phone6-peach{background:#fac2aa}.phone6-lilac{background:#d7c4fb}.phone6-mint{background:#a6f3d6}.phone6-aqua{background:#95dce6}.phone6-sun{background:#f2d789}.phone6-rose{background:#efa9bf}
+.phone6-row{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;padding:8px 9px;margin:0 0 5px;min-height:46px}
+div.phone6-row{border-bottom:1px solid #d8f5ef1c}
+.phone6-screen button.phone6-row{background:#172d33}
+.phone6-screen button.phone6-row:hover{background:#28454a}
+.phone6-row strong,.phone6-row small{display:block;overflow-wrap:anywhere}
+.phone6-row strong{font-size:13px;font-weight:700}
+.phone6-row small{margin-top:2px;color:var(--phone-muted);font-size:12px}
+.phone6-row>span{font-size:12px;font-weight:750;color:#afeede;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone6-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#28464d;color:#baefde;font-size:16px}
+.phone6-rescue .phone6-icon{background:#f9c494;color:#41281f}
+.phone6-row.phone6-credit>span{color:#a6f7cf}.phone6-row.phone6-debit>span{color:#ffc4a2}
+.phone6-feature{min-height:109px}
+.phone6-feature small{font-size:12px;color:#d3e6e5}
+.phone6-feature.phone6-wallet{background:linear-gradient(124deg,#24463e,#163438 57%,#1d302f)}
+.phone6-wallet strong{font:750 33px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.phone6-newsHero{background:linear-gradient(124deg,#493040,#242c40 65%,#23343d)}
+.phone6-story{padding:10px 4px;border-bottom:1px solid #d8f5ef20}
+.phone6-story small{display:block;font-size:11px;color:#b9eddb;margin-bottom:3px}
+.phone6-story strong{font-size:13px;font-weight:620}
+.phone6-screen .phone6-button{display:block;width:100%;min-height:35px;padding:7px 9px;margin:6px 0;font-size:12px;font-weight:650}
+.phone6-screen button.phone6-emphasis{background:#a6f4d6;color:#122b28;border-color:#a3fbdc}
+.phone6-screen button.phone6-emphasis:hover{background:#d0fdeb}
+.phone6-screen button.phone6-danger{background:#704544;border-color:#e59f8f55;color:#ffded1}
+.phone6-contactHero{display:grid;justify-items:center;gap:5px;padding:12px;background:#1c363a;border-radius:11px}
+.phone6-contactHero>b{display:grid;place-items:center;width:53px;height:53px;border-radius:50%;background:#b7e9d3;color:#183430;font-size:24px}
+.phone6-contactHero strong{font-size:17px}
+.phone6-contactHero small{color:var(--phone-muted);font-size:12px}
+.phone6-message{margin:13px 0;padding:12px;border-radius:2px 10px 10px;background:#233b40;font-size:13px;color:#dff5ef}
+.phone6-vehicle{margin:0 0 8px;padding:9px;border:1px solid #8bc4be24;border-radius:9px;background:#162b31}
+.phone6-vehicle>div:first-child{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:6px}
+.phone6-vehicle strong{font-size:13px}
+.phone6-vehicle span,.phone6-vehicle small{color:var(--phone-muted);font-size:11px}
+.phone6-vehicle small{display:block;margin:5px 0 0 18px}
+.phone6-paint{display:block;width:10px;height:10px;border-radius:50%;background:var(--phone-paint);border:1px solid #fff5}
+.phone6-vehicleActions{display:flex;align-items:center;gap:6px}
+.phone6-vehicleActions:empty{display:none}
+.phone6-vehicleActions .phone6-button{margin-bottom:0;min-height:30px}
+#phone6-map{display:block;width:100%;aspect-ratio:1;background:#1b4652;border:1px solid #86b4ae;border-radius:9px;margin:0 0 7px;cursor:crosshair}
+.phone6-screen p.phone6-mapHint{margin:0 0 12px;padding:5px 8px;border-left:2px solid var(--phone-accent);background:#172c32;color:var(--phone-text)}
+@keyframes phone6-lift{from{transform:translateY(18px);opacity:.25}to{transform:translateY(0);opacity:1}}
+@media(max-width:560px){#bay-phone6{justify-items:center;padding-inline:8px}.phone6-shade{background:#05131c80}}
+@media(max-height:560px){.phone6-homeHero{min-height:105px;padding:10px}.phone6-apps{gap:6px;margin:8px 0}.phone6-apps button{padding:5px 3px}.phone6-apps i{width:32px;height:29px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.phone6-case{animation:none}}
+
 #loading{z-index:9999;background:radial-gradient(ellipse at 60% 98%,#332035,transparent 70%),#0b1421;letter-spacing:normal;text-align:left}
 .bayBoot{width:min(84vw,430px);font-weight:500;line-height:1.6;color:#edf8ff}
 .bayBoot small{letter-spacing:.22em;color:#7be9d7;font:700 12px Arial;letter-spacing:.23em}
@@ -146,24 +273,24 @@ h1{margin:2.1vh 0 5.7vh .35vw;transform:none;font-size:min(3.14vh,3.3vw);font-we
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading"><div class="bayBoot">
-<small>SUNSET BAY　 /　 05.1.1</small>
+<small>SUNSET BAY　 /　 06.0</small>
 <h2 id="bootLine" aria-live="polite">正在打开落日海湾</h2>
 <div class="bootMeter"><i id="bootBar"></i></div>
 <p id="bootHint">正在检查浏览器，请稍候。</p>
 <noscript>请启用 JavaScript 并用新版浏览器打开。</noscript>
-<a id="bootAction" href="?v=5.1.1&amp;lite=1">用轻量版打开</a>
+<a id="bootAction" href="?v=6.0&amp;lite=1">用轻量版打开</a>
 <button id="bootRetry" hidden>重新加载</button>
 </div></div>
 
 <section id="menu" hidden>
 <div class="mast"><svg aria-hidden="true" viewBox="0 0 52 38" width="49" height="36"><defs><linearGradient id="baySun" x2="0%" y2="100%"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ff8258"/></linearGradient></defs><path d="M5 23a21 21 0 1 1 42 0Z" fill="url(#baySun)"/><path d="M2 26h48M6 30h40M12 34h28" stroke="#ffbd86" stroke-width="2"/></svg>　SOUTH COAST　<span class="sep">/</span>　1987</div>
 <div class="intro">
-<div class="kicker"><b></b> BAY CITY　 /　 VOL. 05.1.1</div>
+<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.0</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落日海湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
 </div>
-<div class="footer"><span>自由探索　　 街头委托　　 海湾巡航</span><span id="saved">本地自动存档</span></div>
+<div class="footer"><span>城市危机　　 五星追捕　　 时空魔方</span><span id="saved">本地自动存档</span></div>
 </section>
 <section id="hud" hidden>
 <div class="objective"><div id="tag"></div><div id="task"></div><div id="desc"></div><div id="count"></div></div>
@@ -182,7 +309,7 @@ h1{margin:2.1vh 0 5.7vh .35vw;transform:none;font-size:min(3.14vh,3.3vw);font-we
  var lite=/[?&]lite=1(?:&|$)/.test(location.search)
  var done=false,failed=false,timer,last=Date.now(),stage='启动',rate=0
  var game=document.getElementById('game'),gl,controller
- action.href=lite?'?v=5.1.1':'?v=5.1.1&lite=1'
+ action.href=lite?'?v=6.0':'?v=6.0&lite=1'
  action.textContent=lite?'切换标准版':'用轻量版打开'
  retry.onclick=function(){location.reload()}
  function status(text,n,info){
@@ -245,7 +372,7 @@ h1{margin:2.1vh 0 5.7vh .35vw;transform:none;font-size:min(3.14vh,3.3vw);font-we
  try{
   const controller=new AbortController()
   b.transfer(controller)
-  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-511.js')])
+  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-600.js')])
    .catch(e=>{throw Error('游戏引擎加载失败。请检查网络或换用新版浏览器。 '+e.message)})
   const pack=async()=>{
    const res=await fetch('./'+info.file,{signal:controller.signal})
