@@ -60,18 +60,46 @@ h1{font-size:min(3.4vh,3vw);letter-spacing:.47em;margin:1.8vh 0 5vh .7vw;transfo
 #mapdetail .action{height:2.5em;margin:.39em 0}#mapdetail p{line-height:1.48;margin:.54em 0}
 @media(min-width:781px) and (max-height:790px){#mapdetail{font-size:clamp(11px,1.8vh,14px)}#panel.wide:has(.mapgrid){padding:2vh;width:min(960px,93vw,132vh)}}
 
+#hud #reticle{inset:0;width:100%;height:100%;z-index:0}#hud>div{z-index:1}#hud #toast{z-index:4}
+#hud #arsenal{right:2.5vw;top:auto;bottom:12vh;text-align:right;min-width:9.4em;padding:.8em 1.05em;background:linear-gradient(120deg,#11142896,#15122aed);border:1px solid #ffffff35;backdrop-filter:none;border-radius:8px}
+#arsenal #power{font:700 1.05em Arial,"Microsoft YaHei"}#power small{font:900 .85em Arial,"Microsoft YaHei";color:white;margin:0}#power b{font:italic 900 2.6em Arial}#power em{font:700 1.05em Arial;color:#e6e7fc}#arsenal #howto{color:#c2c4d7;font-size:.8em}
+#hud:has(#dash:not([hidden])) #arsenal{top:28%;bottom:auto}
+#captureTip{bottom:17%;left:50%;transform:translateX(-50%);color:#fff9cc;background:#130d27e3;padding:.6em 1em;border-radius:4px}
+#hud #wheelUI{width:min(66vh,74vw);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#0d0e1def 47%,#61ffe9 47.5%,#181530d9 48%,#101023eb 99%,#84ffea);border-radius:50%;box-shadow:0 0 0 200vmax #09051d80;z-index:8}
+#wheelUI div,#wheelUI strong{position:absolute;transform:translate(-50%,-50%);width:25%;text-align:center;padding:.6em .2em;border-radius:8px;font-weight:900}
+#wheelUI small{display:block;opacity:.8}#wheelUI strong{left:50%;top:50%;width:47%;color:#75ffe3}#wheelUI .picked{color:#111225;background:#73fddf;text-shadow:none}
+
+#panel.locker{width:min(980px,94vw);font-size:clamp(12px,1.81vh,16px);padding:1.55em 2em 1.7em;background:radial-gradient(ellipse at 0% 0%,#27294b,#111025 80%);border-top:3px solid #79f8dc}
+#panel.locker h2{display:flex;align-items:center;gap:1em;margin:0}#panel.locker p{margin:.8em 0;font-size:.93em;color:#bbc2dd}
+.vaultHead,.mastery,.mod,.settingsGrid label{display:flex;align-items:center;justify-content:space-between}
+.vaultHead button{font-weight:700;padding:.8em 1.2em;background:#343257;color:#89ffed}
+.vaultGrid,.settingsGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:1.55em}
+.displayArea{height:15.5em;position:relative;border-radius:8px;overflow:hidden;border:1px solid #b89dff2b;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 24%,transparent),#15182c),repeating-linear-gradient(0deg,transparent 0 20px,#fff1 20px 21px),repeating-linear-gradient(90deg,transparent 0 20px,#fff1 20px 21px)}
+.displayArea span,.displayArea small{position:absolute;left:1em;top:.72em;font:bold .91em Arial,"Microsoft YaHei";letter-spacing:.08em;color:var(--accent);pointer-events:none}.displayArea small{bottom:.7em;right:1em;left:auto;top:auto;font-weight:400;color:#b4c2d8}
+#displayItem{width:100%;height:100%;cursor:grab;touch-action:none}
+.gunSpecs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin-top:.6em}
+.gunSpecs div{background:#ffffff0a;border-radius:5px;color:#abb2ce;padding:.52em 1em;font-size:.9em}
+.gunSpecs b{font:bold 1.32em Arial,"Microsoft YaHei";color:#fff;display:block}
+.modBox{padding:.65em 0}.mastery{font-weight:bold;color:#89ffed;letter-spacing:.04em}.mastery span{color:#ffd08b}
+.mod{background:#353550;margin:.5em 0;width:100%;padding:1em}.mod span{font-size:.87em;color:#cdd1ee}.mod strong{color:#a0fff2}.mod:disabled{background:#ffffff0f;cursor:default}.mod:disabled strong{color:#c3b7df}
+.swatches{display:flex;gap:.45em;margin-top:1em}.swatches button{flex:1;font-size:.83em;background:#ffffff0c;border-bottom:4px solid var(--paint);border-radius:6px;padding:.65em 0}.swatches .chosen{background:var(--paint);color:#15172f;font-weight:bold}
+.settingsGrid{margin-top:1em;grid-template-columns:1fr 1fr}
+.settingsGrid label{flex-wrap:wrap;font-weight:bold;margin:1em 0 1.5em}.settingsGrid b{color:#91fce7}
+.settingsGrid input{width:100%;accent-color:#80ffde}
+@media(max-width:745px){.vaultGrid,.settingsGrid{grid-template-columns:1fr;gap:.35em}.locker .tabs button{padding:.65em .1em}.displayArea{height:12em}#panel.locker{padding:1.2em}}
+
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading">SUNSET BAY　 /　正在载入城市…</div>
 <section id="menu" hidden>
 <div class="mast"><span class="emblem"></span>　BAY CITY　<span class="sep">/</span>　OPEN WORLD</div>
 <div class="intro">
-<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 03.2</div>
+<div class="kicker"><b></b> SOUTH COAST　·　1987　/　VOL. 04</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落 日 海 湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
 </div>
-<div class="footer"><span>海湾巡航　 /　 混合竞速　 /　 城市委托</span><span id="saved">本地自动存档</span></div>
+<div class="footer"><span>海湾巡航　 /　 特别行动　 /　 霓虹靶场</span><span id="saved">本地自动存档</span></div>
 </section>
 <section id="hud" hidden>
 <div class="objective"><div id="tag"></div><div id="task"></div><div id="desc"></div><div id="count"></div></div>
@@ -116,7 +144,7 @@ const $=id=>document.getElementById(id), PI=Math.PI, TAU=PI*2, {min,max,abs,sin,
 const lerp=(a,b,n)=>a+(b-a)*n, clamp=(x,a=0,b=1)=>min(b,max(a,x)), damp=(a,b,k,dt)=>lerp(a,b,1-Math.exp(-k*dt)), wrap=x=>atan2(sin(x),cos(x)), rad=d=>PI*d/180
 let seed=50121
 const rng=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), rand=(a,b)=>lerp(a,b,rng()), pick=a=>a[floor(rng()*a.length)], hex=x=>new T.Color(x), V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
-const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',canvas:$('game')})
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance',canvas:$('game')})
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(62,1,.09,1250), clock=new T.Clock()
 scene.fog=new T.FogExp2(0xffbc9e,.00345)
@@ -153,7 +181,7 @@ function batch(root,shadows=true){
 }
 const hemi=new T.HemisphereLight(0xffe9ff,0x988bba,1.45),sun=new T.DirectionalLight(0xffcf95,2.2)
 scene.add(hemi,sun,sun.target)
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-58,right:58,bottom:-58,top:58,near:1,far:390});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00035;sun.shadow.normalBias=.025
+sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-58,right:58,bottom:-58,top:58,near:1,far:390});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00035;sun.shadow.normalBias=.025
 const skyU={topC:{value:hex(0x445ebe)},lowC:{value:hex(0xff7da2)},fogC:{value:hex(0xffbd82)},sunDir:{value:V()},night:{value:0},t:{value:0}}
 let noiseGL='float hash(vec2 p){return fract(sin(dot(mod(p,1000.),vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}'
 let vert='varying vec3 pos;void main(){vec4 w=modelMatrix*vec4(position,1.);pos=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}'
@@ -691,7 +719,20 @@ function collisionMove(c,dx,dz,r){
  for(let i=0;i<steps;i++)amount=max(amount,collisionMove(c,dx/steps,dz/steps,r))
  return amount*steps
  }
- const hit=(x,z)=>c.tyres?carBlocked(c,x,z):collider(x,z,r,c.y||0)
+ function blockedCover(x,z){
+ if(c!==hero)return false
+ for(let b of cars)if(b.mode!=='off'&&abs(b.v)<3.9&&abs(x-b.x)<3&&abs(z-b.z)<3&&hero.y<b.y+[1.26,1.51,1.86,1.26][b.type]&&b.y<hero.y+1.73){
+ let parts=carBoxes(b)
+ if(parts.some(t=>circleBox(x,z,r,t))&&!parts.some(t=>circleBox(c.x,c.z,r,t)))return true
+ }
+ if(op&&op.i<2){
+ let w=op.i===0?1:.8,d=op.i===0?2.28:.7,top=op.i===0?1.86:2.6
+ let hit=(u,v)=>abs(op.at.x-u)<w+r&&abs(op.at.z-v)<d+r
+ if(hero.y<top&&hit(x,z)&&!hit(c.x,c.z))return true
+ }
+ return false
+ }
+ const hit=(x,z)=>c.tyres?carBlocked(c,x,z):collider(x,z,r,c.y||0)||blockedCover(x,z)
  let amount=0
  for(let k of ['x','z']){
  let delta=k==='x'?dx:dz
@@ -798,7 +839,9 @@ function checkGoals(dt){
  }}
 }
 const keys={},held=(...ks)=>ks.some(k=>keys[k]),clearKeys=()=>{for(let k in keys)keys[k]=false}
+let lastReport=null,searching=false
 function wanted(n){
+ lastReport={x:player.x,z:player.z};searching=false
  if(!heat&&data.parole&&n>0){n++;data.parole=false;save();tone(210,.42)}
  heat=clamp(heat+n,0,3);evade=0
  for(let i=0;i<heat;i++){
@@ -811,7 +854,7 @@ function wanted(n){
  Object.assign(c,{mode:'cop',a:atan2(player.x-c.x,c.z-player.z),v:11,delay:0})
  }
 }
-function clearHeat(){heat=evade=busted=0;for(let c of cops){c.mode='off';c.root.visible=false}}
+function clearHeat(){lastReport=null;searching=false;heat=evade=busted=0;for(let c of cops){c.mode='off';c.root.visible=false}}
 function repark(c){
  let vertical=abs(c.x-snap(c.x))<=abs(c.z-snap(c.z))
  c.a=vertical?(cos(c.a)>0?0:PI):(sin(c.a)>0?PI/2:-PI/2)
@@ -847,6 +890,7 @@ function coast(c,dt){
  }
 }
 function exitEnter(){
+ aim.pitch=aim.crouch=aim.move=aim.sprint=0;aim.ads=0;keys.ADS=false
  if(car){
  let c=car,p=exitSpot(c),cost=exitCost(c)
  Object.assign(hero,{...p,a:c.a,vy:min(1,c.vy),y:c.y});hero.root.visible=true;player=hero;camYaw=hero.a
@@ -871,14 +915,15 @@ function damage(v){
  if(mission)fail('车辆损坏');else toast('道路救援 · 车辆已修复，费用最高 $100')
  }}
 function patrol(dt){
- let nearest=Infinity
+ let nearest=Infinity,seen=false
  for(let c of cops)if(c.mode==='cop'){
- let d=dist(c,player);nearest=min(nearest,d)
- let dx=player.x-c.x,dz=player.z-c.z
+ let visible=dist(c,player)<78&&clearSight(c,player)
+ if(visible){seen=true;lastReport={x:player.x,z:player.z};nearest=min(nearest,dist(c,player))}
+ let goal=lastReport||player,d=dist(c,goal),dx=goal.x-c.x,dz=goal.z-c.z
  let via=false
  for(let i=1;i<=6;i++)if(collider(c.x+dx*i/7,c.z+dz*i/7,1.17)){via=true;break}
  if(via){
- let rx=snap(c.x),rz=snap(c.z),px=snap(player.x),pz=snap(player.z)
+ let rx=snap(c.x),rz=snap(c.z),px=snap(goal.x),pz=snap(goal.z)
  if(abs(rx-c.x)>8)rx=clamp((dx>=0?Math.ceil:floor)(c.x/L)*L,-B,B)
  else if(abs(rz-c.z)>8)rz=clamp((dz>=0?Math.ceil:floor)(c.z/L)*L,-B,B)
  else if(abs(px-rx)>abs(pz-rz))rx+=Math.sign(px-rx)*L;else rz+=Math.sign(pz-rz)*L
@@ -891,9 +936,10 @@ function patrol(dt){
  if(c.delay>1.25){c.x=snap(c.x);c.z=snap(c.z);c.delay=0}
  }
  if(!heat)return
+ searching=!seen
  if(nearest>41)evade+=dt;else evade=max(0,evade-dt*.8)
  if(evade>6){clearHeat();toast('已甩开追逐');tone(717,.2);return}
- busted=clamp(busted+(nearest<5.1&&abs(player.v||0)<5?dt:-dt*.8),0,4)
+ busted=clamp(busted+(nearest<5.1&&(car?abs(car.v):aim.move*4.4)<5?dt:-dt*.8),0,4)
  if(busted>=3.9)arrest()
 }
 
@@ -941,11 +987,14 @@ function drive(dt){
 }
 function walkHero(dt){
  let f=+held('KeyW','ArrowUp')-held('KeyS','ArrowDown'),turn=+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft')
+ let x=hero.x,z=hero.z
+ if(equipped>=0)fpsWalk(dt,f,turn)
+ else{
  let sprint=f>0&&held('ShiftLeft','ShiftRight'),v=f<0?-3.2:f?(sprint?8.6:4.6):0
  camYaw=wrap(camYaw+turn*(sprint?2.26:f?2.68:PI)*dt)
  hero.a=camYaw
- let x=hero.x,z=hero.z
  if(f)footTravel(sin(camYaw)*v*dt,-cos(camYaw)*v*dt)
+ }
  if(isWet())return
  let ground=supportY(hero);hero.vy-=17*dt;hero.y=max(ground,hero.y+hero.vy*dt);if(hero.y===ground)hero.vy=0
  animateHuman(hero,dt?hypot(hero.x-x,hero.z-z)/dt:0,dt)
@@ -1001,6 +1050,7 @@ function step(dt){
  if(floor(driveTime/8)!==floor((driveTime-dt)/8))save()
 }
 function follow(dt){
+ if(armed())return updateView(dt)
  let p=player,s=abs(car?.v||0),a=camYaw
  if(car){
  if(lookDelay<0)orbit=damp(orbit,0,4,dt)
@@ -1165,7 +1215,7 @@ function personLabels(){
  camera.updateMatrixWorld()
  for(let h of friends){
  let d=dist(h,player);labelPos.set(h.x,2.45+sin(elapsed*2)*.06,h.z).project(camera)
- let ok=!h.down&&h.root.visible&&d<47&&labelPos.z<1&&labelPos.z>0&&abs(labelPos.x)<.98&&abs(labelPos.y)<.92
+ let ok=!h.down&&h.root.visible&&d<47&&clearSight(camera.position,h)&&labelPos.z<1&&labelPos.z>0&&abs(labelPos.x)<.98&&abs(labelPos.y)<.92
  h.tag.hidden=!ok;if(!ok)continue
  h.tag.style.left=(labelPos.x+1)*50+'%';h.tag.style.top=(1-labelPos.y)*50+'%';h.tag.style.opacity=clamp((47-d)/20)
  }}
@@ -1321,7 +1371,7 @@ function hud(){
  let risk=car&&exitCost(car)
  $('controls').innerHTML=(car?'<b class="'+(risk?'unsafe':'')+'">F 下车'+(risk?' −'+risk+' HP':'')+'</b>':'<b>F 上车</b>')+'　'+(showHelp>0?(car?'WASD 驾驶　 Shift 加速　 Space 手刹　 M 地图　 H 帮助':'W / S 前后　 A / D 转身　 Shift 奔跑　 H 帮助'):'Y 潮汐杯　 V 街区　 P 商店　 M 地图　 L 相册　 H 帮助')
  $('combo').textContent=airTime>.29?'AIR　'+airTime.toFixed(2)+' s':drift>10?'DRIFT　'+floor(drift):''
- waterHUD();drawMap($('radar'))
+ waterHUD();if(!armed()||elapsed-(hud.lastMap||0)>.055){drawMap($('radar'));hud.lastMap=elapsed}
 }
 const panel=$('panel')
 let before='play'
@@ -1331,7 +1381,7 @@ function screen(to){
  mode=to;clearKeys();resetPointer();$('menu').hidden=to!=='menu';$('hud').hidden=to!=='play'
  $('overlay').hidden=to==='play'||to==='menu';panel.className=to==='map'?'wide':''
  if(to==='menu'){$('start').innerHTML=(driveTime?'继续游戏':'开始游戏')+'<span>↗</span>';$('saved').textContent='本地自动存档　·　'+data.chapter+' 项委托完成'}
- if(to==='play')hud()
+ if(to==='play'){hud();captureAim()}
  if(ac)ac.resume().catch(()=>{})
 }
 function btn(id,name,key='',main=false){return '<button class="action '+(main?'primary':'')+'" id="'+id+'">'+name+'<span>'+key+'</span></button>'}
@@ -1339,7 +1389,7 @@ function bind(obj){for(let k in obj)$(k).onclick=obj[k]}
 function back(){if(before==='pause')pause();else screen(before)}
 function help(){
  before=mode;screen('help')
- panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['游泳 / 快游 / 返回岸边','WASD / Shift / R'],['驾驶快艇 / 下船','靠近浅蓝船标按 F'],['潮汐杯混合计时赛','Y'],['海湾摄影册','L'],['湾岸商店','P'],['街区列表 / 介入或撤离','V / X'],['选择手枪 / 步枪 / 霰弹枪','1 / 2 / 3'],['手动瞄准 / 转视角','移动鼠标 / 右键拖动'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['无人机挑战 / 退出挑战','G'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车 · 超过 30 km/h 扣血','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转身 · 镜头跟随','A / D　或 ← →'],['切换镜头 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>P 可买医疗补给，受伤后脱离危险可自然恢复至 60。按 J 可找人接支线。地图上的青色 ! 是主线起点，靠近后按 E 接单。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或改装所有车型。撞车可能引发追逐，拉开距离 6 秒即可脱离。</p>'+btn('back','返回','Esc',true)
+ panel.innerHTML='<h2>操作指南<small>CONTROLS</small></h2>'+[['游泳 / 快游 / 返回岸边','WASD / Shift / R'],['驾驶快艇 / 下船','靠近浅蓝船标按 F'],['潮汐杯混合计时赛','Y'],['海湾摄影册','L'],['湾岸商店','P'],['街区列表 / 介入或撤离','V / X'],['手枪 / 步枪 / 霰弹 / 冲锋 / 狙击','1 至 5'],['武器轮盘 / 切枪 / 军械库','Tab / 滚轮 / I'],['移动鼠标转向 / 精瞄','右键按住'],['持枪横移 / 蹲伏 / 急救包','A D / Ctrl / Q'],['持枪切换第一人称与越肩','C'],['狙击镜 2.4× / 5× 切换','Z'],['射击 / 换弹 / 收起','左键或 K / R / 0'],['免费试枪 / 退出无人机挑战','G'],['特别行动 / 放弃行动','V → 特别行动 / X'],['驾驶 / 步行','W A S D　或方向键'],['手刹漂移 / 跳跃','Space'],['氮气加速 / 奔跑','Shift'],['上车 / 下车 · 超过 30 km/h 扣血','F'],['交谈 / 接任务 / 进车库','E'],['转动视角','拖动鼠标'],['步行转身 · 镜头跟随','A / D　或 ← →'],['切换镜头 / 回头看','C / 按住 B'],['车辆复位 / 电台','R / T'],['地图 / 通讯录 / 暂停','M / J / Esc']].map(([a,b])=>'<div class="keyline">'+a+'<kbd>'+b+'</kbd></div>').join('')+'<p>G 在停车后可试用五种武器。I 可改装、换涂装或进入战斗设置。开火前先瞄准，准星不会自动跟随敌人。战斗中按 Q 急救，P 购买补给，脱离追逐后等待 7 秒可自然恢复至 60。按 J 可找人接支线。地图上的青色 ! 是主线起点，靠近后按 E 接单。收集金色徽章、漂移或飞跃跳台能赚取现金。紫色 G 可修车、改色或改装所有车型。撞车可能引发追逐，拉开距离 6 秒即可脱离。</p>'+btn('back','返回','Esc',true)
  bind({back})
 }
 function pause(){
@@ -1349,8 +1399,8 @@ function pause(){
  bind({resume:()=>screen('play'),openmap:openMap,coast:()=>{rescueSwimmer();screen('play')}});return
  }
  if(race)return racePause()
- screen('pause');save();panel.innerHTML='<h2>已暂停<small>SUNSET BAY</small></h2><p>'+district(player)+'　 ·　 已行驶 '+data.km.toFixed(2)+' km　 ·　 漂移纪录 '+data.drift+' 分<br>街头委托 '+data.jobs+' 次　 ·　 结识好友 '+data.friends.length+' / 6</p>'+btn('resume','继续游戏','Esc',true)+'<div class="row">'+btn('openmap','城市地图','M')+btn('people','通讯录','J')+'</div>'+'<div class="row">'+btn('sectors','街区风云','V')+btn('openShop','湾岸商店','P')+'</div>'+'<div class="row">'+btn('photos','海湾摄影册','L')+btn('rally','潮汐杯','Y')+'</div>'+btn('help','操作指南','H')+btn('time','切换时段',pad(hour)+':'+pad((hour%1)*60))+btn('snd','游戏声音',data.sound?'开':'关')+btn('tol','准星容差',['精确','标准','宽松'][data.tolerance])+btn('quality','画面质量',['流畅','标准','精细'][data.quality])+(mission?btn('abort','放弃当前委托'):job?btn('dropJob','取消街头委托'):'')+btn('title','返回标题')
- bind({rally:raceMenu,photos:album,openShop:marketKey,sectors:districtsPanel,resume:()=>screen('play'),openmap:openMap,people:contacts,time:timeOfDay,help,snd:()=>{data.sound=!data.sound;pause()},tol:()=>{data.tolerance=(data.tolerance+1)%3;pause()},quality:()=>{data.quality=(data.quality+1)%3;resize();pause()},title:()=>screen('menu')})
+ screen('pause');save();panel.innerHTML='<h2>已暂停<small>SUNSET BAY</small></h2><p>'+district(player)+'　 ·　 已行驶 '+data.km.toFixed(2)+' km　 ·　 漂移纪录 '+data.drift+' 分<br>街头委托 '+data.jobs+' 次　 ·　 结识好友 '+data.friends.length+' / 6</p>'+btn('resume','继续游戏','Esc',true)+'<div class="row">'+btn('openmap','城市地图','M')+btn('people','通讯录','J')+'</div>'+'<div class="row">'+btn('sectors','街区风云','V')+btn('openShop','湾岸商店','P')+'</div>'+'<div class="row">'+btn('photos','海湾摄影册','L')+btn('rally','潮汐杯','Y')+'</div>'+btn('help','操作指南','H')+btn('time','切换时段',pad(hour)+':'+pad((hour%1)*60))+btn('snd','游戏声音',data.sound?'开':'关')+btn('lockerOpen','军械库与战斗设置','I')+btn('quality','画面质量',['流畅','标准 · 动态分辨率','精细'][data.quality])+(mission?btn('abort','放弃当前委托'):job?btn('dropJob','取消街头委托'):'')+btn('title','返回标题')
+ bind({lockerOpen:openLocker,rally:raceMenu,photos:album,openShop:marketKey,sectors:districtsPanel,resume:()=>screen('play'),openmap:openMap,people:contacts,time:timeOfDay,help,snd:()=>{data.sound=!data.sound;pause()},quality:()=>{data.quality=(data.quality+1)%3;resize();pause()},title:()=>screen('menu')})
  if(job&&!mission)$('dropJob').onclick=()=>{job=null;screen('play');toast('已取消街头委托')};if(mission)$('abort').onclick=()=>{fail('已取消');screen('play')}
 }
 function openMap(){
@@ -1373,38 +1423,36 @@ function timeOfDay(){
  let hours=[8,13,17.75,19.25,22],i=hours.findIndex(val=>val>hour+.05);hour=hours[i<0?0:i];pause()
 }
 
-// Neon arcade challenge
+// Bay Arms • all five share one input and ballistic simulation
 const powers=[
- ['手枪',0x51ffec,12,.29,3,'单发',1.12],
- ['步枪',0xffd673,30,.092,1,'连发',1.54],
- ['霰弹枪',0xff9860,6,.81,5,'范围伤害',1.84]
+ ['手枪',0x51ffec,12,.235,3.2,'半自动 · 快速拔枪',1.04,27,.022,1.15,44],
+ ['步枪',0xffd673,30,.102,2.15,'全自动 · 中距点射',1.58,37,.014,.76,40],
+ ['霰弹枪',0xff9860,6,.79,1.16,'泵动 · 近距散射',1.94,12.5,.055,2.7,51],
+ ['冲锋枪',0xff719e,34,.067,1.58,'全自动 · 近距机动',1.32,17,.024,.53,47],
+ ['狙击枪',0x98c5ff,5,.98,8.5,'栓动 · 双倍率瞄镜',1.95,95,.04,3.4,16]
 ]
+data.combat=Object.assign({level:1,adaptive:true,failures:0,weather:2,volume:78,sense:100,zoom:82,shake:65,motion:0,first:true,scopeWide:false,help:true,kits:2,tab:0,preferred:0,stats:{}},data.combat)
+data.tolerance??=1
+const prefs=data.combat,guns=powers.map((p,i)=>prefs.stats[i]=Object.assign({xp:0,shots:0,hits:0,downs:0,practice:0,record:0,skin:0,mods:0,critical:0},prefs.stats[i]))
+const levelGun=i=>1+min(9,floor(sqrt(guns[i].xp/3)))
+const paintGun=i=>[powers[i][1],0x57beff,0xff5787,0xffd97c,0xd5fff8][guns[i].skin]
+const hasMod=(i,m)=>(guns[i].mods&(1<<m))!==0
+const capacity=i=>powers[i][2]+(hasMod(i,1)?[3,6,2,8,1][i]:0)
+const reloadDuration=i=>powers[i][6]*(hasMod(i,0)?.82:1)
 const arena=group(),sat=group(arena),bots=[],rays=[],rings=[]
-let equipped=-1,runGame=null,ammo=[12,30,6],reloading=0,skillCD=0,hitTime=0,ringPtr=0,rayPtr=0,fireFlash=0
+let equipped=-1,runGame=null,ammo=powers.map(p=>p[2]),reloading=0,skillCD=0,hitTime=0,ringPtr=0,rayPtr=0,fireFlash=0
 const loadout=powers.map(([label,col],i)=>{
- let skin=group(sat),len=[.4,.89,1.086][i]
+ let skin=group(sat),len=[.4,.89,1.086,.63,1.24][i]
  box(skin,0x202239,0,0,0,.126,.156,len)
  box(skin,0x697185,0,.067,0,.129,.054,len*.83)
  box(skin,glow(col),.067,.03,.021,.012,.036,len*.58,false)
  box(skin,0x15152a,0,-.141,len*.24,.096,.216,.137)
  if(i)box(skin,i===1?0x2e3857:0xad633e,0,-.067,-len*.24,.14,.11,.311)
- if(i===1)box(skin,0x232337,0,-.14,0,.092,.22,.14)
+ if(i===4)cyl(skin,0x19162a,0,.16,0,.068,.36).rotation.x=PI/2
+ if(i===1||i===3)box(skin,0x232337,0,-.14,0,.092,.22,.14)
  return skin
 })
 let satGlow=halo(sat,0xffd790,0,0,-.35,1.25,.94)
-function reloadGame(){
- if(equipped<0||reloading>0||ammo[equipped]>=powers[equipped][2])return
- reloading=powers[equipped][6];tone(216,.075,.25,'triangle')
-}
-function shotSound(){
- if(!ac||!data.sound)return
- let s=ac.createBufferSource(),g=ac.createGain(),len=[.127,.081,.237][equipped]
- if(!shotSound.buffer){let b=ac.createBuffer(1,ac.sampleRate*.26,ac.sampleRate);let x=b.getChannelData(0);for(let j=0;j<x.length;j++)x[j]=Math.random()*2-1;shotSound.buffer=b}
- s.buffer=shotSound.buffer
- let f=ac.createBiquadFilter();f.frequency.value=[1590,2560,880][equipped];s.connect(f);f.connect(g);g.connect(mixOut)
- g.gain.setValueAtTime(.73,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+len);s.start();s.stop(ac.currentTime+len)
- tone([153,118,82][equipped],len,.36,'triangle')
-}
 for(let i=0;i<7;i++){
  let root=group(arena),rotor=group(root)
  let core=mesh(root,new T.IcosahedronGeometry(.53,0),glow(0xff337d),0,0,0)
@@ -1424,121 +1472,162 @@ arena.visible=false
 function burstAt(at,color,radius,flat=false){
  let r=rings[ringPtr++%rings.length];r.position.copy(at);r.rotation.set(flat?-PI/2:0,flat?0:-camYaw,0);r.userData={t:0,radius};r.material.color.set(color);r.visible=true;r.scale.setScalar(.2)
 }
-function zap(pos,c,size){
- let from=sat.position,o=rays[rayPtr++%rays.length]
- o.position.copy(from).lerp(pos,.5);o.scale.set(size,size,pos.distanceTo(from));o.lookAt(pos);o.material.color.set(c);o.material.opacity=1;o.visible=true
-}
+
 function equip(i){
- if(i>=0&&!runGame&&!owned('p'+i)){toast('尚未解锁 · P 打开商店，G 可试用');return}
- if(equipped<0||i<0)resetPointer();hitTime=0;equipped=i;reloading=0;keys.Fire=false;keys.KeyK=false
- if(i<0){arena.visible=false;keys.Fire=false;return}
- let p=powers[i];loadout.forEach((o,j)=>o.visible=i===j);satGlow.position.z=-[.26,.5,.59][i]
- toast(p[0]+'　/　'+p[5]+(runGame?'':'　·　G 开启挑战'),1.2);tone(486+110*i,.13)
+ if(i>=0&&(!powers[i]||!runGame&&!owned('p'+i))){toast('P 到商店解锁　·　G 可免费试用');return}
+ if(equipped===i){if(i>=0)captureAim();return}
+ if(equipped<0||i<0){aim.pitch=car?-.09:0;aim.crouch=aim.move=aim.sprint=0}
+ hitTime=fireFlash=aim.kick=aim.bloom=aim.buffer=aim.empty=aim.ads=aim.drawing=0
+ reloading=0;equipped=i;resetPointer()
+ if(i<0){arena.visible=false;return}
+ if(!runGame)prefs.preferred=i
+ loadout.forEach((o,j)=>o.visible=i===j);satGlow.position.z=-[.26,.5,.59,.36,.68][i]
+ battleSound('switch',player,i);captureAim()
+}
+function reloadGame(){
+ if(equipped<0||reloading>0||ammo[equipped]>=capacity(equipped))return
+ reloading=reloadDuration(equipped);aim.buffer=0;battleSound('reload',player,equipped)
 }
 function newWave(){
  let g=runGame;g.wave++;g.wait=0
  for(let b of bots){
- b.hp=b.index<min(g.wave+1,7)?min(8,2+floor(g.wave*.72)):0;b.max=b.hp;b.hit=0
+ b.hp=b.index<min(g.wave+1,7)?min(8,3+floor(g.wave*.64)):0;b.max=b.hp;b.hit=0
  b.root.visible=!!b.hp;b.phase=2.4*b.index+g.wave
  }
 }
 function toggleGame(){
  if(runGame){endGame(false);return}
  if(clash||job||mission||heat){toast('请先完成当前委托或脱离追逐');return}
- if(equipped<0)equip(0)
- ammo=[12,30,6];reloading=0;skillCD=0;runGame={time:45,wave:0,score:0,count:0,wait:0,streak:0,combo:0}
- newWave();toast('霓虹入侵　/　左键或 K 击破无人机，1–3 切换武器',2.8);fanfare()
+ if(car&&abs(car.v)>2)return toast('先把车停稳，开始步行训练')
+ if(car)exitEnter()
+ let a=camYaw,best=-1
+ for(let j of [0,1,-1,2,-2,3,-3,4]){
+ let yaw=camYaw+j*PI/4,n=0
+ for(let x of [-4,0,4]){
+ let p=V(hero.x,1.6,hero.z),d=V(sin(yaw)*23+cos(yaw)*x,2,-cos(yaw)*23+sin(yaw)*x)
+ n+=coverRay(p,d.normalize(),23,null,null,true).distance
+ }
+ if(n>best+.1){best=n;a=yaw}
+ }
+ hero.a=camYaw=a
+ runGame={time:45,wave:0,score:0,count:0,wait:0,streak:0,combo:0,x:hero.x,z:hero.z,a,oldAmmo:ammo,old:equipped,shots:0,hits:0,tally:[0,0,0,0,0]}
+ if(equipped<0)equip(prefs.preferred)
+ aim.pitch=.135;ammo=powers.map((p,i)=>capacity(i));reloading=0;skillCD=0
+ newWave();toast('霓虹入侵　/　1–5 免费试枪　·　45 秒挑战',2.2);fanfare()
 }
 function endGame(completed){
- let g=runGame;runGame=null;if(equipped>=0&&!owned('p'+equipped))equip(0);keys.Fire=false;keys.KeyK=false
+ let g=runGame;if(!g)return
+ runGame=null;ammo=g.oldAmmo;reloading=0;equip(g.old);keys.Fire=keys.KeyK=false;aim.buffer=0
  for(let b of bots){b.root.visible=false;b.hp=0}
  if(completed){
- let reward=round(g.score/12);data.arcade=max(data.arcade||0,g.score);data.cash+=reward;save();fanfare()
- toast('挑战结束　'+g.score+' 分　/　最高 '+data.arcade+'　　+ '+dollars(reward),5)
- }else toast('挑战已退出 · 按 G 重新开始')
+ let reward=round(g.score/12);data.arcade=max(data.arcade||0,g.score);data.cash+=reward
+ g.tally.forEach((v,i)=>guns[i].record=max(guns[i].record,v));save();fanfare()
+ toast('挑战结束　'+g.score+' 分　·　命中 '+round(100*g.hits/max(1,g.shots))+'%　·　最佳 '+data.arcade+'　+ '+dollars(reward),5)
+ }else toast('已退出　·　G 重新挑战')
 }
-function firePower(){
- let [name,c,cost,cd,damage]=powers[equipped]
- if(reloading>0||skillCD>0)return
- if(ammo[equipped]<=0){reloadGame();return}
- if(!runGame)disturbance(player,!clash&&!zoneNear)
- ammo[equipped]--;skillCD=cd;fireFlash=.094
- let list=underCursor(),primary=list[0]
- if(primary?.active&&!clash&&!mission&&!job&&zoneNear)startClash(zoneNear)
- let pos=playerPoint(primary)
- if(equipped===2){for(let i=0;i<6;i++)zap(pos.clone().add(V(rand(-2,2),rand(-1,1),0)),0xffd49b,.023)}
- let targets=primary?[primary]:[]
- if(primary&&equipped===2){
- let area=runGame?bots:[...rivals,...citizens]
- for(let h of area)if(h!==primary&&h.hp>0&&h.root.visible&&(runGame||((h.active||h.civil)&&unobstructed(player,h)))&&primary.root.position.distanceTo(h.root.position)<3)targets.push(h)
- }
- if(primary)hitTime=.14
- if(!targets.length){zap(pos,c,.083);burstAt(pos,c,1.5)}
- for(let b of targets){
- let point=b===primary?pos:b.root.position.clone();if(b===primary)zap(pos,c,equipped===0?.069:.143);burstAt(point,c,.75)
- if(b.civil){citizenEvent(b,damage);continue}
- if(b.active){rivalHit(b,damage);continue}
- b.hp=max(0,b.hp-damage);b.hit=.14
- if(!b.hp){
- b.root.visible=false;burstAt(point,0xff5186,2.2);burstAt(point,0xfffae5,1.49,true)
- let g=runGame;g.combo=min(8,g.streak>0?g.combo+1:1);g.streak=2.2;g.score+=100+g.combo*15;g.count++
- tone(880+g.combo*42,.18,.14)
- }}
- shotSound()
-}
-function playerPoint(target){
- let pt=cursor(),ray=V(pt.x,pt.y,.5).unproject(camera).sub(camera.position).normalize()
- let distance=target?camera.position.distanceTo(target.root.position):42
- return camera.position.clone().addScaledVector(ray,distance)
-}
-function arcadeFrame(dt){
- arena.visible=mode==='play'&&equipped>=0
- $('game').style.cursor=arena.visible?'none':'';$('arsenal').hidden=!arena.visible;$('challenge').hidden=!arena.visible||!runGame
- if(!arena.visible){$('focus').hidden=true;return}
- let p=powers[equipped],a=camYaw+(car?orbit:0),v=player,sa=sin(a),ca=cos(a)
- let offset=car?1.24:.326,fwd=car?.35:.75
- sat.position.set(v.x+ca*offset+sa*fwd,v.y+(car?1.21:1.386)+(!car&&roadDist(v.x,v.z)>9&&v.x<273?.134:0),v.z+sa*offset-ca*fwd)
- sat.rotation.order='YXZ';sat.rotation.set(reloading>0?-.64:fireFlash*2,-a,0)
- satGlow.visible=fireFlash>.048
- if(!car){hero.root.rotation.y=-a;hero.limbs[1].arm.rotation.x=1.326;hero.limbs[1].arm.rotation.z=0}
- skillCD-=dt;fireFlash=max(0,fireFlash-dt)
- if(reloading>0&&(reloading-=dt)<=0){ammo[equipped]=p[2];tone(390,.093,.18,'triangle')}
- let g=runGame;hitTime=max(0,hitTime-dt)
- if(g){
+function practice(dt){
+ let g=runGame
  g.time-=dt;g.streak-=dt
- if(g.time<=0){endGame(true);return}
+ if(g.time<=0)return endGame(true)
+ if(dist(hero,g)>26)return endGame(false)
  if(!bots.some(b=>b.hp>0)){g.wait+=dt;if(g.wait>.76)newWave()}
-
  for(let b of bots)if(b.hp){
- let m=b.index,depth=11+(m%3)*4+sin(b.phase+elapsed*.87)*2,lateral=sin(b.phase+elapsed*.64)*min(7,2.7+g.wave*.57)+((m%3)-1)*2.4
- let x=v.x+sa*depth+ca*lateral,z=v.z-ca*depth+sa*lateral
- for(let j=0;j<8&&collider(x,z,1);j++){x=lerp(x,v.x,.22);z=lerp(z,v.z,.22)}
+ let sa=sin(g.a),ca=cos(g.a),m=b.index,depth=11+(m%3)*4+sin(b.phase+elapsed*.87)*2
+ let lateral=sin(b.phase+elapsed*.64)*min(7,2.7+g.wave*.57)+((m%3)-1)*2.4
  let q=b.root.position
- q.set(x,v.y+3.12+(m%3)*.91+.85*sin(b.phase+elapsed*1.85),z)
+ q.set(g.x+sa*depth+ca*lateral,3.12+(m%3)*.91+.85*sin(b.phase+elapsed*1.85),g.z-ca*depth+sa*lateral)
+ let base=V(g.x,1.6,g.z),d=q.clone().sub(base),len=d.length()
+ let block=coverRay(base,d.normalize(),len,null,null,true)
+ if(block.material)q.copy(base).addScaledVector(d,max(1.5,block.distance-1.48))
  b.rotor.rotation.set(.44*sin(b.phase+elapsed),elapsed*2.8,.35)
  b.hit=max(0,b.hit-dt);b.core.material=glow(b.hit?0xfffee2:0xff3178);b.core.rotation.y=elapsed*2
- b.root.scale.setScalar(b.hit?.79:1)
-
-
+ b.root.scale.setScalar(b.hit?.88:1)
  }
- $('challenge').innerHTML='霓虹入侵　 <span>'+Math.ceil(g.time)+' s</span>　 ·　 第 '+g.wave+' 波　 ·　 '+g.score+' 分'+(g.streak>0?'　×'+g.combo:'')
- }
- if(held('KeyK')||held('Fire')&&equipped===1)firePower()
- for(let o of rays)if(o.visible){o.material.opacity-=dt*6.7;if(o.material.opacity<=0)o.visible=false}
- for(let o of rings)if(o.visible){let q=o.userData;q.t+=dt*2.73;o.material.opacity=1-q.t;o.scale.setScalar(.14+q.radius*q.t);if(q.t>=1)o.visible=false}
- let pt=cursor(),hover=underCursor()[0],focus=$('focus')
- focus.hidden=false;focus.style.left=(1+pt.x)*50+'%';focus.style.top=(1-pt.y)*50+'%'
- focus.className=hitTime?'impact':hover?'over':''
- $('enemyHP').style.width=(hover?100*hover.hp/hover.max:0)+'%'
- let color='#'+p[1].toString(16).padStart(6,'0')
- $('power').textContent=(equipped+1)+'  /  '+p[0]+'　'+(reloading>0?'换弹中':pad(ammo[equipped])+' / '+p[2])
- $('charge').style.width=(reloading>0?100*(1-reloading/p[6]):ammo[equipped]*100/p[2])+'%';$('charge').style.background=color;$('power').style.color=color
- $('howto').textContent=g?'左键 / K 射击　 R 换弹　 G 退出':'鼠标瞄准　左键 / K　 R 换弹　 0 收起'
+ let diff=wrap(atan2(g.x+sin(g.a)*14-hero.x,hero.z-g.z+cos(g.a)*14)-camYaw)
+ $('challenge').innerHTML='霓虹入侵　<span>'+Math.ceil(g.time)+' s</span>　·　第 '+g.wave+' 波　·　'+g.score+' 分'+(g.streak>0?'　×'+g.combo:'')+(abs(diff)>1?'　'+(diff>0?'向右转 ↻':'↺ 向左转'):'')
 }
-addEventListener('pointerdown',e=>{if(mode==='play'&&e.button===0&&equipped>=0){keys.Fire=true;firePower()}})
-addEventListener('pointerup',e=>{if(e.button===0)keys.Fire=false})
-addEventListener('pointercancel',()=>keys.Fire=false)
-
+function recordHits(h,dmg,point,crit){
+ let st=guns[equipped],g=runGame,enemy=h.active
+ if(enemy&&!clash&&!mission&&!job&&zoneNear)startClash(zoneNear)
+ if(h.civil)citizenEvent(h,dmg)
+ else if(enemy)rivalHit(h,dmg)
+ else if(g){
+ h.hp=max(0,h.hp-dmg);h.hit=.105
+ if(!h.hp){
+ h.root.visible=false;burstAt(point,0xff5186,1.72);burstAt(point,0xfffae5,1.18,true)
+ g.combo=min(8,g.streak>0?g.combo+1:1);g.streak=2.2;g.score+=100+g.combo*15;g.count++
+ g.tally[equipped]++;st.practice++;tone(880+g.combo*42,.18,.14)
+ }}
+ hitTime=.17;aim.kill=h.hp<=0?.3:0;aim.critical=crit?.26:0
+ aim.info=h.civil?'误伤市民':(crit?'精准　':'')+(h.hp<=0?g?'击破':'击倒':'命中');aim.notice=.53
+ if(enemy||g){
+ let lv=levelGun(equipped)
+ st.xp+=g?(h.hp<=0?2:.35):h.hp<=0?5:1
+ if(!h.hp&&enemy)st.downs++
+ if(crit)st.critical++
+ if(levelGun(equipped)>lv)toast(powers[equipped][0]+'　熟练度 Lv.'+levelGun(equipped)+'　·　I 军械库',1.5)
+ }
+ battleSound(!h.hp?'down':'hit',point,equipped)
+}
+function spreadAngle(i){
+ let q=(1-aim.ads)*(.09+aim.move*.59+aim.sprint*.7)+(i===2?.68-.31*aim.ads:0)+aim.bloom*(.96-.64*aim.ads)
+ return powers[i][8]*q*(1-aim.crouch*.31)*(hasMod(i,2)?.85:1)
+}
+function firePower(){
+ if(!armed()||reloading>0||skillCD>0||aim.drawing<.72||aim.dial)return
+ let i=equipped,st=guns[i],p=powers[i]
+ if(ammo[i]<=0){if(aim.empty<=0){battleSound('empty',player);aim.empty=1}reloadGame();return}
+ if(!runGame)disturbance(player,!clash&&!zoneNear)
+ ammo[i]--;skillCD=max(-.018,skillCD)+p[3];fireFlash=.118
+ let forward=camera.getWorldDirection(V()),right=V(1,0,0).applyQuaternion(camera.quaternion),up=V(0,1,0).applyQuaternion(camera.quaternion)
+ let source=camera.position,start=firstPerson()?source.clone().addScaledVector(forward,.78).addScaledVector(right,.18*(1-aim.ads)).addScaledVector(up,-.158):sat.position.clone()
+ let spread=spreadAngle(i),hits=new Map(),count=i===2?9:1
+ let margin=[.0001,.006,.011][data.tolerance]*Math.tan(rad(camera.fov*.5))/.7
+ for(let k=0;k<count;k++){
+ let theta=i===2?k*2.4+rand(-.12,.12):rand(0,TAU),s=spread*(i===2?sqrt(k/8):sqrt(rng()))
+ let dir=forward.clone().addScaledVector(right,s*cos(theta)).addScaledVector(up,s*sin(theta)).normalize()
+ let hit=traceShot(source,dir,k===0?margin:0)
+ let {point,target:h,precision,distance}=hit
+ if(hit.blocked){aim.info='枪口受阻';aim.notice=.42}
+ let dmg=p[4]*(precision?2:1)*clamp(1-max(0,distance-p[7])/(p[7]*1.35),i===2?.19:.56,1)
+ if(h){
+ let prev=hits.get(h);if(prev){prev.dmg+=dmg;prev.precision||=precision}else hits.set(h,{dmg,point,precision})
+ }else if(hit.pulse){hit.pulse.visible=false;burstAt(point,0x52ffd2,.92);battleSound('down',point);hitTime=.13;aim.info='空中拦截';aim.notice=.72;if(op)op.blocks=(op.blocks||0)+1}
+ else impactAt(hit,dmg,k===0)
+ if(!hit.blocked&&distance>1&&k<3){
+ let o=rays[rayPtr++%rays.length];o.position.copy(start).lerp(point,.5);o.scale.set(.011,.011,point.distanceTo(start))
+ o.lookAt(point);o.material.color.set(0xffdd92);o.material.opacity=.59;o.visible=true
+ }
+ }
+ if(runGame){runGame.shots++;if(hits.size)runGame.hits++}else{st.shots++;if(hits.size)st.hits++}
+ for(let [h,v] of hits)recordHits(h,v.dmg,v.point,v.precision)
+ if(i!==2)chips(start.addScaledVector(right,.095),'case',1)
+ aim.buffer=0;aim.kick=min(.123,aim.kick+rad(p[9])*(1-.44*aim.ads)*(1-.22*aim.crouch)*(hasMod(i,2)?.82:1))
+ aim.bloom=min(1.15,aim.bloom+[.56,.39,.77,.34,.89][i])
+ battleSound('shot',player,i)
+}
+function arcadeFrame(dt){
+ aim.delay-=dt;aim.injury=max(0,aim.injury-dt);aim.notice-=dt;aim.kill-=dt;aim.critical-=dt;aim.empty=max(0,aim.empty-dt*4)
+ arena.visible=armed()
+ if(mode==='play')stepParticles(dt)
+ if(!arena.visible){for(let o of rays)o.visible=false;for(let o of rings)o.visible=false;return}
+ let p=powers[equipped],a=camYaw+(car?orbit:0),v=player,sa=sin(a),ca=cos(a)
+ let offset=car?1.24:.326,fwd=car?.35:.75
+ sat.visible=!firstPerson()&&(!!car||hero.root.visible)
+ sat.position.set(v.x+ca*offset+sa*fwd,car?v.y+1.21:hero.root.position.y+1.386-aim.crouch*.47,v.z+sa*offset-ca*fwd)
+ sat.rotation.set(reloading>0?-.64:aim.pitch+fireFlash*2,-a,0,'YXZ');satGlow.visible=fireFlash>.048
+ if(!car){hero.root.rotation.y=-a;hero.limbs[1].arm.rotation.x=1.326+aim.pitch;hero.limbs[1].arm.rotation.z=0;hero.g.position.y-=aim.crouch*.47}
+ skillCD=max(-.05,skillCD-dt);fireFlash=max(0,fireFlash-dt)
+ if(reloading>0&&(reloading-=dt)<=0){ammo[equipped]=capacity(equipped);battleSound('switch',player,equipped)}
+ hitTime=max(0,hitTime-dt)
+ if(runGame)practice(dt)
+ if(!armed())return
+ if(aim.buffer>0||held('Fire','KeyK')&&[1,3].includes(equipped))firePower()
+ aim.buffer=max(0,aim.buffer-dt)
+ if(!ammo[equipped]&&reloading<=0&&fireFlash<=0&&skillCD<.12){battleSound('empty',player);reloadGame()}
+ for(let o of rays)if(o.visible){o.material.opacity-=dt*9.6;if(o.material.opacity<=0)o.visible=false}
+ for(let o of rings)if(o.visible){let q=o.userData;q.t+=dt*2.73;o.material.opacity=1-q.t;o.scale.setScalar(.14+q.radius*q.t);if(q.t>=1)o.visible=false}
+}
 
 // Three recurring neighborhoods, two rival crews and a civilian restoration fund.
 const crews=[{name:'绯潮帮',color:0xff4662,ink:'#ff6782'},{name:'紫电社',color:0xa557ff,ink:'#c794ff'}]
@@ -1554,7 +1643,7 @@ const clashBanner=document.createElement('div');clashBanner.id='clashBanner';$('
 const chooseZone=(z,i)=>{waypoint={x:z.x,z:z.z,name:z.name+' · 街区冲突',zone:i};screen('play')}
 function districtsPanel(){
  before=mode;screen('districts')
- panel.innerHTML='<h2>街区风云<small>VENUES　/　03</small></h2><p>绯潮帮与紫电社正在争夺地盘。到场后按 X 介入，令两方撤离，赢取街区奖金。离开 60 米可以撤出。</p>'+btn('special','特别行动','护送 / 防守 / 营救',true)+'<div class="districtList">'+zones.map((z,i)=>'<button id="zone'+i+'" class="venue"><span class="vnum">0'+(i+1)+'</span><div><strong>'+z.name+'</strong><small>'+round(dist(player,z))+' m　·　'+(data.districts[i]?'收复 '+data.districts[i]+' 次':'尚未收复')+(z.regroup>0?'　'+crews[z.owner].name+'暂占':'')+'</small></div><b>'+(z.safe>0?'平静 '+Math.ceil(z.safe)+'s':dollars(z.reward))+'　↗</b></button>').join('')+'</div><p>地图上的红色 ⚡ 为冲突区。橙红和紫色标记分别代表两大势力，青色表示街区已恢复平静。</p>'+btn('back','返回','V',true)
+ panel.innerHTML='<h2>街区风云<small>VENUES　/　03</small></h2><p>绯潮帮与紫电社正在争夺地盘。到场后按 X 介入，令两方撤离，赢取街区奖金。离开 60 米可以撤出。</p>'+btn('special','特别行动','护送 / 防守 / 营救',true)+'<div class="districtList">'+zones.map((z,i)=>'<button id="zone'+i+'" class="venue"><span class="vnum">0'+(i+1)+'</span><div><strong>'+z.name+'</strong><small>'+round(dist(player,z))+' m　·　'+(data.districts[i]?'收复 '+data.districts[i]+' 次 · 奖金加成 '+(min(5,data.districts[i]) * 5)+'%':'尚未收复')+(z.regroup>0?'　'+crews[z.owner].name+'暂占':'')+'</small></div><b>'+(z.safe>0?'平静 '+Math.ceil(z.safe)+'s':dollars(z.reward))+'　↗</b></button>').join('')+'</div><p>地图上的红色 ⚡ 为冲突区。橙红和紫色标记分别代表两大势力，青色表示街区已恢复平静。</p>'+btn('back','返回','V',true)
  zones.forEach((z,i)=>$('zone'+i).onclick=()=>chooseZone(z,i));bind({back,special:opsBoard})
 }
 function newRival(team,idx){
@@ -1573,13 +1662,13 @@ function newRival(team,idx){
  batch(gear)
  let flag=mesh(h.root,new T.OctahedronGeometry(.142),glow(c.color),0,2.37,0,1,1.6,1,false)
  h.flag=flag
- let tag=document.createElement('div');tag.className='hostile';tag.style.setProperty('--team',c.ink);tag.innerHTML=c.name+'<i><b></b></i>';tag.hidden=true;$('hud').appendChild(tag)
- h.tag=tag;h.bar=tag.querySelector('b')
+ let tag=document.createElement('div');tag.className='hostile';tag.style.setProperty('--team',c.ink);tag.innerHTML=c.name+' <span></span><i><b></b></i>';tag.hidden=true;$('hud').appendChild(tag)
+ h.tag=tag;h.bar=tag.querySelector('b');h.stateTag=tag.querySelector('span')
  return h
 }
 for(let n=0;n<10;n++)rivals.push(newRival(n%2,n))
 for(let i=0;i<12;i++){
- let orb=mesh(scene,new T.IcosahedronGeometry(.173),glow(0xfe5588),0,0,0,1,1,1,false);orb.visible=false;clashLights.push(orb)
+ let orb=mesh(scene,new T.IcosahedronGeometry(.202),glow(0xfe5588),0,0,0,1,1,1,false);orb.visible=false;clashLights.push(orb)
 }
 for(let [i,z] of zones.entries()){
  z.id=i;z.safe=0;z.base=group(scene,z.x,0,z.z)
@@ -1593,31 +1682,31 @@ function clearRivals(){
  for(let light of clashLights)light.visible=false
 }
 function placeRival(h,x,z,hp,index=0){
- let reset={x,z}
- if(collider(x,z,.55)){
- for(let j=0;j<28;j++){
- let t=j*2.4,r=1+j*.55
- if(!collider(x+cos(t)*r,z+sin(t)*r,.66)){reset={x:x+cos(t)*r,z:z+sin(t)*r};break}
- }}
- Object.assign(h,reset,{origin:reset,active:true,hp,max:hp,hit:0,stun:0,cool:.86+(index%5)*.45,age:0,fall:0,target:null})
- h.root.visible=true;h.g.rotation.z=0;h.g.position.y=0;h.root.scale.setScalar(1);h.flag.visible=true;animateHuman(h,0,0)
+ let reset=null
+ for(let j=0;j<160;j++){
+ let t=j*2.4,r=j===0?0:1+j*.25,px=x+cos(t)*r,pz=z+sin(t)*r
+ if(!collider(px,pz,.66)&&!cars.some(v=>v.mode!=='off'&&carBoxes(v).some(b=>circleBox(px,pz,.66,b)))&&!rivals.some(o=>o!==h&&o.active&&hypot(o.x-px,o.z-pz)<1.3)){reset={x:px,z:pz};break}
+ }
+ if(!reset){h.active=false;h.root.visible=false;h.tag.hidden=true;return false}
+ Object.assign(h,reset,{origin:reset,active:true,hp,max:hp,hit:0,stun:0,cool:.86+(index%5)*.45,age:0,fall:0,target:null,windup:0,search:0,lastSeen:null,state:'日常',wasVisible:false,reaction:0,detour:0,stuck:0,searchTurn:0})
+ h.root.visible=true;h.g.rotation.z=0;h.g.position.y=0;h.root.scale.setScalar(1);h.flag.visible=true;animateHuman(h,0,0);return true
 }
 function ambientGroup(z){
  clearRivals();zoneActors=z
  if(!z)return
  if(z.owner>=0&&z.regroup>0){
- for(let k=z.owner;k<4+z.id*2;k+=2)placeRival(rivals[k],z.x+(k%2?6:-6),z.z+floor(k/2)*3.65-5.7,6+2*z.id,k)
+ for(let k=z.owner;k<4+z.id*2;k+=2)placeRival(rivals[k],z.x+(k%2?6:-6),z.z+floor(k/2)*3.65-5.7,6,k)
  return
  }
  z.owner=-1;z.regroup=0
- for(let k=0;k<4+z.id*2;k++)placeRival(rivals[k],z.x+(k%2?6:-6),z.z+floor(k/2)*3.65-5.7,6+2*z.id,k)
+ for(let k=0;k<4+z.id*2;k++)placeRival(rivals[k],z.x+(k%2?6:-6),z.z+floor(k/2)*3.65-5.7,6,k)
 }
 function startClash(z){
  if(!z||clash||mission||job||runGame||z.safe>0)return
  if(zoneActors!==z)ambientGroup(z)
  for(let l of clashLights)l.visible=false
  z.owner=-1;z.regroup=0
- disturbance(z);clash={z,left:rivals.filter(h=>h.active).length,shield:100,time:0}
+ disturbance(z);clash={z,left:rivals.filter(h=>h.active).length,time:0}
  if(equipped<0)equip(0)
  waypoint=null;toast(z.name+'　/　两方转向你了，令他们撤离',2.5)
 }
@@ -1625,7 +1714,7 @@ function endClash(win,why){
  if(op)return finishOp(false,why)
  if(!clash)return
  let z=clash.z;clash=null;zoneActors=null;clearRivals()
- if(win){z.safe=90;data.districts[z.id]++;data.cash+=z.reward;save();fanfare();toast(z.name+'恢复平静　+ '+dollars(z.reward),4)}
+ if(win){prefs.failures=0;data.districts[z.id]++;let bonus=min(5,data.districts[z.id]-1)*.05,payout=round(z.reward*(1+bonus));z.safe=90+min(60,(data.districts[z.id]-1)*15);data.cash+=payout;save();fanfare();toast(z.name+'恢复平静　+ '+dollars(payout)+' · 平静 '+z.safe+' 秒',4)}
  else{z.safe=10;toast(why||'已退出街区冲突',3)}
 }
 function unobstructed(from,to){
@@ -1636,7 +1725,7 @@ function unobstructed(from,to){
 function activeRivals(){return !!clash}
 function rivalHit(h,damage){
  if(!h.active)return
- h.hp=max(0,h.hp-damage);h.hit=.17;h.stun=.24
+ h.hp=max(0,h.hp-damage);h.hit=.17;h.stun=.24;h.windup=0
  if(!h.hp){
  h.active=false;h.fall=2.25;h.tag.hidden=true;h.flag.visible=false;h.root.visible=true
  if(clash)clash.left--
@@ -1644,8 +1733,8 @@ function rivalHit(h,damage){
  }}
 function hostileImpact(h){
  if(!clash||!clash.left)return
- let amount=car?3:5;harm(amount*2);if(!clash)return;clash.shield=max(0,clash.shield-amount);hitFlash=.31;tone(106,.13,.18)
- if(!clash.shield)endClash(false,'防护耗尽 · 已撤出冲突区')
+ if(grace>0)return
+ let amount=car?6:10;harm(amount,false,h);hitFlash=.31;tone(106,.13,.18)
 }
 function flyPulse(h,t){
  let o=clashLights[orbIndex++%clashLights.length]
@@ -1658,12 +1747,15 @@ function animPulse(dt){
  for(let l of clashLights)if(l.visible){
  let a=l.userData;a.life+=dt;let t=clamp(a.life/a.span)
  l.position.set(lerp(a.x,a.toX,t),1.34+.46*sin(t*PI),lerp(a.z,a.toZ,t))
- if(op&&a.t===op.at&&a.h.active&&t>.07&&hypot(player.x-l.position.x,player.z-l.position.z)<(car?2.27:1.28)){
+ if(op&&a.t===op.at&&t>.07&&hypot(player.x-l.position.x,player.z-l.position.z)<(car?2.27:1.28)){
  l.visible=false;op.blocks=(op.blocks||0)+1;burstAt(l.position,0x54ffe7,1.6);tone(695,.12);op.brief='已拦截 '+op.blocks+' 次　·　保护目标';continue
  }
+ // Test the travelled segment, ignoring only the intended objective.
+ let p=V(a.x,1.36,a.z),dir=l.position.clone().sub(p),span=dir.length()
+ if(span>.03&&coverRay(p,dir.normalize(),span-.02,null,a.t===player?player:{goal:a.t},true).material){l.visible=false;continue}
  if(t===1){
  l.visible=false
- if(!a.h.active)continue
+ if(!a.h.active&&!clash)continue
  if(op&&a.t===op.at&&dist(op.at,{x:a.toX,z:a.toZ})<2.4){op.hp=max(0,op.hp-7);op.flash=.75;burstAt(l.position,0xff3c6f,2.6);tone(150,.22)}
  else if(a.t===player&&hypot(a.toX-player.x,a.toZ-player.z)<(car?2.1:1.28))hostileImpact(a.h)
  else if(a.t.active&&!clash&&zoneActors&&zoneActors.owner<0){
@@ -1678,25 +1770,31 @@ function animPulse(dt){
  }}
 function rivalBrain(h,dt,t,aggressive){
  h.age+=dt;h.cool-=dt;h.stun-=dt;h.hit-=dt;h.pulse=(h.pulse||0)-dt
- let ax=t.x-h.x,az=t.z-h.z,d=hypot(ax,az),a=atan2(ax,-az)
- let dx=0,dz=0
- if(aggressive&&d>6){
- let f=clamp((d-6)*.7,0,2.7)
- dx=sin(a)*f;dz=-cos(a)*f
+ let visible=clearSight(h,t),d=dist(h,t),dx=0,dz=0,settings=battleDirector.settings()
+ if(!aggressive){
+  h.state='日常';let a=atan2(t.x-h.x,h.z-t.z),b=h.age*.64+h.idx*2.4
+  dx=cos(b)*1.57+(h.origin.x-h.x)*.65;dz=sin(b)*1.43+(h.origin.z-h.z)*.65
+  if(h.cool<=0&&d<27&&visible){flyPulse(h,t);h.cool=rand(1.22,2.3)} h.a=a
  }else{
- let b=h.age*(aggressive?1.45:.64)+h.idx*2.4
- dx=cos(b)*1.57;dz=sin(b)*1.43
- if(!aggressive){dx+=(h.origin.x-h.x)*.65;dz+=(h.origin.z-h.z)*.65}
- if(aggressive&&d<3.4){dx-=sin(a)*1.7;dz+=cos(a)*1.7}
+  if(visible){if(!h.wasVisible)h.reaction=settings.reaction;h.lastSeen={x:t.x,z:t.z};h.search=6;h.state=h.stun>0?'受伤':d<5?'撤退':'战斗'}
+  else{h.search=max(0,(h.search||0)-dt);h.state=h.stun>0?'受伤':h.search>4?'警戒':h.search>0?'搜索最后可见地点':'怀疑';h.windup=0}
+  h.wasVisible=visible;h.reaction=max(0,h.reaction-dt)
+  let goal=visible?t:h.search>0?h.lastSeen:h.origin
+  if(!visible&&h.search>0&&h.search<4){let phase=floor((4-h.search)/1.2)+h.idx;goal={x:h.lastSeen.x+cos(phase*2.4)*3,z:h.lastSeen.z+sin(phase*2.4)*3}}
+  let a=atan2(goal.x-h.x,h.z-goal.z),gd=dist(h,goal);h.a=a
+  if(h.stun<=0){let speed=visible?(d>(h.team?9:6)?(h.team?1.8:2.5):d<5?-1.5:0):(gd>1?1.5:0);speed*=settings.speed
+   let side=visible&&d>=5&&d<16?sin(h.age*.8+h.idx)*settings.strafe:0
+   if(h.detour>0){h.detour-=dt;side+=((h.idx+h.searchTurn)%2?1:-1)*1.8;speed*=.5}
+   dx=sin(a)*speed+cos(a)*side;dz=-cos(a)*speed+sin(a)*side
+   if(visible&&d<23&&h.reaction<=0&&h.cool<=0&&battleDirector.canAttack(h,t)){
+    if(!h.windup){h.windup=settings.windup;battleSound('call',h)} h.windup-=dt
+    if(h.windup<=0){if(clash)clash.turn=(h.idx+1)%rivals.length;flyPulse(h,t);battleSound('pulse',h);h.cool=rand(settings.coolMin,settings.coolMax);h.windup=0}
+   }else if(!visible||d>=23||h.reaction>0||h.cool<=0&&!battleDirector.canAttack(h,t))h.windup=0
+  }
  }
- if(h.stun<=0){
- collisionMove(h,dx*dt,dz*dt,.43)
- if(h.cool<=0&&d<27&&unobstructed(h,t)){flyPulse(h,t);h.cool=aggressive?rand(2.2,3.66):rand(1.22,2.3)}
- }
- h.a=a;animateHuman(h,h.stun>0?0:hypot(dx,dz),dt)
- if(h.pulse>0)gesture(h,.71)
- h.g.rotation.z=h.hit>0?sin(h.hit*19)*.31:0
- h.flag.rotation.y=elapsed*3;h.flag.position.y=2.32+sin(elapsed*3+h.idx)*.09
+ if(h.stun<=0){let oldX=h.x,oldZ=h.z;collisionMove(h,dx*dt,dz*dt,.43);if(cars.some(v=>v.mode!=='off'&&abs(v.x-h.x)<3.6&&abs(v.z-h.z)<3.6&&carBoxes(v).some(b=>circleBox(h.x,h.z,.43,b)))){h.x=oldX;h.z=oldZ}let moved=hypot(h.x-oldX,h.z-oldZ);h.stuck=hypot(dx,dz)>.5&&moved<dt*.12?h.stuck+dt:0;if(h.stuck>.45){h.detour=1.2;h.stuck=0;h.searchTurn++}}
+ animateHuman(h,h.stun>0?0:hypot(dx,dz),dt);if(h.pulse>0||h.windup>0)gesture(h,.71)
+ h.g.rotation.z=h.hit>0?sin(h.hit*19)*.31:0;h.flag.scale.setScalar(h.windup>0?1.4+.3*sin(elapsed*21):1);h.flag.rotation.y=elapsed*3;h.flag.position.y=2.32+sin(elapsed*3+h.idx)*.09
 }
 function conflictStep(dt){
  hitFlash=max(0,hitFlash-dt)
@@ -1724,7 +1822,7 @@ function conflictStep(dt){
  continue
  }
  h.bump=max(0,(h.bump||0)-dt);carContact(h);if(!h.active)continue
- let t=op&&h.idx%3!==2?op.at:clash?player:rivals[h.idx^1]
+ let t=op&&h.idx%2===0?op.at:clash?player:rivals[h.idx^1]
  if(!clash&&!t.active)t=rivals.find(o=>o.active&&o.team!==h.team)
  if(t)rivalBrain(h,dt,t,!!clash)
  else{h.hit=0;h.g.rotation.z=0;animateHuman(h,0,dt);gesture(h,.75)}
@@ -1744,19 +1842,19 @@ function conflictHUD(){
  }
  if(clash&&playing){
  $('tag').textContent='街区风云　/　争夺中';$('task').textContent=clash.z.name;$('desc').textContent='令两派撤离　·　奖金 '+dollars(clash.z.reward);$('count').textContent=''
- clashBanner.innerHTML=clash.left?balance+'　<small>防护 '+clash.shield+'%　 X 撤出</small>':'冲突结束　·　街区恢复平静'
+ clashBanner.innerHTML=clash.left?balance+'　<small>X 撤出</small>':'冲突结束　·　街区恢复平静'
  $('hint').textContent='';$('gps').hidden=true;marker.visible=false
  }else if(playing&&!runGame&&!job&&!mission&&zoneNear)$('hint').textContent='X　'+(zoneNear.owner>=0?crews[zoneNear.owner].name+'占领　'+Math.ceil(zoneNear.regroup)+'s':'介入冲突')+' · '+zoneNear.name+'　'+dollars(zoneNear.reward)
  let usedTags=[]
  for(let h of rivals){
- if(!playing||!h.active||dist(h,player)>38||!unobstructed(camera.position,h)){h.tag.hidden=true;continue}
+ if(!playing||!h.active||dist(h,player)>38||!clearSight(camera.position,h)){h.tag.hidden=true;continue}
  tagVec.set(h.x,2.62,h.z).project(camera)
  h.tag.hidden=tagVec.z>1||tagVec.z<0||abs(tagVec.x)>.93||abs(tagVec.y)>.84
  if(!h.tag.hidden){
  let x=(tagVec.x+1)*innerWidth/2,y=(1-tagVec.y)*innerHeight/2,ht=max(23,innerHeight*.036)
  for(let j=0;j<10&&usedTags.some(o=>abs(o.x-x)<ht*2.45&&abs(o.y-y)<ht);j++)y-=ht
  if(y<innerHeight*.14){h.tag.hidden=true;continue}
- usedTags.push({x,y});h.tag.style.left=x+'px';h.tag.style.top=y+'px';h.bar.style.width=100*h.hp/h.max+'%'
+ usedTags.push({x,y});h.tag.style.left=x+'px';h.tag.style.top=y+'px';h.bar.style.width=100*h.hp/h.max+'%';h.stateTag.textContent=h.windup>0?'准备攻击':h.state||'日常'
  }
  }
  if(op)missionHUD()
@@ -1769,11 +1867,11 @@ function conflictMap(c,dot,large){
  }
  dot(clinic,'#79ffba',large?10:6,'+')
  if(op)dot(op.dest||op.at,'#ffdb56',7,'◆')
- for(let h of rivals)if(h.active)dot(h,crews[h.team].ink,large?3:2.8)
+ for(let h of rivals)if(h.active&&dist(h,player)<38&&clearSight(player,h))dot(h,crews[h.team].ink,large?3:2.8)
 }
 
 
-const citizens=[...walkers,...friends],pointerAim={x:0,y:0,valid:false}
+const citizens=[...walkers,...friends]
 let pendingAlarm=null,alarmCooldown=0
 for(let h of citizens){h.max=h.hp=6;h.civil=true;h.spawn={x:h.x,z:h.z,a:h.a};h.down=h.bump=h.flash=0}
 function respawnTick(h,dt){
@@ -1821,52 +1919,6 @@ function carContact(h){
  return
  }
 }
-data.tolerance??=1
-const cursor=()=>pointerAim.valid?pointerAim:{x:0,y:0}
-function pointInput(e){
- if(mode!=='play'||equipped<0)return
- if(e.buttons&2){resetPointer();return}
- pointerAim.x=e.clientX/innerWidth*2-1;pointerAim.y=1-e.clientY/innerHeight*2;pointerAim.valid=true
-}
-addEventListener('pointermove',pointInput)
-addEventListener('pointerdown',pointInput,true)
-function resetPointer(){pointerAim.valid=false}
-function underCursor(){
- const pt=cursor(),pad=[5,12,19][data.tolerance]*clamp(innerHeight/720,.85,1.6)
- let hits=[]
- function check(h,q,r,vertical){
- let p=q.clone().project(camera)
- if(p.z<0||p.z>1||abs(p.x)>1.05||abs(p.y)>1.08)return
- let depth=-q.clone().applyMatrix4(camera.matrixWorldInverse).z
- let px=innerHeight/(2*Math.tan(rad(camera.fov*.5))*depth)
- let dx=abs(p.x-pt.x)*innerWidth*.5,dy=max(0,abs(p.y-pt.y)*innerHeight*.5-vertical*px)
- let gap=hypot(dx,dy)-r*px
- if(gap>pad)return
- for(let v of cars){
- if(v===car||!v.root.visible||v.mode==='off')continue
- let dx=q.x-camera.position.x,dz=q.z-camera.position.z
- let t=((v.x-camera.position.x)*dx+(v.z-camera.position.z)*dz)/(dx*dx+dz*dz||1)
- if(t<=0||t>=1)continue
- let yy=lerp(camera.position.y,q.y,t)-v.y
- if(yy<.16||yy>[1.26,1.51,1.86,1.26][v.type])continue
- let x=camera.position.x+t*dx-v.x,z=camera.position.z+t*dz-v.z
- if(abs(x*cos(v.a)+z*sin(v.a))<.92&&abs(z*cos(v.a)-x*sin(v.a))<1.97)return
- }
- hits.push({h,depth,gap})
- }
- if(runGame){
- for(let b of bots)if(b.hp>0&&b.root.visible)check(b,b.root.position,.91,.1)
- }else{
- let items=[...citizens,...rivals]
- if(op?.i===2&&op.stage!=='escape')items.push(reporter)
- for(let h of items){
- if(!(h.civil||h.active)||!h.root.visible||h.hp<=0||dist(h,player)>39)continue
- if(!unobstructed(player,h)||!unobstructed(camera.position,h))continue
- check(h,V(h.x,h.root.position.y+1,h.z),.39,.61)
- }}
- hits.sort((a,b)=>max(0,a.gap)-max(0,b.gap)||a.depth-b.depth)
- return hits.map(o=>o.h)
-}
 
 
 const operations=[
@@ -1889,29 +1941,65 @@ function opsBoard(){
  bind({back:districtsPanel})
  operations.forEach((_,i)=>$('op'+i).onclick=()=>deploy(i))
 }
-function deploy(i){
+function saveAttempt(msg){
+ if(!op)return
+ let start=prefs.level===2?null:op.checkpoint
+ return {i:op.i,start,msg,label:start?.label||'行动起点'}
+}
+function retryPanel(ticket){
+ panel.innerHTML+='<p>行动失败　·　'+ticket.msg+'<br>'+operations[ticket.i].title+'　/　'+ticket.label+'</p>'+btn('retry','从'+ticket.label+'重试','R',true)
+ $('retry').onclick=()=>deploy(ticket.i,ticket.start,true)
+}
+function deploy(i,resume=null,retry=false){
  if(isWet()||mission||job||clash||runGame||heat){screen('play');toast('请先结束当前活动或脱离追逐');return}
  let z=zones[i],m=operations[i];zoneActors=z;z.safe=0;z.owner=-1;z.regroup=0
  Object.assign(reporter,{hp:6,max:6,civil:true,down:0,bump:0})
- op={i,z,m,hp:100,time:m.limit,wave:0,stage:'fight',at:{x:z.x,z:z.z},brief:'',progress:0}
- Object.assign(player,{x:z.x,z:z.z+18,a:0,y:0,vy:0,v:0,side:0,steer:0})
- if(!car)animateHuman(hero,0,0)
+ op={i,z,m,hp:resume?.hp||100,time:resume?.time||m.limit,wave:resume?.wave||0,stage:'fight',at:{x:z.x,z:resume?.z??z.z},brief:'',progress:resume?.progress||0,checkpoint:resume,repairReady:i===1&&prefs.level<2&&!resume?.used,repair:0}
+ if(car){car.mode='park';car.v=car.side=0;car=null;player=hero;hero.root.visible=true}
+ resetCover()
+ let loc=op.at,px=loc.x,pz=loc.z+(resume?.pickup?4:14)
+ for(let d=0;d<35;d++){
+ let x=loc.x+(d%2?1:-1)*Math.ceil(d/2)*.88
+ if(!collider(x,pz,.42)&&cars.every(c=>c.mode==='off'||dist(c,{x,z:pz})>3)){px=x;break}
+ }
+ Object.assign(hero,{x:px,z:pz,a:0,y:0,vy:0})
+ near=talkNear=null;animateHuman(hero,0,0)
  camYaw=0;orbit=0;camMode=0;tilt=.21;waypoint=null
- if(equipped<0)equip(0)
- clash={z,left:0,time:0,shield:100}
- opWave();screen('play');toast(m.desc,3.4);follow(.01)
+ if(equipped<0)equip(prefs.preferred)
+ aim.pitch=-.021;aim.kick=0;aim.flinch=0;aim.drawing=0
+ reloading=0;skillCD=0;grace=retry?5:2
+ ammo=powers.map((p,i)=>capacity(i))
+ clash={z,left:0,time:0,rest:battleDirector.rest()}
+ if(retry){data.life=100;save()}
+ op.supply=[2,1,0][prefs.level]
+ if(resume?.pickup){clearRivals();op.stage='pickup';op.brief='靠近记者，按 E 接应'}
+ else opWave()
+ screen('play');toast(retry?'已返回'+(resume?.label||'行动起点')+'　·　5 秒保护':m.desc,2.6);follow(.01)
 }
 function opWave(){
- clearRivals();op.wave++;op.stage='fight';clash.done=0
- let count=op.i===2?6:2+op.wave
- for(let k=0;k<count;k++)placeRival(rivals[k],op.at.x+(k%2?1:-1)*(5+k*.67),op.at.z+floor(k/2)*3-7,5+op.wave,k)
- clash.left=count;op.brief=['拦截朝转播车移动的光球','拦截朝终端移动的光球','解除封锁'][op.i];tone(575,.25)
+ clearRivals()
+ if(op.wave&&(prefs.level===0||prefs.level===1&&op.wave===1)){
+ op.checkpoint={wave:op.wave,z:op.at.z,progress:op.progress,hp:max(45,op.hp),time:max(42,op.time),used:!op.repairReady,label:'第 '+(op.wave+1)+' 波'}
+ }
+ op.wave++;op.stage='fight';clash.done=0;clash.turn=0
+ let count=op.i===2?6:2+op.wave,point=op.at
+ for(let k=0;k<count;k++){
+ let x=point.x+(k%2?1:-1)*(4.9+k*.78),z=point.z+floor(k/2)*3-6-op.wave*.55
+ if(hypot(x-player.x,z-player.z)<6)z-=7
+ placeRival(rivals[k],x,z,6,k)
+ }
+ clash.left=rivals.filter(h=>h.active).length
+ op.brief=['保护转播车　·　射击光球可拦截','保护终端　·　射击光球可拦截','解除封锁，避免误伤记者'][op.i];tone(575,.25)
 }
 function finishOp(pass,msg=''){
- let {i,m}=op;op=null;relay.visible=propCar.root.visible=reporter.root.visible=objectivePin.p.visible=false
+ let ticket=msg&&op&&saveAttempt(msg),{i,m}=op;op=null;relay.visible=propCar.root.visible=reporter.root.visible=objectivePin.p.visible=false
  endClash(false);waypoint=null
- if(pass){data.cash+=m.pay;data.ops[i]++;save();fanfare();toast(m.title+'　完成　+ '+dollars(m.pay),4)}
- else{tone(106,.3);toast((msg||'行动已取消')+'　·　V 可重试',3)}
+ if(pass){prefs.failures=0;data.cash+=m.pay;data.ops[i]++;save();fanfare();toast(m.title+'　完成　+ '+dollars(m.pay),4)}
+ else if(ticket){
+ prefs.failures=min(10,prefs.failures+1);save();tone(106,.3);before='play';screen('failed')
+ panel.innerHTML='<h2>特别行动<small>'+diffNames[prefs.level]+'</small></h2><p>'+({'行动超时':'下次留意左上方的倒计时，清场后及时跟进目标。','保护目标失守':'试试中距离连发武器。射击光球可拦截，休闲或标准防守时靠近终端按住 E 可抢修一次。','超出行动范围':'保持在目标周围 65 米内行动。','记者受伤，行动中断':'射击前先确认目标，记者也会受到伤害。'}[msg]||'')+'</p>'+btn('back','结束行动','Esc')
+ bind({back});retryPanel(ticket)
+ }else toast('已撤出特别行动　·　V 可重试',2)
 }
 function operationStep(dt){
  let o=op,p=o.at
@@ -1922,10 +2010,25 @@ function operationStep(dt){
  if(reporter.down)return finishOp(false,'记者受伤，行动中断')
  }
  if(o.stage==='fight'){
+ if(o.repairReady&&o.hp>0&&o.hp<100&&dist(player,p)<4.6&&!car&&held('KeyE')&&!held('Fire','KeyK')&&aim.buffer<=0&&!aim.dial&&reloading<=0&&fireFlash<=0){
+ o.repair+=dt
+ if(o.repair>=1.35){
+ let gain=min(100-o.hp,prefs.level===0?40:30)
+ o.hp+=gain;o.repair=0;o.repairReady=false
+ if(o.checkpoint)o.checkpoint.used=true
+ toast('应急抢修　·　终端 ＋'+gain+'%',1.8);battleSound('heal',player)
+ }
+ }else o.repair=0
  o.flash=max(0,(o.flash||0)-dt)
  if(o.hp<=0)return finishOp(false,'保护目标失守')
- if(!clash.left&&(clash.done+=dt)>2.25){
+ if(!clash.left&&clash.done===0&&o.i===1&&o.wave<3){
+ let repaired=min(100-o.hp,[14,5,0][prefs.level])
+ if(repaired>0){o.hp+=repaired;o.brief='终端修复 ＋'+repaired+'%　·　准备下一波'}
+ }
+ if(!clash.left&&clash.done===0&&o.supply>0&&data.life<100){data.life=min(100,data.life+25);o.supply--;toast('战地补给　·　恢复至 '+Math.ceil(data.life)+' HP',1.5)}
+ if(!clash.left&&(clash.done+=dt)>clash.rest){
  if(o.i===1){if(o.wave>=3)return finishOp(true);opWave();toast('下一波已到达');return}
+ if(o.i===2&&prefs.level<2)o.checkpoint={wave:o.wave,z:o.at.z,progress:0,hp:100,time:max(50,o.time),pickup:true,label:'接应点'}
  o.stage=o.i===0?'escort':'pickup';o.brief=o.i===0?'跟随转播车 · 保持 26 m 内':'靠近记者，按 E 接应'
  }
  }else if(o.stage==='escort'){
@@ -1948,7 +2051,11 @@ function missionHUD(){
  $('tag').textContent='特别行动　/　'+Math.ceil(o.time)+' 秒'
  $('task').textContent=o.m.title;$('desc').textContent=o.brief
  $('count').textContent=(o.flash>0?'⚠ 受到干扰　':'')+'目标 '+Math.ceil(o.hp)+'%　·　'+(o.stage==='fight'?'第 '+o.wave+' 波':round(dist(player,t))+' m')
- if(o.stage==='fight'&&!clash.left)clashBanner.innerHTML=o.wave===3||o.i===2?'区域安全':'正在确认区域安全…'
+ if(o.repairReady&&o.hp<100&&o.stage==='fight'){
+ $('desc').textContent='射击光球拦截　·　靠近终端可抢修一次'
+ if(dist(player,p)<4.6&&!car)$('hint').textContent=o.repair?'抢修中　'+round(100*o.repair/1.35)+'%':'停火并按住 E　抢修终端'
+ }
+ if(o.stage==='fight'&&!clash.left)clashBanner.innerHTML='区域安全　·　'+Math.ceil(clash.rest-clash.done)+' 秒后继续'
  if(o.stage!=='fight')clashBanner.innerHTML=o.brief+'　<small>X 退出</small>'
  if(o.stage==='escape'||o.stage==='escort'||o.stage==='pickup'){
  let ang=atan2(t.x-player.x,player.z-t.z)-camYaw-orbit
@@ -1973,10 +2080,10 @@ outfit.color.set(clothes[data.skin])
 const garageCars=[home]
 let category=0
 const products=[
- powers.map((p,i)=>['p'+i,p[0],[0,650,930][i],p[5]+' · '+p[2]+' 发　/　按 '+(i+1)]),
+ powers.map((p,i)=>['p'+i,p[0],[0,650,930,820,1550][i],p[5]+' · '+p[2]+' 发　/　按 '+(i+1)]),
  specs.map((s,i)=>['c'+i,s.name,[0,750,1250,3100][i],round(s.top*3.6)+' km/h　·　永久持有']),
  ['海风青','珊瑚红','午夜紫','向阳黄'].map((s,i)=>['skin'+i,s,[0,135,185,230][i],'外套 · 永久持有']),
- [['vest','街区防护',125,'防护值补至 60，抵消后续伤害'],['med','医疗补给',75,'恢复至 100 生命值'],['care','道路救援',95,'当前车辆耐久和氮气补满']]
+ [['vest','街区防护',125,'防护值补至 100，抵消后续伤害'],['med','医疗补给',75,'恢复至 100 生命值'],['kit','随身急救包',50,'Q 使用 · 恢复 40 生命，最多携带 3 个'],['care','道路救援',95,'当前车辆耐久和氮气补满']]
 ]
 function deliverCar(i){
  if(!mainland(player.x,player.z)||clash||heat||job||mission||runGame||abs(car?.v||0)>2)return false
@@ -1993,10 +2100,10 @@ function deliverCar(i){
 function shop(note=''){
  screen('store');if(category===1)panel.className='wide dealer'
  panel.innerHTML='<h2>湾岸商店<small>'+dollars(data.cash)+'</small></h2><div class="tabs">'+['武器','车辆','服装','补给'].map((s,i)=>'<button id="cat'+i+'" class="'+(category===i?'primary':'')+'">'+s+'</button>').join('')+'</div><div id="shelf"></div><p id="receipt" role="status"></p>'+btn('back','离开商店','P',true)
- $('receipt').textContent=note||['永久解锁，G 挑战可免费体验全部装备。','列出当前改装数据。购车后可免费召回，前往紫色 G 改装。','更换步行角色的外套，退出后自动保存。','当前防护 '+data.armor+' / 60　·　补给即时生效。'][category]
+ $('receipt').textContent=note||['永久解锁，G 挑战可免费体验全部装备。','列出当前改装数据。购车后可免费召回，前往紫色 G 改装。','更换步行角色的外套，退出后自动保存。','当前防护 '+data.armor+' / 100　·　急救包 '+prefs.kits+' / 3'][category]
  for(let i=0;i<products.length;i++)$('cat'+i).onclick=()=>{category=i;shop()}
  products[category].forEach(([id,name,price,detail],i)=>{
- let active=category===0?equipped===i:category===1?car===garageCars[i]:category===2?data.skin===i:id==='vest'?data.armor>=60:id==='med'?data.life>=100:!car||car.hp>=100&&car.boost>=99
+ let active=category===0?equipped===i:category===1?car===garageCars[i]:category===2?data.skin===i:id==='kit'?prefs.kits>=3:id==='vest'?data.armor>=100:id==='med'?data.life>=100:!car||car.hp>=100&&car.boost>=99
  let label=active?(category===3?(id==='care'&&!car?'需上车':'已满'):'使用中'):owned(id)?['装备','召回','穿上'][category]:dollars(price)
  let b=document.createElement('button');b.id='buy'+i;b.className='venue';b.disabled=active
  b.innerHTML='<span class="icon" style="background:#'+hex((category===2?clothes[i]:category===0?powers[i][1]:paints[i])).getHexString()+'"></span><div><strong>'+name+'</strong><small>'+detail+'</small></div><b>'+label+'</b>'
@@ -2016,9 +2123,10 @@ function shop(note=''){
  if(category!==3&&!owned(id))data.owned.push(id)
  if(category===0)equip(i)
  if(category===2){outfit.color.set(clothes[i]);data.skin=i}
- if(id==='vest')data.armor=60
+ if(id==='vest')data.armor=100
+ if(id==='kit')prefs.kits++
  if(id==='med')data.life=100
- if(id==='care')car.hp=car.boost=100
+ if(id==='care'){car.hp=car.boost=100;car.root.traverse(o=>{if(o.material===glassBroken)o.material=glass})}
  save();tone(663,.2);shop(name+(pay?'　− '+dollars(pay):'　已切换')+(category===1?'　·　再次点击召回':''))
  }
  })
@@ -2029,14 +2137,16 @@ function marketKey(){
  else if(mode==='play'||mode==='pause'){if(runGame||clash){toast('请先结束当前挑战');return}shop()}
 }
 
-let panic=null,panicDelay=0
+let panic=null,panicDelay=0,reportTime=0
 const dispatch=document.createElement('div');dispatch.id='dispatch';$('hud').appendChild(dispatch)
 function disturbance(where,police=false){
  let fresh=!panic||panic.left<3||dist(panic,where)>28
  if(fresh)panic={x:where.x,z:where.z,left:5.5,call:false}
  else panic.left=5.5
  if(police&&panicDelay<=0){
- panic.call=true;wanted(1);panicDelay=6.5;tone(420,.12)
+ panic.call=true;panicDelay=6.5
+ let witness=citizens.some(h=>h.root.visible&&!h.down&&dist(h,where)<32&&clearSight(h,where))
+ if(!heat){reportTime=witness?1.25:2.6;panic.witness=witness;tone(420,.12)}else wanted(1)
  }
  for(let h of citizens)if(!h.down&&dist(h,where)<30){
  h.alarmed=4.4+1.3*sin(h.id);h.avoid={x:where.x,z:where.z}
@@ -2065,17 +2175,18 @@ function evadeCrowd(h,dt){
 }
 function cityResponse(dt){
  panicDelay=max(0,panicDelay-dt)
+ if(reportTime>0&&(reportTime-=dt)<=0&&panic&&panic.call&&!heat&&!runGame&&!clash){wanted(1);lastReport={x:panic.x,z:panic.z}}
  if(pendingAlarm){disturbance(pendingAlarm);pendingAlarm=null}
  if(panic&&(panic.left-=dt)<=0)panic=null
 }
 function dispatchUI(){
  dispatch.hidden=!panic&&!heat
- if(!dispatch.hidden)dispatch.textContent=heat?'巡逻车出动　× '+cops.filter(c=>c.mode==='cop').length+(panic?'　·　人群疏散':''):'街区警报　·　人群疏散中'
+ if(!dispatch.hidden)dispatch.textContent=heat?(searching?'搜索失踪地点　× ':'巡逻车追击　× ')+cops.filter(c=>c.mode==='cop').length+(panic?'　·　人群疏散':''):reportTime>0?(panic?.witness?'目击者正在报警':'正在调查枪声'):'街区警报　·　人群疏散中'
 }
 
 
 data.life??=100;data.visits??=0
-let grace=0,recovery=0
+let grace=0,recovery=7
 const clinic={x:10.2,z:-42,name:'星光医院'},med=group(scene,13,0,-42)
 box(med,0x173747,0,1.52,0,1,3,5.5)
 for(let f of [0,1])box(med,glow(0x4effc8),-.56,2,0,.09,f?.45:1.68,f?1.68:.45)
@@ -2092,30 +2203,42 @@ function heal(){
  if(data.cash<40)return toast('资金不足，离开危险后可自然恢复至 60')
  data.cash-=40;data.life=100;save();toast('星光医院　·　恢复至 100　− $40');tone(620,.3)
 }
-function harm(amount,fall=false){
+function useKit(){
+ if(!prefs.kits)return toast('没有急救包　·　P 商店可购买')
+ if(runGame||data.life>=100)return toast('当前无需治疗')
+ let gain=min(40,100-data.life);data.life+=gain;prefs.kits--;save()
+ toast('急救包　＋ '+Math.ceil(gain)+' HP　·　剩余 '+prefs.kits,1.6);battleSound('heal',player)
+}
+function harm(amount,fall=false,source=null){
  if((!fall&&(grace>0||runGame))||amount<=0||mode!=='play')return
  let block=fall?0:min(data.armor,amount);data.armor-=block;amount-=block
- data.life=max(0,data.life-amount);hitFlash=.36;recovery=9;grace=.45
+ if(block&&data.armor===0){toast('防护已破　·　Q 急救',1.2);battleSound('armor',player)}
+ aim.flinch=1;aim.from=source?atan2(source.x-player.x,player.z-source.z):camYaw
+ aim.injury=source?1:0;battleSound('hurt',source||player)
+ data.life=max(0,data.life-amount);hitFlash=.36;recovery=7;grace=.45
  if(data.life>0)return
- resetSwimmer();let fee=min(150,data.cash)
+ if(op)prefs.failures=min(10,prefs.failures+1)
+ let ticket=op&&saveAttempt('生命耗尽'),reason=fall?'高速下车受伤':source&&!source.tyres?'遭到街区成员攻击':'遭遇车辆撞击'
+ resetSwimmer();let fee=ticket?0:min(150,data.cash)
  if(runGame)endGame(false)
- if(op)finishOp(false,'已送医');else if(clash)endClash(false)
+ if(op)finishOp(false);else if(clash){prefs.failures++;endClash(false)}
  mission=job=waypoint=null
  if(car){car.v=car.side=0;car.mode='park';car=null}
  clearHeat();panic=pendingAlarm=null;equip(-1);drift=airTime=0
  Object.assign(hero,{x:clinic.x,z:clinic.z,y:0,vy:0,a:-PI/2})
  hero.root.visible=true;player=hero;near=talkNear=null
  camYaw=hero.a;tilt=.21;orbit=0;camMode=0;animateHuman(hero,0,0);follow(.04)
- data.life=100;data.armor=0;data.cash-=fee;data.visits++;save();grace=6
+ data.life=100;data.armor=0;data.cash-=fee;data.visits++;save();grace=5
  screen('hospital');before='play'
- panel.innerHTML='<h2>星光医院<small>RECOVERY</small></h2><p>你已获救。当前行动已中止，通缉已解除。<br>生命恢复至 100，出院后有 6 秒保护时间。</p><p>急救费　− '+dollars(fee)+'　·　余额 '+dollars(data.cash)+'</p><p>按 P 可召回名下的车辆。医院门口按 E 治疗。</p>'+btn('back','出院','Enter',true)
+ panel.innerHTML='<h2>星光医院<small>RECOVERY</small></h2><p>'+reason+'，已获救。当前行动已中止，通缉已解除。<br>生命恢复至 100，出院后有 5 秒保护时间。</p><p>急救费　− '+dollars(fee)+'　·　余额 '+dollars(data.cash)+'</p><p>按 P 可召回名下的车辆。医院门口按 E 治疗。</p>'+btn('back','出院','Enter',true)
  bind({back});tone(180,.3)
+ if(ticket)retryPanel(ticket)
 }
 function lifeStep(dt){
  grace-=dt;recovery-=dt
- if(recovery<0&&!clash&&!heat&&!runGame&&data.life<60)data.life=min(60,data.life+dt*3)
+ if(recovery<0&&!runGame&&!heat&&data.life<60)data.life=min(60,data.life+dt*[6,4,3][prefs.level])
  if(!car&&grace<=0&&hero.y<.95){
- for(let v of cars)if(v.mode!=='off'&&abs(v.v)>6&&dist(v,hero)<1.73){harm(20);grace=max(grace,1.8);break}
+ for(let v of cars)if(v.mode!=='off'&&abs(v.v)>6&&dist(v,hero)<1.73){harm(20,false,v);grace=max(grace,1.8);break}
  }
 }
 
@@ -2805,6 +2928,761 @@ function launchKey(k){
  return true
 }
 
+const battleDirector={
+ settings(){return [{reaction:1.05,windup:1.35,coolMin:3.7,coolMax:5.1,speed:.78,strafe:.4},{reaction:.65,windup:1.05,coolMin:2.8,coolMax:4.2,speed:1,strafe:.8},{reaction:.38,windup:.8,coolMin:2.2,coolMax:3.4,speed:1.16,strafe:1.15}][Math.max(0,Math.min(2,data.combat?.level??1))]},
+ canAttack(h,t){
+ let cap=[2,3,5][prefs.level]
+ let occupied=new Set(clashLights.filter(o=>o.visible&&o.userData.h).map(o=>o.userData.h))
+ for(let o of rivals)if(o.active&&o.windup>0)occupied.add(o)
+ if(occupied.has(h))return h.windup>0
+ let available=cap-occupied.size
+ if(available<=0)return false
+ for(let n=0;n<rivals.length;n++){
+ let o=rivals[((clash.turn||0)+n)%rivals.length]
+ if(!o.active||o.cool>0||o.stun>0||o.reaction>0||occupied.has(o))continue
+ let target=op&&o.idx%2===0?op.at:player
+ if(dist(o,target)>=23||!clearSight(o,target))continue
+ if(o===h)return available>0
+ if(--available<=0)return false
+ }
+ return false
+ },
+ rest(){return [5.5,4,2.7][prefs.level]+(prefs.level===1&&prefs.adaptive&&prefs.failures>=2?min(4,prefs.failures*.65):0)}
+}
+
+// Optional battle atmosphere; called after lighting(), before render().
+const battleAtmos=(()=>{
+ let rain=0,particles,positions,clock=0,lastMusic=0,lastHeart=0,threat=0,lastEvent=-1e6,voices=0,noise,musicStep=0;
+ function sound(type,source,index=0){
+  if(mode==='play'&&['shot','hit','hurt','call'].includes(type))lastEvent=clock
+  if(!ac||!mixOut||!data.sound||mode!=='play'||voices>=24)return;
+  const volume=Math.max(0,Math.min(1,(data.combat?.volume??100)/100));if(!volume)return;
+  const t=ac.currentTime, dx=(source?.x??camera.position.x)-camera.position.x,dz=(source?.z??camera.position.z)-camera.position.z;
+  const distance=Math.hypot(dx,dz), rightX=camera.matrixWorld.elements[0],rightZ=camera.matrixWorld.elements[2];
+  const pan=Math.max(-1,Math.min(1,(dx*rightX+dz*rightZ)/Math.max(3,distance)));
+  const specs={shot:[[175,.22,.55],[125,.3,.58],[82,.38,.68],[235,.16,.42],[105,.42,.62]][Math.max(0,Math.min(4,index|0))],step:[105,.09,.12],call:[630,.32,.18],pulse:[440,.36,.2],hit:[95,.15,.25],down:[120,.42,.25],reload:[900,.12,.12],empty:[1250,.07,.1],glass:[1900,.23,.16],metal:[950,.25,.16],stone:[220,.17,.16],switch:[680,.1,.1],armor:[780,.22,.18],heal:[520,.4,.17],hurt:[85,.23,.24]};
+  const s=specs[type];if(!s)return;
+  const g=ac.createGain(),p=ac.createStereoPanner();p.pan.value=pan;g.gain.value=volume/(1+distance*.045);g.connect(p);p.connect(mixOut);
+  const o=ac.createOscillator(), env=ac.createGain();o.type=['glass','metal','empty'].includes(type)?'triangle':'sine';o.frequency.setValueAtTime(s[0],t);o.frequency.exponentialRampToValueAtTime(Math.max(35,s[0]*((type==='pulse'||type==='heal'||type==='armor')?1.7:.48)),t+s[1]);env.gain.setValueAtTime(s[2],t);env.gain.exponentialRampToValueAtTime(.0001,t+s[1]);o.connect(env);env.connect(g);o.start(t);o.stop(t+s[1]+.01);
+  if(['shot','step','glass','stone','hit','hurt'].includes(type)){
+   if(!noise){noise=ac.createBuffer(1,Math.floor(ac.sampleRate*.4),ac.sampleRate);let a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+   let n=ac.createBufferSource(),f=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=noise;f.type='lowpass';f.frequency.value=type==='glass'?5500:type==='shot'?[2350,3200,1650,3800,1400][index]:700;ng.gain.setValueAtTime(s[2]*.5,t);ng.gain.exponentialRampToValueAtTime(.0001,t+Math.min(.35,s[1]));n.connect(f);f.connect(ng);ng.connect(g);n.start(t);n.stop(t+Math.min(.36,s[1]+.01));
+   if(type==='shot'){
+    // Transient and room tail have separate envelopes.
+    let tail=ac.createBufferSource(),body=ac.createBiquadFilter(),cloud=ac.createGain()
+    tail.buffer=noise;tail.playbackRate.value=[.96,1.21,.65,1.36,.58][index]
+    body.type='lowpass';body.frequency.setValueAtTime(2900,t);body.frequency.exponentialRampToValueAtTime(370,t+.32)
+    cloud.gain.setValueAtTime([.31,.34,.51,.27,.64][index],t);cloud.gain.exponentialRampToValueAtTime(.006,t+[.32,.28,.53,.22,.58][index])
+    tail.connect(body);body.connect(cloud);cloud.connect(g);tail.start(t)
+    let slap=ac.createDelay(.3),space=ac.createGain();slap.delayTime.value=abs(camera.position.x)>280?.123:.082;space.gain.value=index===4?.39:.27
+    cloud.connect(slap);slap.connect(space);space.connect(g)
+   }
+  }
+  if(type==='shot'||type==='reload'||type==='switch'){
+   let duration=type==='shot'?[.09,.071,.17,.055,.21][index]:.052
+   if(noise)for(let j=0;j<2;j++){
+    let a=ac.createBufferSource(),b=ac.createBiquadFilter(),v=ac.createGain()
+    let begin=t+(j===0?0:type==='reload'?.17:[.046,.037,.23,.033,.31][index])
+    a.buffer=noise;b.type=j?'bandpass':'highpass';b.frequency.value=j?1360:2350+420*index;b.Q.value=j?2.8:.8
+    v.gain.setValueAtTime(type==='shot'?(j?.11:.39):.13,begin);v.gain.exponentialRampToValueAtTime(.0001,begin+duration)
+    a.connect(b);b.connect(v);v.connect(g);a.start(begin,Math.random()*.03);a.stop(begin+duration)
+   }
+  }
+  // Short, quiet reflections suggest an open shoreline or denser streets.
+  if(type==='shot'){let delay=ac.createDelay(.5),echo=ac.createGain();delay.delayTime.value=Math.abs(camera.position.z)>250?.11:.18;echo.gain.value=.14;env.connect(delay);delay.connect(echo);echo.connect(g);}
+  voices++;o.onended=()=>{voices--;setTimeout(()=>{try{g.disconnect();p.disconnect()}catch{}},500)};
+ }
+ function frame(dt){
+  dt=Math.min(.1,Math.max(0,dt||0));clock+=dt;
+  const setting=data.combat?.weather??0,target=setting===1?1:setting===2?(Math.sin(clock/110)>.35?1:0):0;rain+=(target-rain)*(1-Math.exp(-dt*.12));
+  if(!particles){positions=new Float32Array(120*3);for(let i=0;i<120;i++){positions[i*3]=(Math.random()-.5)*34;positions[i*3+1]=Math.random()*18;positions[i*3+2]=(Math.random()-.5)*34}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(positions,3));particles=new T.Points(geo,new T.PointsMaterial({color:0xb9d2df,size:.055,transparent:true,opacity:0,depthWrite:false}));particles.frustumCulled=false;scene.add(particles)}
+  particles.position.set(camera.position.x,camera.position.y-3,camera.position.z);particles.visible=rain>.02&&mode==='play';particles.geometry.setDrawRange(0,data.quality>0?120:45);particles.material.opacity=rain*(.34+night*.12);
+  if(particles.visible){for(let i=1;i<positions.length;i+=3){positions[i]-=dt*10;if(positions[i]<0)positions[i]+=18}particles.geometry.attributes.position.needsUpdate=true}
+  // lighting() resets these each frame, preventing cumulative darkening.
+  sun.intensity*=1-rain*.2;hemi.intensity*=1-rain*(.08+night*.04);
+  threat+=( (clock-lastEvent<7?1:0)-threat)*(1-Math.exp(-dt*.35));
+  // Quiet eight-beat loop with a smooth combat envelope.
+  if(threat>.015&&clock-lastMusic>.38){
+   lastMusic=clock;
+   if(ac&&mixOut&&data.sound&&mode==='play'&&voices<24){
+    const vol=Math.max(0,Math.min(1,(data.combat?.volume??100)/100))*threat;
+    if(vol>0){
+     const t=ac.currentTime, notes=[110,0,165,147,123,0,185,165], f=notes[musicStep%8];
+     if(f){let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.055*vol,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+.34);o.connect(g);g.connect(mixOut);voices++;o.onended=()=>{voices--;o.disconnect();g.disconnect()};o.start(t);o.stop(t+.35)}
+    }
+   }
+   musicStep++;
+  }
+  const hp=data.life;if(Number.isFinite(hp)&&hp>0&&hp<30&&clock-lastHeart>1){lastHeart=clock;if(mode==='play'&&data.sound&&ac&&mixOut&&voices<21){
+   for(const d of [0,.166]){
+    let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d
+    o.frequency.setValueAtTime(d?84:95,t);o.frequency.exponentialRampToValueAtTime(42,t+.11)
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime((d?.2:.36)*data.combat.volume/100,t+.014);g.gain.exponentialRampToValueAtTime(.0001,t+.17)
+    o.connect(g);g.connect(mixOut);voices++;o.onended=()=>{voices--;o.disconnect();g.disconnect()};o.start(t);o.stop(t+.19)
+   }
+  }}
+ }
+ return {sound,frame};
+})();
+function battleSound(type,source,index=0){battleAtmos.sound(type,source,index)}
+function atmosphereFrame(dt){battleAtmos.frame(dt)}
+
+// Dedicated first-person layer; all resources are constructed once.
+let makeDisplayGun;
+const drawHands=(()=>{
+ const layer=new T.Scene(), cam=new T.PerspectiveCamera(52,1,.01,20), rig=new T.Group();layer.add(rig);
+ layer.add(new T.HemisphereLight(0xffe5d5,0x738096,3));const key=new T.DirectionalLight(0xffd5ad,3.5);key.position.set(-2,4,3);layer.add(key);
+ const mats={dark:new T.MeshStandardMaterial({color:0x2d3544,metalness:.65,roughness:.4}),edge:new T.MeshStandardMaterial({color:0x68747e,metalness:.8,roughness:.3}),rubber:new T.MeshStandardMaterial({color:0x20212a,roughness:.85}),cloth:new T.MeshStandardMaterial({color:0x657281,roughness:.9}),skin:new T.MeshStandardMaterial({color:0xd7a084,roughness:.8}),paint:new T.MeshStandardMaterial({color:0xd05e43,metalness:.55,roughness:.35}),light:new T.MeshBasicMaterial({color:0xff9860}),glass:new T.MeshStandardMaterial({color:0x244f60,metalness:.6,roughness:.2})};
+ const shape=new T.Shape();shape.moveTo(-.4,-.5);shape.lineTo(.4,-.5);shape.lineTo(.5,-.4);shape.lineTo(.5,.4);shape.lineTo(.4,.5);shape.lineTo(-.4,.5);shape.lineTo(-.5,.4);shape.lineTo(-.5,-.4);shape.closePath();
+ const boxgeo=new T.ExtrudeGeometry(shape,{depth:.9,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1,steps:1});boxgeo.translate(0,0,-.45);const ballgeo=new T.SphereGeometry(1,12,8),cylgeo=new T.CylinderGeometry(1,1,1,16);
+ function part(p,m,x,y,z,w,h,d,geo=boxgeo){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(w,h,d);p.add(o);return o}
+
+ const groove=new T.MeshStandardMaterial({color:0x12131d,metalness:.25,roughness:.6}),amber=new T.MeshBasicMaterial({color:0xffbd59}),white=new T.MeshBasicMaterial({color:0xfff7cf})
+ const soft=new T.MeshStandardMaterial({color:0x383749,roughness:.82}),palm=new T.MeshStandardMaterial({color:0x704331,roughness:.9})
+ const rim=new T.DirectionalLight(0x92d5ff,3);rim.position.set(1,2,-2);layer.add(rim)
+ const {edge,dark,rubber,paint,light}=mats
+ function tube(g,m,y,z,r,d,x=0){let o=part(g,m,x,y,z,r,d,r,cylgeo);o.rotation.x=PI/2;return o}
+ function glove(g,s,offset){
+ let glove=new T.Group();g.add(glove);glove.position.set(.055*s,-.114,offset)
+ let elbow=part(glove,soft,s*.132,-.134,.26,.095,.088,.32,ballgeo)
+ elbow.rotation.set(.4,s*.45,0)
+ let wrist=tube(glove,rubber,-.066,.136,.09,.095,s*.064)
+ wrist.rotation.x+=.38;wrist.rotation.y=-.36*s
+ let band=tube(glove,paint,-.056,.108,.093,.017,s*.057)
+ band.rotation.copy(wrist.rotation)
+ part(glove,palm,0,-.008,.034,.074,.083,.12,ballgeo)
+ part(glove,rubber,s*.042,0,.04,.04,.067,.078,ballgeo)
+ for(let j=0;j<4;j++){
+ let y=.046-j*.032,z=-.039+j*.005
+ part(glove,soft,s*.026,y,z,.051,.016,.053,ballgeo)
+ part(glove,rubber,s*.07,y,z+.009,.019,.015,.031,ballgeo)
+ part(glove,palm,-s*.015,y,z-.016,.042,.015,.022,ballgeo)
+ }
+ let thumb=part(glove,soft,s*.023,.056,.022,.027,.026,.069,ballgeo)
+ thumb.rotation.x=.5;thumb.rotation.y=.23*s
+ if(s<0){part(glove,dark,-.058,.041,.085,.066,.014,.058).rotation.z=.16;part(glove,amber,-.058,.05,.085,.042,.004,.009)}
+ return glove
+ }
+ const models=[],mechanisms=[]
+ const insignia=texture(canvas(256,96,(ctx,w,h)=>{
+ ctx.fillStyle='#141a26';ctx.fillRect(0,0,w,h);ctx.fillStyle='#efe7d9';ctx.font='italic 900 63px Arial';ctx.fillText('S B',18,68)
+ for(let j=0;j<3;j++){ctx.fillStyle=['#59dbcc','#f2a062','#fa5271'][j];ctx.fillRect(164,20+20*j,68,12)}
+ }))
+ const badge=new T.MeshBasicMaterial({map:insignia})
+ for(let i=0;i<5;i++){
+ let g=new T.Group();rig.add(g);models.push(g)
+ let long=i!==0,L=[.412,1.03,.99,.69,1.36][i],w=[.082,.104,.108,.092,.109][i]
+ let body=group(g),rail=group(g),pump=group(g),mag=group(g)
+ let len=[.37,.52,.38,.425,.55][i]
+ // Sculpted upper, receiver, separate grip and moving parts.
+ part(body,dark,0,-.015,-len*.48,w,.113,len)
+ part(rail,rubber,0,.044,-len*.47,w*.95,.068,len*1.014)
+ part(rail,paint,0,.057,-len*.47,w*.994,.043,len)
+ part(rail,dark,0,.082,-len*.47,w*.74,.016,len*.92)
+ part(body,rubber,0,-.144,-.074,w*.81,.228,.096).rotation.x=-.18
+ part(body,dark,0,-.075,-.171,.038,.023,.1)
+ part(body,rubber,0,-.126,-.161,.026,.012,.095)
+ part(body,rubber,0,-.093,-.207,.026,.077,.012)
+ part(body,edge,0,-.092,-.147,.016,.048,.011).rotation.x=-.42
+ part(body,groove,0,-.011,.013,w*.82,.067,.014)
+ part(body,badge,0,-.008,.021,w*.73,w*.28,.002,planeGeo)
+ for(let side of [-1,1]){
+ for(let j=0;j<6;j++)part(rail,edge,side*w*.51,.036,-.025-j*.015,.005,.051,.006).rotation.x=-.3
+ for(let j=0;j<3;j++)part(body,rubber,side*w*.54,-.021,-len*.68-j*.032,.008,.035,.023).rotation.x=.16
+ for(let j=0;j<2;j++)part(body,edge,side*w*.55,-.028,-.043-j*.154,.008,.013,.013,cylgeo).rotation.z=PI/2
+ part(body,amber,side*w*.54,.001,-.146,.006,.008,.05)
+ }
+ if(long){
+ tube(g,rubber,-.015,.095,.037,.22)
+ part(body,dark,0,-.041,.194,w*.74,.1,.23)
+ part(body,rubber,0,-.07,.298,w*.92,.163,.049)
+ part(body,paint,0,-.046,.269,w*.79,.122,.02)
+ let front=L-len
+ tube(g,dark,.022,-len-front*.5,.026,front)
+ tube(g,rubber,.022,-L+.045,.038,.107)
+ for(let n=0;n<3;n++)tube(g,edge,.022,-L+.018+n*.018,.039,.006)
+ if(i===2){
+ tube(g,dark,-.046,-.643,.027,.6)
+ part(pump,paint,0,-.031,-.632,.11,.114,.256)
+ tube(g,edge,.017,-.775,.045,.353);tube(g,rubber,.017,-.976,.052,.113);part(body,paint,0,-.044,.077,.084,.091,.24).rotation.x=.13
+ for(let j=0;j<9;j++)part(pump,rubber,0,-.037,-.54-j*.023,.12,.123,.009)
+ }else{
+ let l=front*.65
+ part(g,dark,0,.003,-len-l*.43,w*.91,.127,l)
+ for(let j=0;j<6;j++)part(g,rubber,0,.038,-len-j*l*.14,w*.99,.058,.017)
+ part(g,paint,0,-.034,-len-l*.86,w*.98,.074,.038)
+ }
+ for(let j=0;j<13;j++)part(rail,edge,0,.094,-.021-j*.037,w*.64,.015,.023)
+ if(i!==2){
+ let depth=[0,.229,0,.292,.15][i],z=i===3?-.247:-.301
+ part(mag,dark,0,-.061-depth/2,z,.071,depth,.11).rotation.x=.16
+ part(mag,rubber,0,-.062-depth,z-.017,.083,.038,.119).rotation.x=.16
+ part(mag,paint,0,-.026-depth,z-.013,.08,.014,.11).rotation.x=.16
+ }
+ }else{
+ tube(g,rubber,.021,-.39,.034,.06)
+ part(mag,rubber,0,-.241,-.061,.078,.05,.112)
+ part(mag,paint,0,-.265,-.061,.077,.012,.106)
+ }
+ if(i===4){
+ tube(g,groove,.177,-.282,.068,.431)
+ for(let k of [-.132,-.392]){
+ part(g,edge,0,.114,k,.071,.088,.052)
+ tube(g,dark,.177,k,.079,.052)
+ }
+ for(let k of [-.067,-.49]){
+ tube(g,rubber,.177,k,.087,.12);tube(g,paint,.177,k-.014,.09,.014)
+ }
+ tube(g,mats.glass,.177,-.005,.074,.01)
+ part(g,edge,0,.254,-.277,.039,.045,.039,cylgeo)
+ }else{
+ let baseY=long?.116:.098
+ for(let j of [-1,1]){
+ part(rail,rubber,j*.029,baseY,-.048,.022,.04,.044)
+ part(rail,white,j*.029,baseY+.007,-.024,.007,.007,.006)
+ }
+ if(i!==1&&i!==3){part(rail,dark,0,baseY+.002,long?-len*.93:-.32,.014,.046,.018)
+ part(rail,light,0,baseY+.018,long?-len*.93+.012:-.307,.008,.012,.004)}
+ if(i===1||i===3){
+ const r=i===1?.065:.049,h=i===1?.172:.154
+ if(i===3){part(g,paint,0,-.054,-.444,.128,.086,.099);part(g,dark,0,-.141,-.465,.073,.17,.074).rotation.x=.27}
+ let rim=part(g,dark,0,h,-.19,1,1,1,new T.TorusGeometry(r,.009,8,32))
+ part(g,edge,0,.111,-.19,.081,.032,.063)
+ for(let k of [-1,1])part(g,paint,k*(r+.008),h,-.19,.014,.037,.042)
+ }
+ }
+ const flash=group(g,0,.024,-L-.03);flash.name='viewmodel-flash'
+ for(let n=0;n<5;n++){
+ let ray=part(flash,n%2?amber:white,0,0,-.063,.018,.018,.13,ballgeo)
+ ray.rotation.set(n*.14-.26,n*.23-.41,n*.6)
+ }
+ flash.visible=false
+ const hands=group(g);hands.name='viewmodel-hands'
+ const support=glove(hands,-1,long?-len*.94-(i===2?.22:.07):-.134),right=glove(hands,1,-.055)
+ if(!long){support.position.x=-.076;support.position.y=-.15}
+ mechanisms.push({mag,rail,pump,flash,support,pose:support.position.clone()})
+ }
+ // Unparented group facing -Z. Bounds are in local coordinates.
+ // Geometries and non-paint materials are shared; only paintMaterial is disposable.
+ makeDisplayGun=function(index,skin){
+  const i=Math.max(0,Math.min(4,index|0)),result=models[i].clone(true);
+  for(const name of ['viewmodel-hands','viewmodel-flash']){const item=result.getObjectByName(name);if(item)item.parent.remove(item)}
+  const paint=mats.paint.clone();paint.color.setHex(skin==null?0xd05e43:skin);
+  result.traverse(o=>{if(o.isMesh&&o.material===mats.paint)o.material=paint});
+  result.visible=true;result.updateMatrixWorld(true);
+  const bounds=new T.Box3().setFromObject(result),center=new T.Vector3(),size=new T.Vector3();
+  bounds.getCenter(center);bounds.getSize(size);result.userData.bounds={center,size};
+  result.userData.paintMaterial=paint;return result;
+ };
+ let lastAspect=0;return function(dt,s){s=s||{};let i=Math.max(0,Math.min(4,s.index|0));models.forEach((m,n)=>m.visible=n===i);mats.paint.color.setHex(s.skin==null?0xd05e43:s.skin);let aspect=renderer.domElement.width/Math.max(1,renderer.domElement.height);if(aspect!==lastAspect){cam.aspect=aspect;cam.updateProjectionMatrix();lastAspect=aspect}
+ let t=s.time||0,move=s.move||0,ads=s.ads||0,run=s.sprint||0,fire=s.fire||0,draw=s.drawing==null?1:s.drawing,reload=s.reload>=0?Math.sin(Math.PI*s.reload):0,bob=Math.sin(t*(8+run*4))*move,injury=s.injury||0,crouch=s.crouch||0;
+
+ const m=mechanisms[i],long=i!==0
+ let cycle=fire>0?Math.sin((1-fire)*Math.PI):0
+ if(i===2)cycle=Math.sin(Math.PI*clamp((s.cycling-.14)/.57))
+ m.rail.position.z=i===0?(s.empty&&s.reload<.72?.085:.066*cycle):0
+ m.mag.position.y=-reload*.28;m.mag.rotation.z=-reload*.22
+ m.pump.position.z=.112*cycle+.062*reload
+ m.support.position.copy(m.pose);if(i===2)m.support.position.z+=m.pump.position.z
+ m.support.position.y-=reload*.17;m.support.position.z+=reload*(long?.21:.08);m.support.rotation.x=-reload*.45
+ m.flash.visible=fire>.59;m.flash.scale.setScalar(.5+fire*.72);m.flash.rotation.z=t*33
+ const rest=1-ads,wide=Math.min(1,aspect/1.5),reach=(long?.62:.61)+ads*(long?.235:.08)+(1-wide)*.43
+ let sw=(s.swayX||0)*rest,sy=(s.swayY||0)*rest
+ rig.position.set((long?.276:.217)*rest*wide+sw*.053+bob*.012*rest+.089*reload,
+ -(long?.254:.206)*rest-ads*[.14,.172,.16,.154,.4][i]+Math.abs(bob)*.017*rest-(1-draw)*.52-reload*.093-crouch*.01*rest-injury*.013+.003*Math.sin(t*1.8)*rest,
+ -reach+fire*.038-run*.036)
+ rig.rotation.set((.043+sy*.025-run*.29)*rest+fire*.093+reload*.192, .208*rest*wide-sw*.045+run*.32+reload*.16,(-.064+bob*.025-run*.28+Math.sin(t*1.8)*.009)*rest-reload*.85+(1-draw)*.5+injury*.065)
+ let old=renderer.autoClear;try{renderer.autoClear=false;renderer.clearDepth();renderer.render(layer,cam)}finally{renderer.autoClear=old}
+ };
+})();
+
+// Real-time view and input. Only relative user movement changes the aim point.
+const aim={pitch:0,ads:0,kick:0,bloom:0,drawing:0,move:0,sprint:0,crouch:0,step:0,injury:0,from:0,flinch:0,swayX:0,swayY:0,buffer:0,empty:0,burst:0,delay:0,kill:0,critical:0,info:'',notice:0,dial:false,dx:0,dy:0,choice:-1,fallback:false,pending:false,locked:false,drop:0}
+const armed=()=>mode==='play'&&equipped>=0&&!isWet()&&!race
+const firstPerson=()=>armed()&&!car&&prefs.first
+const opticFov=()=>equipped===4&&prefs.scopeWide?32:powers[equipped][10]
+const captured=()=>document.pointerLockElement===$('game')
+function releaseAim(){
+ aim.locked=false
+ if(captured())document.exitPointerLock()
+}
+function resetPointer(){
+ keys.Fire=keys.ADS=keys.KeyK=false;aim.buffer=0;aim.dial=false;aim.ads=0
+ if(!armed())releaseAim()
+}
+function captureAim(){
+ if(!armed()||captured()||aim.pending)return
+ let g=$('game')
+ if(!g.requestPointerLock){aim.fallback=true;return}
+ aim.pending=true
+ try{g.requestPointerLock()?.catch(()=>{aim.pending=false;aim.fallback=true})}
+ catch{aim.pending=false;aim.fallback=true}
+}
+document.addEventListener('pointerlockerror',()=>{aim.pending=false;aim.fallback=true})
+document.addEventListener('pointerlockchange',()=>{
+ aim.pending=false
+ if(captured()){
+ if(!armed()){releaseAim();return}
+ aim.fallback=false;aim.locked=true
+ }else{
+ let was=aim.locked;aim.locked=false;keys.Fire=keys.KeyK=keys.ADS=false;aim.buffer=0
+ if(was&&armed())pause()
+ }
+})
+function aimInput(e){
+ if(!armed())return
+ if(aim.dial){
+ if(captured()){aim.dx+=e.movementX;aim.dy+=e.movementY}
+ else{aim.dx=e.clientX-innerWidth/2;aim.dy=e.clientY-innerHeight/2}
+ let len=hypot(aim.dx,aim.dy)
+ if(len>112){aim.dx*=112/len;aim.dy*=112/len}
+ aim.choice=len<26?-1:(round(atan2(aim.dx,-aim.dy)*5/TAU)+5)%5
+ return
+ }
+ if(!captured()&&(!aim.fallback||!e.buttons))return
+ let factor=.00216*(prefs.sense*.01)*lerp(1,prefs.zoom*.01*Math.tan(rad(opticFov()/2))/Math.tan(rad(35)),aim.ads)
+ let yaw=e.movementX*factor
+ if(car){orbit=wrap(orbit+yaw);lookDelay=2.6}
+ else camYaw=hero.a=wrap(camYaw+yaw)
+ aim.pitch=clamp(aim.pitch-e.movementY*factor,-1.28,1.31)
+ aim.swayX=clamp(aim.swayX+e.movementX*.007,-1,1);aim.swayY=clamp(aim.swayY+e.movementY*.007,-1,1)
+}
+addEventListener('mousemove',aimInput)
+addEventListener('pointerdown',e=>{
+ if(!armed()||aim.dial||e.target!==$('game'))return
+ if(!captured()&&!aim.fallback){captureAim();return}
+ if(e.button===0){keys.Fire=true;aim.buffer=.18}
+ if(e.button===2)keys.ADS=true
+})
+addEventListener('pointerup',e=>{if(e.button===0)keys.Fire=false;if(e.button===2)keys.ADS=false})
+addEventListener('pointercancel',()=>{keys.Fire=keys.ADS=false;aim.buffer=0})
+function nextWeapon(dir){
+ let i=equipped<0?(dir>0?-1:0):equipped
+ for(let j=0;j<5;j++){i=(i+dir+5)%5;if(runGame||owned('p'+i)){equip(i);return}}
+}
+addEventListener('wheel',e=>{
+ if(mode!=='play'||race||isWet()||aim.dial||!e.deltaY)return
+ e.preventDefault();if(aim.delay<=0){nextWeapon(Math.sign(e.deltaY));aim.delay=.16}
+},{passive:false})
+function combatKey(k){
+ if(k==='KeyI'&&['play','locker','pause'].includes(mode)){
+ if(mode==='locker'){back();captureAim()}else openLocker()
+ return true
+ }
+ if(mode!=='play')return false
+ if(k==='Tab'){
+ if(!aim.dial){
+ keys.Fire=keys.ADS=keys.KeyK=false;aim.buffer=0;aim.dial=true;aim.choice=equipped;aim.dx=aim.dy=0
+ }
+ return true
+ }
+ if(k==='KeyF'&&aim.dial)aim.dial=false
+ if(aim.dial){if(k==='Escape'){aim.dial=false;return true}
+ if(/^Digit[0-5]$/.test(k))aim.choice=Number(k.slice(-1))-1
+ return !/^Key[WASD]$/.test(k)}
+ if(k==='KeyQ'){useKit();return true}
+ if(k==='KeyZ'&&equipped===4){prefs.scopeWide=!prefs.scopeWide;save();battleSound('switch',player,4);return true}
+ if(k==='KeyC'&&!car&&equipped>=0){prefs.first=!prefs.first;save();toast(prefs.first?'第一人称':'越肩视角',1.2);return true}
+ if(k==='KeyK'&&equipped>=0){keys.KeyK=true;aim.buffer=.18;return true}
+ return false
+}
+addEventListener('keyup',e=>{
+ if(e.code==='Tab'&&aim.dial){
+ aim.dial=false
+ if(aim.choice>=0||!runGame)equip(aim.choice)
+ }
+})
+function fpsWalk(dt,f,right){
+ let crouch=held('ControlLeft','ControlRight'),dash=!crouch&&f>0&&held('ShiftLeft','ShiftRight')&&!held('ADS','Fire','KeyK')&&aim.buffer<=0&&reloading<=0&&fireFlash<=0
+ let mag=max(1,hypot(f,right)),speed=(dash?8.15:crouch?2.25:f<0?3.5:4.75)*lerp(1,.58,aim.ads)/mag
+ let x=hero.x,z=hero.z
+ hero.a=camYaw
+ if(f||right)footTravel((sin(camYaw)*f+cos(camYaw)*right)*speed*dt,(-cos(camYaw)*f+sin(camYaw)*right)*speed*dt)
+ aim.move=clamp(hypot(hero.x-x,hero.z-z)/dt/4.4)
+ aim.crouch=damp(aim.crouch,+crouch,16,dt);aim.sprint=damp(aim.sprint,dash?aim.move:0,14,dt)
+ if(aim.move>.1&&hero.y<=supportY(hero)+.04){
+ aim.step-=dt*speed*mag
+ if(aim.step<=0){aim.step=dash?2.44:1.81;if(!crouch)battleSound('step',player)}
+ }
+}
+function updateView(dt){
+ const a=aim
+ if(car){a.move=a.sprint=a.crouch=0}
+ const zoom=keys.ADS&&!a.dial&&reloading<=0&&a.drawing>.42
+ a.ads=damp(a.ads,zoom?1:0,equipped===4?10:18,dt)
+ a.kick=damp(a.kick,0,equipped===4?6.5:9.2,dt)
+ a.bloom=max(0,a.bloom-dt*2.65)
+ a.swayX=damp(a.swayX,0,13,dt);a.swayY=damp(a.swayY,0,13,dt)
+ a.flinch=max(0,a.flinch-dt*3);a.drawing=min(1,a.drawing+dt/[.175,.279,.338,.195,.42][equipped])
+ if(car){
+ camYaw+=wrap(car.a-camYaw)*(1-Math.exp(-7*dt))
+ if(lookDelay<0&&!keys.ADS&&!keys.Fire)orbit=damp(orbit,0,2.6,dt)
+ }
+ let yaw=camYaw+(car?orbit:0)+(held('KeyB')?PI:0)
+ let pitch=clamp(a.pitch+a.kick,-1.31,1.38)
+ let shake=(a.flinch*.024+impact*.065+fireFlash*.066)*prefs.shake/100
+ camera.rotation.set(pitch,-yaw,shake*cos(elapsed*50),'YXZ')
+ let eye=car?player.y+[1.42,1.66,2,1.42][car.type]:hero.root.position.y+1.653-a.crouch*.552
+ let center=V(player.x,eye,player.z)
+ camera.position.copy(center)
+ hero.root.visible=!car&&!prefs.first
+ if(!firstPerson()){
+ let distBack=car?[6.7,9.3,-.64][camMode]:lerp(3.4,1.65,a.ads)
+ let side=car?0:lerp(.72,.51,a.ads)
+ let target=V(side,car&&camMode!==2?1.2:.16,distBack).applyQuaternion(camera.quaternion)
+ let len=target.length();target.normalize()
+ let barrier=coverRay(center,target,len,car,null,true)
+ let travel=min(len,max(.03,barrier.distance-.16))
+ if(target.y<0)travel=min(travel,(eye-.22)/-target.y)
+ camera.position.addScaledVector(target,travel)
+ if(!car&&travel<1)hero.root.visible=false
+ }
+ a.lens=equipped===4?damp(a.lens||opticFov(),opticFov(),21,dt):0
+ camera.fov=lerp(car?65:70+a.sprint*4,a.lens||opticFov(),a.ads)
+ camera.updateProjectionMatrix()
+}
+function renderWeapon(dt){
+ if(!firstPerson()||equipped===4&&aim.ads>.94)return
+ drawHands(dt,{index:equipped,ads:aim.ads,move:aim.move,sprint:aim.sprint,crouch:aim.crouch,cycling:clamp(1-skillCD/powers[equipped][3]),fire:fireFlash/.118,reload:reloading>0?1-reloading/reloadDuration(equipped):-1,drawing:aim.drawing,skin:paintGun(equipped),empty:ammo[equipped]===0,injury:max(aim.flinch,aim.empty*.7),time:elapsed,swayX:aim.swayX,swayY:aim.swayY})
+}
+
+// Segment tests use metres along a unit vector. No camera adjustment or target attraction.
+function boxDistance(x,y,z,u,v,w,b,h,d,roundShape=false){
+ const ix=1/(u||1e-10),iy=1/(v||1e-10),iz=1/(w||1e-10)
+ let t0=(-h-y)*iy,t1=(h-y)*iy
+ let near=max(.0001,min(t0,t1)),far=max(t0,t1)
+ if(far<near)return Infinity
+ if(roundShape){
+ let a=u*u+w*w||1e-16,t=x*u+z*w,r=t*t-a*(x*x+z*z-b*b)
+ if(r<0)return Infinity
+ let q=sqrt(r);near=max(near,(-t-q)/a);far=min(far,(-t+q)/a)
+ }else{
+ t0=(-b-x)*ix;t1=(b-x)*ix;near=max(near,min(t0,t1));far=min(far,max(t0,t1))
+ if(far<near)return Infinity
+ t0=(-d-z)*iz;t1=(d-z)*iz;near=max(near,min(t0,t1));far=min(far,max(t0,t1))
+ }
+ return far>=near?near:Infinity
+}
+const brass=[],woodCover=[],bulletRay=new T.Raycaster(),glassBroken=glass.clone()
+bulletRay.camera=camera;glassBroken.transparent=true;glassBroken.opacity=.22;glassBroken.depthWrite=false
+for(let z of zones)for(let [dx,dz] of [[-4,8],[6,3],[-9,-4],[10,-9],[-8,15],[9,13]]){
+ let x=z.x+dx,k=z.z+dz
+ if(collider(x,k,1.6)||roadDist(x,k)<9||cars.some(v=>v.mode!=='off'&&dist(v,{x,z:k})<3))continue
+ let root=group(scene,x,0,k)
+ for(let j=0;j<5;j++)box(root,j%2?0xbc7740:0xa96438,0,.12+j*.24,0,1.48,.227,1.16)
+ for(let s of [-1,1])box(root,0x42303a,s*.57,.604,0,.097,1.235,1.2)
+ box(root,0xf6dfaa,.12,.69,.586,.32,.244,.015)
+ let b={x,z:k,w:.74,d:.6,c:1,s:0,h:1.23,root,hp:9}
+ solids.push(b);woodCover.push(b)
+}
+function resetCover(){
+ for(let b of woodCover)if(!b.root.visible&&dist(player,b)>3&&!cars.some(v=>v.mode!=='off'&&dist(v,b)<3)){b.root.visible=true;b.hp=9;solids.push(b)}
+}
+function coverRay(at,dir,limit,from,to,fast=false){
+ let distance=limit,material='',object=null
+ let u=dir.x,v=dir.y,w=dir.z
+ function record(d,m,o=null){if(d<distance){distance=d;material=m;object=o}}
+ if(v<0)record(max(0,at.y/(-v)),'stone')
+ let x2=at.x+u*distance,z2=at.z+w*distance
+ let x0=min(at.x,x2),x1=max(at.x,x2),z0=min(at.z,z2),z1=max(at.z,z2)
+ for(let b of solids){
+ if(x0>b.x+b.w||x1<b.x-b.w||z0>b.z+b.d||z1<b.z-b.d)continue
+ record(boxDistance(at.x-b.x,at.y-b.h*.5,at.z-b.z,u,v,w,b.w,b.h*.5,b.d,b.round),b.root?'wood':'stone',b)
+ }
+ if(z0< -111.67&&z1> -112.33&&x0<314&&x1>290){
+ let a=Math.atan(11/23.65),x=at.x-302,y=at.y-11.975
+ for(let s of [-1,1]){
+ let dx=x-5.5*s,c=cos(a),q=sin(a)*s
+ record(boxDistance(dx*c+y*q,y*c-dx*q,at.z+112,u*c+v*q,v*c-u*q,w,.325,13.04,.325),'metal')
+ }}
+ if(op&&op.at!==to&&op.at!==from&&to?.goal!==op.at&&op.i<2){
+ let p=op.at
+ if(op.i===1)record(boxDistance(at.x-p.x,at.y-1.3,at.z-p.z,u,v,w,.8,1.3,.7),'metal')
+ else{record(boxDistance(at.x-p.x,at.y-.66,at.z-p.z,u,v,w,1,.51,2.3),'metal')
+ record(boxDistance(at.x-p.x,at.y-1.48,at.z-p.z-.54,u,v,w,.88,.38,1.23),'metal')}
+ }
+ for(let b of cars){
+ if(b===from||b===to||b.mode==='off'||b.x<x0-2.8||b.x>x1+2.8||b.z<z0-2.8||b.z>z1+2.8)continue
+ let dx=at.x-b.x,dz=at.z-b.z
+ if(abs(dx*w-dz*u)>2.8)continue
+ let c=cos(b.a),s=sin(b.a),x=dx*c+dz*s,z=dz*c-dx*s,ax=u*c+w*s,az=w*c-u*s,y=at.y-b.y
+ if(fast){
+ let hood=[.82,.94,1.15,.82][b.type],roof=[1.26,1.51,1.86,1.26][b.type]
+ record(boxDistance(x,y-(hood+.15)/2,z,ax,v,az,.975,(hood-.15)/2,2.3),'metal',b)
+ record(boxDistance(x,y-(roof+hood)/2,z-(b.type===2?.5:.22),ax,v,az,.867,(roof-hood)/2,b.type===2?1.37:.94),'metal',b)
+ }else{
+ b.root.updateMatrixWorld(true);bulletRay.set(at,dir);bulletRay.far=distance
+ for(let h of bulletRay.intersectObject(b.root,true)){
+ if(!h.object.visible||h.object.isSprite||h.object.material===shadowMat||h.object.material.transparent&&h.object.material!==glassBroken)continue
+ record(h.distance,h.object.material===glass?'glass':'metal',b);break
+ }}
+ }
+ return {distance,material,object}
+}
+function visionPoint(h){
+ if(h.isVector3)return h
+ if(h.root&&h.g)return V(h.x,h.root.position.y+1.39-(h===hero?aim.crouch*.55:0),h.z)
+ return V(h.x,(h.y||0)+(h.tyres?[1.21,1.4,1.75,1.21][h.type]:1.38),h.z)
+}
+function clearSight(from,to){
+ let a=visionPoint(from),b=visionPoint(to),d=b.sub(a),len=d.length()
+ return len<.08||!coverRay(a,d.normalize(),len-.035,from,to,true).material
+}
+function traceShot(origin,dir,pad=0){
+ let wall=coverRay(origin,dir,120,car,null),best=wall.distance,target=null,precision=false,soft=null
+ let possible=runGame?bots:[...rivals,...citizens]
+ if(!runGame&&op?.i===2&&op.stage!=='escape')possible.push(reporter)
+ for(let h of possible){
+ if(!h.root.visible||h.hp<=0||!runGame&&!(h.active||h.civil))continue
+ let center=h.root.position.clone()
+ if(!runGame)center.y+=1
+ let delta=center.clone().sub(origin),depth=delta.dot(dir)
+ if(depth<-.25||depth>best+1.4||delta.lengthSq()-depth*depth>2.8)continue
+ h.root.updateMatrixWorld(true)
+ bulletRay.set(origin,dir);bulletRay.far=best
+ let obj=runGame?h.root:h.g
+ let meshHit=bulletRay.intersectObject(obj,true).find(i=>i.object.visible&&!i.object.isSprite&&!i.object.material.transparent)
+ if(meshHit&&meshHit.distance<best){
+ best=meshHit.distance;target=h;precision=!runGame&&meshHit.point.y-h.root.position.y>1.52;continue
+ }
+ if(pad<=.0002||depth<=0||depth>=wall.distance)continue
+ let test=origin.clone().addScaledVector(dir,depth)
+ let dx=max(0,abs(test.x-center.x)),dz=abs(test.z-center.z)
+ let gap=hypot(dx,dz,max(0,abs(test.y-center.y)-(runGame?.08:.64)))-(runGame?.94:.28)
+ let margin=min(.23,depth*pad)
+ if(gap<margin&&(!soft||depth<soft.depth)&&clearSight(origin,center))soft={h,depth}
+ }
+ if(!target&&soft){target=soft.h;best=soft.depth}
+ let pulse=null
+ if(clash)for(let o of clashLights)if(o.visible){
+ let v=o.position.clone().sub(origin),d=v.dot(dir)
+ if(d>.08&&d<best&&v.lengthSq()-d*d<.25*.25){pulse=o;best=d;target=null}
+ }
+ let point=origin.clone().addScaledVector(dir,best)
+ if(!firstPerson()){
+ let muzzle=visionPoint(player),check=point.clone().sub(muzzle),limit=check.length()
+ let stop=coverRay(muzzle,check.normalize(),limit-.025,car,null)
+ if(stop.material)return {...stop,point:muzzle.addScaledVector(check,stop.distance),blocked:true}
+ }
+ if(pulse)return {point,pulse,distance:best}
+ return target?{point,target,precision,distance:best}:{...wall,point}
+}
+function chips(pos,type,count){
+ let n=type==='case'?1:count
+ for(let i=0;i<n;i++){
+ let o=brass.find(o=>!o.visible)
+ if(!o){if(brass.length>=88)return;o=mesh(scene,cube,0xe4b35e,0,0,0,1,1,1,false);brass.push(o)}
+ o.visible=true;o.position.copy(pos)
+ let shell=type==='case',m=shell?.032:rand(.035,.081)
+ o.scale.set(m,shell?.073:m*.66,m*.65)
+ o.material=type==='glass'?glow(0xaafafa):type==='metal'?glow(0xffcb78):lit(type==='wood'?0xd59558:shell?0xd4a358:0xe8dbd1)
+ o.userData={t:shell?1.45:rand(.17,.44),v:shell?V(2.3,1.6,.16).applyQuaternion(camera.quaternion):V(rand(-2,2),rand(.56,3.6),rand(-2,2)),bounce:shell}
+ }
+}
+function stepParticles(dt){
+ for(let o of brass)if(o.visible){
+ let b=o.userData;b.v.y-=dt*12;o.position.addScaledVector(b.v,dt);o.rotation.x+=dt*10;o.rotation.y+=dt*13
+ if(o.position.y<.041&&b.bounce){b.v.y*= -.31;b.v.x*=.55;b.bounce=false}
+ if((b.t-=dt)<0||o.position.y<0)o.visible=false
+ }
+}
+function impactAt(result,dmg,loud){
+ let {point,object:b,material:m}=result
+ if(!m)return
+ if(m==='wood'&&b.root.visible&&(b.hp-=dmg)<=0){solids.splice(solids.indexOf(b),1);b.root.visible=false;chips(point,m,16)}
+ if(m==='glass'&&b){b.root.traverse(o=>{if(o.material===glass)o.material=glassBroken});chips(point,m,12)}
+ chips(point,m,loud?5:2)
+ if(loud)battleSound(m==='wood'?'stone':m,point)
+}
+
+let vaultIndex=0,previewDrag=null,previewAngle=.31,previewTilt=-.16
+const displayScene=new T.Scene(),displayCam=new T.OrthographicCamera(-1,1,1,-1,.01,9),displayRotor=group(displayScene)
+let sampleGun=null
+const displayLight=new T.DirectionalLight(0xffe5d0,3.2),rimDisplay=new T.DirectionalLight(0x5eedff,3.6)
+displayLight.position.set(4,3,5);rimDisplay.position.set(1,2,-4)
+displayScene.add(displayLight,rimDisplay,new T.HemisphereLight(0xfffaff,0x6468aa,3.2));displayCam.position.z=3
+function newPreview(){
+ if(sampleGun){displayRotor.remove(sampleGun);sampleGun.userData.paintMaterial.dispose()}
+ sampleGun=makeDisplayGun(vaultIndex,paintGun(vaultIndex))
+ displayRotor.add(sampleGun);sampleGun.position.copy(sampleGun.userData.bounds.center).multiplyScalar(-1)
+ let el=$('displayItem')
+ el.onpointerdown=e=>{previewDrag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)}
+ el.onpointermove=e=>{
+ if(!e.buttons||!previewDrag)return
+ previewAngle+=(e.clientX-previewDrag[0])*.012;previewTilt=clamp(previewTilt+(e.clientY-previewDrag[1])*.009,-1.3,1.3)
+ previewDrag=[e.clientX,e.clientY]
+ }
+ el.onpointerup=el.onpointercancel=()=>previewDrag=null
+}
+function displayFrame(){
+ let el=$('displayItem');if(mode!=='locker'||!el||!sampleGun)return
+ let w=el.clientWidth,h=el.clientHeight,scale=min(1.65,devicePixelRatio+.25)
+ if(!h||!w)return
+ if(el.width!==floor(w*scale)||el.height!==floor(h*scale)){el.width=floor(w*scale);el.height=floor(h*scale)}
+ let b=sampleGun.userData.bounds.size,span=max(b.z*.62,b.y*.69*w/h)
+ displayCam.left=-span;displayCam.right=span;displayCam.top=span*h/w;displayCam.bottom=-displayCam.top;displayCam.updateProjectionMatrix()
+ displayRotor.rotation.set(previewTilt,PI*.5+previewAngle+sin(elapsed*.76)*.11,0)
+ let prev=renderer.getClearAlpha(),sz=renderer.getSize(new T.Vector2()),factor=min(sz.x/w,sz.y/h,2)
+ let ww=floor(w*factor),hh=floor(h*factor)
+ renderer.setClearAlpha(0);renderer.setViewport(0,0,ww,hh);renderer.render(displayScene,displayCam)
+ let ctx=el.getContext('2d'),r=renderer.getPixelRatio()
+ ctx.clearRect(0,0,el.width,el.height);ctx.drawImage(renderer.domElement,0,renderer.domElement.height-hh*r,ww*r,hh*r,0,0,el.width,el.height)
+ renderer.setViewport(0,0,sz.x,sz.y);renderer.setClearAlpha(prev)
+}
+const diffNames=['休闲','标准','硬核']
+function openLocker(){
+ before=mode;vaultIndex=equipped<0?prefs.preferred:equipped;screen('locker');armoryPage()
+}
+function battleSettings(){
+ panel.className='wide locker';panel.innerHTML='<div class="vaultHead"><h2>战斗设置</h2><button id="collection">← 军械库</button></div><div class="settingsGrid"><div id="difficult"></div><div id="sensitivity"></div></div><p id="diffInfo"></p>'+btn('back','保存并返回','I',true)
+ function option(id,label,labels,target=prefs){
+ let b=document.createElement('button');b.id='cfg'+id;b.className='action'
+ function draw(){let current=target[id];b.innerHTML=label+'<span>'+labels[+current]+'</span>'}
+ b.onclick=()=>{
+ if(id==='level'&&clash){$('diffInfo').textContent='交战期间难度已锁定。结束街区冲突或特别行动后可以切换。';return}
+ target[id]=typeof target[id]==='boolean'?!target[id]:(target[id]+1)%labels.length
+ if(id==='level')target.failures=0
+ draw();describe();save()
+ }
+ draw();$('difficult').appendChild(b)
+ }
+ function slider(id,label,low,high){
+ $('sensitivity').insertAdjacentHTML('beforeend','<label>'+label+'<b id="num'+id+'">'+prefs[id]+'%</b><input type="range" min="'+low+'" max="'+high+'" value="'+prefs[id]+'" id="cfg'+id+'"></label>')
+ $('cfg'+id).oninput=e=>{prefs[id]=+e.target.value;$('num'+id).textContent=prefs[id]+'%';save()}
+ }
+ function describe(){
+ $('diffInfo').textContent=['休闲　最多 2 人同时攻击，每波存档，准备时间更长。','标准　最多 3 人同时攻击，保存阶段进度。'+(prefs.adaptive?'连续失败后会延长波间休整。':'固定战斗节奏。'),'硬核　最多 5 人同时攻击，失败后从行动开头重试。'][prefs.level]+' 所有模式均为手动瞄准，容差只调整命中区域。'
+ }
+ option('level','难度',diffNames);option('adaptive','标准难度自适应',['关','开']);option('tolerance','命中容差',['精确','标准','宽松'],data)
+ option('first','持枪视角',['越肩','第一人称']);option('weather','天气',['晴朗','阵雨','自动']);option('help','底部操作提示',['精简','完整'])
+ slider('sense','鼠标灵敏度',10,220);slider('zoom','开镜灵敏度',15,160);slider('volume','战斗音量',0,100);slider('shake','受击震动',0,100);slider('motion','冲刺模糊',0,100)
+ describe();bind({collection:()=>armoryPage(),back})
+}
+function armoryPage(note=''){
+ panel.className='wide locker'
+ let i=vaultIndex,p=powers[i],s=guns[i],lv=levelGun(i),has=owned('p'+i),color='#'+hex(paintGun(i)).getHexString()
+ let next=3*lv*lv,previous=3*(lv-1)**2
+ let modTitles=['快速换弹','扩容弹匣','稳定握把'],modDesc=['换弹用时 −18%','容量 +'+[3,6,2,8,1][i]+' 发','后坐 −18%　散布 −15%']
+ let price=[165,245,360],need=[1,3,5]
+ let swatches=[p[1],0x57beff,0xff5787,0xffd97c,0xd5fff8],names=['原厂','海潮','霓虹','鎏金','月白'],allow=[true,lv>=2,s.record>=5,lv>=8,lv>=10&&s.record>=10]
+ panel.innerHTML='<div class="vaultHead"><h2>军械库<small>'+dollars(data.cash)+'</small></h2><button id="settings">战斗设置　↗</button></div><div class="tabs">'+powers.map((v,j)=>'<button class="'+(i===j?'primary':'')+'" id="wp'+j+'">'+(j+1)+'　'+v[0]+'</button>').join('')+'</div>'+
+ '<div class="vaultGrid"><div><div class="displayArea" style="--accent:'+color+'"><canvas id="displayItem"></canvas><span>SB　 /　0'+(i+1)+'　 ·　'+p[5]+'</span><small>拖动旋转</small></div>'+
+ '<div class="gunSpecs">'+[['伤害',i===2?'9×'+p[4]:p[4]],['弹匣',capacity(i)+' 发'],['换弹',reloadDuration(i).toFixed(2)+' s'],['射速',round(60/p[3])+'/分'],['有效距离',p[7]+' m'],['后坐',+(p[9]*(hasMod(i,2)?.82:1)).toFixed(2)+'°']].map(z=>'<div>'+z[0]+'<b>'+z[1]+'</b></div>').join('')+'</div></div>'+
+ '<div class="modBox"><div class="mastery">熟练度　LV '+pad(lv)+'<span>'+(lv===10?'已满级':floor(s.xp)+' / '+next+' XP')+'</span></div><div class="bar"><i style="width:'+min(100,100*(s.xp-previous)/(next-previous))+'%;background:'+color+'"></i></div>'+
+ '<p>实战命中 '+(s.shots?round(s.hits/s.shots*100)+'%':'—')+'　击倒 '+s.downs+'　靶场击破 '+s.practice+'　单局最佳 '+s.record+'</p>'+
+ modTitles.map((m,j)=>'<button class="mod" id="upgrade'+j+'" '+(!has||hasMod(i,j)||lv<need[j]||clash||runGame?'disabled':'')+'><b>'+m+'</b><span>'+modDesc[j]+'</span><strong>'+(hasMod(i,j)?'已装配':lv<need[j]?'LV '+need[j]:dollars(price[j]))+'</strong></button>').join('')+
+ '<div class="swatches">'+swatches.map((c,j)=>'<button id="ink'+j+'" class="'+(j===s.skin?'chosen':'')+'" style="--paint:#'+hex(c).getHexString()+'">'+names[j]+(allow[j]?'':' · 锁')+'</button>').join('')+'</div></div></div>'+
+ '<p id="vaultNote" role="status"></p><div class="row">'+btn('back','返回','I')+btn('applyGun',has||runGame?'装备'+p[0]:'前往商店',has||runGame?'↗':'P',true)+'</div>'
+ $('vaultNote').textContent=note||(runGame||clash?'挑战期间不能改装。完成 45 秒靶场挑战可记录单局击破数。':'G 免费试枪，完成挑战可解锁涂装。击中帮派成员或靶场目标可提高熟练度。')
+ bind({back,settings:battleSettings,applyGun:()=>{
+ if(has||runGame){screen('play');equip(i);return}
+ if(clash){$('vaultNote').textContent='请先退出街区冲突。';return}
+ category=0;shop()
+ }})
+ powers.forEach((_,j)=>{
+ $('wp'+j).onclick=()=>{vaultIndex=j;previewAngle=.31;previewTilt=-.16;armoryPage()}
+ $('ink'+j).onclick=()=>{
+ if(!allow[j]){$('vaultNote').textContent=names[j]+'　/　'+['','达到熟练度 2','在单局中用本枪击破 5 架无人机并完成挑战','达到熟练度 8','熟练度 10，且单局击破 10 架无人机并完成挑战'][j];return}
+ s.skin=j;save();armoryPage('已应用「'+names[j]+'」涂装')
+ }
+ })
+ price.forEach((cost,j)=>$('upgrade'+j).onclick=()=>{
+ if(!has||hasMod(i,j)||lv<need[j]||clash||runGame)return
+ if(data.cash<cost){$('vaultNote').textContent='余额不足，还差 '+dollars(cost-data.cash);return}
+ data.cash-=cost;s.mods|=1<<j;if(j===1)ammo[i]=capacity(i);save();armoryPage(modTitles[j]+' 已装配　− '+dollars(cost))
+ })
+ newPreview()
+}
+
+$('hud').insertAdjacentHTML('beforeend','<canvas id="reticle"></canvas><div id="captureTip" hidden></div><div id="wheelUI" hidden></div>')
+let dial=$('wheelUI'),ctxAim=$('reticle').getContext('2d')
+function drawReticle(){
+ let w=innerWidth,h=innerHeight,c=ctxAim,r=c.canvas
+ if(r.width!==w||r.height!==h){r.width=w;r.height=h}
+ let full=aim.injury>0||data.life<30||equipped===4&&aim.ads>.7
+ if(!full&&!drawReticle.wasFull)c.clearRect(w/2-105,h/2-105,210,210)
+ else c.clearRect(0,0,w,h)
+ drawReticle.wasFull=full
+ c.save();c.translate(w/2,h/2)
+ if(aim.injury>0||data.life<30){
+ let g=c.createRadialGradient(0,0,h*.32,0,0,w*.62)
+ g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(191,4,41,'+max(aim.injury*.68,data.life<30?.44+.1*sin(elapsed*5):0)+')')
+ c.fillStyle=g;c.fillRect(-w/2,-h/2,w,h)
+ if(aim.injury>0){
+ c.save();c.rotate(aim.from-camYaw-(car?orbit:0));c.beginPath();c.arc(0,0,h*.18,-1.92,-1.22)
+ c.strokeStyle='rgba(255,70,67,'+aim.injury+')';c.lineWidth=6;c.stroke();c.restore()
+ }}
+ if(!armed()||aim.dial){c.restore();return}
+ if(clash){
+ for(let foe of rivals)if(foe.active&&foe.windup>0&&(!op||foe.idx%2===1)){
+ let a=wrap(atan2(foe.x-player.x,player.z-foe.z)-camYaw-(car?orbit:0))
+ if(abs(a)>rad(camera.fov*.47)){
+ c.save();c.rotate(a);c.translate(0,-h*.148)
+ c.beginPath();c.moveTo(0,-9);c.lineTo(-10,5);c.lineTo(0,1);c.lineTo(10,5);c.closePath()
+ c.fillStyle=foe.windup<.42?'#ff536a':'#ffce65';c.fill();c.restore();drawReticle.wasFull=true
+ }
+ }
+ }
+ let scoping=equipped===4&&aim.ads>.73
+ if(scoping){
+ c.save();c.globalAlpha=clamp((aim.ads-.73)/.2)
+ let radius=h*.414
+ c.font='bold 14px Arial';c.fillStyle='#a9ffec';c.textAlign='center';c.fillText(prefs.scopeWide?'2.4×   /   Z':'5×   /   Z',0,radius+21)
+ c.fillStyle='#080914ed';c.beginPath();c.rect(-w/2,-h/2,w,h);c.arc(0,0,radius,0,TAU);c.fill('evenodd')
+ c.strokeStyle='#151620';c.lineWidth=6;c.beginPath();c.arc(0,0,radius,0,TAU);c.stroke()
+ c.lineWidth=1.25;c.beginPath()
+ for(let i=0;i<4;i++){
+ c.rotate(PI/2);c.moveTo(0,5);c.lineTo(0,radius)
+ for(let j=1;j<10;j++){let x=j%3?3:6;c.moveTo(-x,j*radius/10);c.lineTo(x,j*radius/10)}
+ }
+ c.stroke();c.restore()
+ }
+ let gap=clamp(4+spreadAngle(equipped)*h/(2*Math.tan(rad(camera.fov/2))),4,52)
+ c.shadowBlur=3;c.shadowColor='#101326';c.lineWidth=2;c.strokeStyle='#fff';c.fillStyle=scoping?'#ff433c':'#fff'
+ if(!scoping){
+ c.beginPath()
+ for(let i=0;i<4;i++){c.rotate(PI/2);c.moveTo(0,gap);c.lineTo(0,gap+7-aim.ads*3)}
+ if(equipped===2){c.moveTo(gap,0);c.arc(0,0,gap,0,TAU)}
+ c.stroke()
+ }
+ c.beginPath();c.arc(0,0,1.8,0,TAU);c.fill()
+ if(hitTime>0||aim.kill>0){
+ c.rotate(PI/4);c.strokeStyle=aim.kill>0?'#ff4265':aim.critical>0?'#ffdc61':'#89ffec';c.lineWidth=aim.kill>0?3:2;c.beginPath()
+ for(let i=0;i<4;i++){c.rotate(PI/2);c.moveTo(0,7);c.lineTo(0,aim.kill>0?19:14)}c.stroke();c.rotate(-PI/4)
+ }
+ c.textAlign='center';c.font='bold 13px "Microsoft YaHei"';c.fillStyle='#fff'
+ if(aim.notice>0)c.fillText(aim.info,0,45)
+ if(reloading>0){c.beginPath();c.strokeStyle='#84ffdf';c.arc(0,0,26,-PI/2,TAU*(1-reloading/reloadDuration(equipped))-PI/2);c.stroke();c.fillText('换弹中',0,69)}
+ c.restore()
+}
+function combatHUD(){
+ let show=armed()
+ $('game').style.cursor=show&&!aim.fallback?'none':''
+ $('focus').hidden=true;$('arsenal').hidden=!show;$('challenge').hidden=!runGame||!show
+ $('captureTip').hidden=!show||captured()||aim.dial
+ $('captureTip').textContent=aim.fallback?'浏览器限制了鼠标锁定　·　按住右键拖动瞄准　K 开火':'单击画面进入鼠标控制　·　Esc 暂停'
+ dial.hidden=!aim.dial
+ if(mode!=='play')return
+ if(show||aim.injury>0||data.life<30){$('reticle').hidden=false;drawReticle()}else $('reticle').hidden=true
+ if(aim.dial){
+ let id=aim.choice,selected=id<0?'收起武器':runGame||owned('p'+id)?powers[id][5]:'尚未解锁 · P 购买'
+ dial.innerHTML=powers.map((p,i)=>'<div class="'+(i===id?'picked':'')+'" style="left:'+(50+37*sin(i*TAU/5))+'%;top:'+(50-37*cos(i*TAU/5))+'%"><small>0'+(i+1)+'</small>'+p[0]+'<small>'+(runGame||owned('p'+i)?ammo[i]+' / '+capacity(i):'未解锁')+'</small></div>').join('')+'<strong>'+selected+'<small>松开 Tab 确认</small></strong>'
+ }
+ if(!show){
+ $('game').style.filter=''
+ if(!race&&!isWet())$('controls').innerHTML+='　<b>G 试枪　I 军械库</b>'
+ return
+ }
+ let i=equipped,p=powers[i],color='#'+hex(paintGun(i)).getHexString()
+ $('power').innerHTML='<small>'+p[0]+'　/　LV '+pad(levelGun(i))+'</small><b>'+pad(ammo[i])+'</b> <em> / '+capacity(i)+'</em>'
+ $('power').style.color=ammo[i]<capacity(i)*.22?'#ff8264':color
+ $('charge').style.width=(reloading>0?100*(1-reloading/reloadDuration(i)):ammo[i]*100/capacity(i))+'%';$('charge').style.background=color
+ $('howto').textContent=reloading>0?'正在换弹':i===4?'Z 变倍　'+(prefs.scopeWide?'2.4×':'5×')+(runGame?'　G 退出':''):runGame?'G 退出试枪':car?'车内射击':prefs.first?'第一人称　/　C 越肩':'越肩　/　C 第一人称'
+ let exit=car?$('controls').querySelector('b')?.outerHTML||'<b>F 下车</b>':'<b>F 上车</b>'
+ $('controls').innerHTML=exit+'　'+(prefs.help?'左键 射击　右键 瞄准　R 换弹　Tab 切枪　0 收起　':'')+'<b>Q 急救 ×'+prefs.kits+'</b>　I 军械库'
+ $('game').style.filter=prefs.motion&&aim.sprint>.18?'blur('+(aim.sprint*prefs.motion*.013)+'px)':''
+}
+
 let ac,mixOut,motor,motorGain,beat=0,nextBeat=0
 const stations=['电台关闭','Ocean FM 98.6','Velvet 103.5']
 function initSound(){
@@ -2856,9 +3734,11 @@ addEventListener('keydown',e=>{
  if(k==='KeyF'&&mode==='play'){stopRace(true);exitEnter();return}
  if(!['Escape','KeyW','KeyS','KeyA','KeyD','KeyC','KeyB','KeyT','ShiftLeft','ShiftRight','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))return
  }
+ if(!race&&combatKey(k))return
  if(k==='KeyY'){raceMenu();return}
  if(k==='KeyL'){album();return}
  if(k==='Escape'){if(mode==='play')pause();else if(mode==='pause')screen('play');else if(mode!=='menu')back();return}
+ if(['hospital','failed'].includes(mode)&&k==='KeyR'&&$('retry')){$('retry').click();return}
  if(mode==='hospital'&&k==='Enter'){back();return}
  if(mode==='talk'){if(k==='Digit1'||k==='Enter')$('agree').click();if(k==='Digit2')$('chat').click();return}
  if(k==='KeyH'){if(mode==='help')back();else if(['menu','play','pause'].includes(mode))help();return}
@@ -2868,14 +3748,14 @@ addEventListener('keydown',e=>{
  if(k==='KeyM'){if(mode==='map')back();else if(mode==='play'||mode==='pause')openMap();return}
  if(mode==='menu'&&k==='Enter'){e.preventDefault();start();return}
  if(mode!=='play')return
- if(/^Digit[123]$/.test(k)){equip(+k.slice(-1)-1);return}
+ if(/^Digit[12345]$/.test(k)){equip(+k.slice(-1)-1);return}
  if(k==='Digit0'){if(runGame)endGame(false);equip(-1);return}
  if(k==='KeyG'){toggleGame();return}
  if(k==='KeyR'&&equipped>=0){reloadGame();return}
  if(k==='KeyE'&&!car&&photoFree()&&sightNear()){enterLens(sightNear());return}
  if(k==='KeyE'&&runGame){toast('按 G 退出挑战后即可交谈或接取委托');return}
  if(k==='KeyX'){if(clash)endClash(false);else if(zoneNear&&!runGame&&!job&&!mission)startClash(zoneNear);else toast('按 V 查看可介入的街区，先完成当前委托');return}
- if(k==='KeyE'&&op){meetReporter();return}
+ if(k==='KeyE'&&op){if(op.i===1&&op.repairReady){keys.KeyE=true;if(dist(player,op.at)>=4.6||car)toast('下车并靠近终端，停火后按住 E 抢修',1.6)}else meetReporter();return}
  if(k==='KeyE'&&clash)return
  keys[k]=true
  if(k==='KeyF')exitEnter()
@@ -2892,14 +3772,24 @@ addEventListener('keyup',e=>keys[e.code]=false)
 addEventListener('blur',()=>{if(mode==='play')pause();clearKeys()})
 addEventListener('pagehide',save)
 addEventListener('pointermove',e=>{
- if(equipped>=0&&e.buttons===1)return
+ if(equipped>=0||aim.dial)return
  if(!e.buttons||mode!=='play')return
  if(vessel){camYaw+=e.movementX*.005}else if(car){orbit+=e.movementX*.005;lookDelay=1.6}else hero.a=camYaw=wrap(camYaw+e.movementX*.005)
  tilt=clamp(tilt+e.movementY*.002,.02,.85)
 })
 addEventListener('contextmenu',e=>e.preventDefault())
+let renderScale=1,scaleClock=0,scaleCount=0,scaleAt=0
+function adaptResolution(dt){
+ if(data.quality!==1||mode!=='play'||aim.dial||elapsed-scaleAt<1.2)return
+ scaleClock+=dt;scaleCount++
+ if(scaleClock<2.6)return
+ let fps=scaleCount/scaleClock
+ scaleClock=scaleCount=0
+ if(fps<58&&renderScale>.84){renderScale=max(.84,renderScale-.08);scaleAt=elapsed;resize()}
+ else if(fps>65&&renderScale<1){renderScale=min(1,renderScale+.08);scaleAt=elapsed;resize()}
+}
 function resize(){
- const ratio=[.75,1,1.5][data.quality];renderer.setPixelRatio(min(devicePixelRatio*ratio,1.75,2100/innerWidth));renderer.setSize(innerWidth,innerHeight)
+ const ratio=[.75,renderScale,1.5][data.quality];renderer.setPixelRatio(min(devicePixelRatio*ratio,1.75,2100/innerWidth));renderer.setSize(innerWidth,innerHeight)
  renderer.shadowMap.enabled=data.quality>0;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
 addEventListener('resize',resize)
@@ -2912,11 +3802,21 @@ function menuCam(){
  camera.position.set(x-5.25+.35*sin(t),1.39+.15*sin(t),z+6.14+.32*cos(t))
  camera.lookAt(x-1.55,1.52,z-1.35)
 }
+let lastShadow=-999,shadowCenter=V()
+sun.shadow.autoUpdate=false
+function scheduleShadows(){
+ if(!data.quality)return
+ let interval=data.quality===2?.035:(abs(car?.v||0)>14?.053:.135)
+ if(elapsed-lastShadow>=interval||shadowCenter.distanceToSquared(camera.position)>10||!sun.shadow.map){
+ lastShadow=elapsed;shadowCenter.copy(camera.position);sun.shadow.needsUpdate=true
+ }
+}
 function frame(){
- let dt=min(.075,clock.getDelta());elapsed+=dt
+ let dt=min(.075,clock.getDelta());elapsed+=dt;adaptResolution(dt)
  let titleMode=mode==='menu'||mode==='help'&&before==='menu'
  showcase.root.visible=titleMode
  if(mode==='play'){
+ if(aim.dial)dt*=.16
  hero.root.visible=!car
  for(let t of tokens)t.root.visible=!race&&!data.found.includes(t.id)
  for(let rem=dt;rem>0&&mode==='play';rem-=1/90)step(min(rem,1/90))
@@ -2931,8 +3831,9 @@ function frame(){
  if(mode==='talk')talkCamera(dt)
  camera.updateMatrixWorld();arcadeFrame(dt);personLabels();audio()
  oceanTraffic();waterFrame(dt);wheel.rotation.z=elapsed*.077;for(let g of cabins)g.rotation.z=-wheel.rotation.z
- markers();conflictHUD();lifeHUD();photoHUD();raceFrame(dt);lighting(camera.position.x,camera.position.z);updateFX(dt)
- renderer.render(scene,camera)
+ markers();conflictHUD();lifeHUD();photoHUD();raceFrame(dt);lighting(camera.position.x,camera.position.z);atmosphereFrame(dt);updateFX(dt);combatHUD()
+ if(mode==='locker')displayFrame()
+ scheduleShadows();renderer.render(scene,camera);renderWeapon(dt)
  requestAnimationFrame(frame)
 }
 resize();screen('menu');traffic(0);frame();$('loading').hidden=true
