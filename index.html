@@ -160,6 +160,14 @@ h1{margin:2.1vh 0 5.7vh .35vw;transform:none;font-size:min(3.14vh,3.3vw);font-we
  #panel:has(#bottle6) #shelf{max-height:49vh;overflow-y:auto}
  #panel:has(#bottle6) h2{margin-bottom:.52em}
 }
+#panel.lookup62{width:min(92vw,490px);padding:20px 23px 16px;background:linear-gradient(135deg,#192939fa,#0a1420fc);border:1px solid #92e7e733;border-radius:16px;box-shadow:0 18px 76px #0009}
+.lookupBar,.lookupRow{display:flex;align-items:center;gap:10px}.lookupBar{justify-content:space-between;margin-bottom:15px;font-size:17px;font-weight:800;color:#f6ffff}
+.lookup62 button{width:auto;padding:9px 13px;margin:0;font-size:13px;white-space:nowrap;letter-spacing:0;border-radius:7px}
+#lookupExit{color:#b2c4d3;background:transparent}#lookupExit:hover{background:#ffffff10}
+#lookupField{min-width:0;flex:1;background:#07121a;color:#d8fff5;padding:12px 13px;font:16px system-ui;border:1px solid #678899;border-radius:8px;outline:none;user-select:text;-webkit-user-select:text;-webkit-text-security:disc}
+#lookupField:focus{border-color:#6fe8ce;box-shadow:0 0 0 2px #63ebd21a}#lookupField::placeholder{color:#89a4b6;-webkit-text-security:none}
+#lookupGo{background:#71eed4;color:#0b232a;height:44px;padding-inline:19px;font-weight:800}#lookupHint{margin-top:11px;font-size:12px;color:#aec9da}
+#dispatch.quiet62{color:#9cffe4;background:#0c242bec;border-left-color:#71eed4;font-variant-numeric:tabular-nums}
 body:has(#bay-phone6:not([hidden])) #overlay{display:none}
 #bay-phone6{
  position:fixed;inset:0;z-index:42;display:grid;align-items:center;justify-items:end;
@@ -273,19 +281,19 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading"><div class="bayBoot">
-<small>SUNSET BAY　 /　 06.1</small>
+<small>SUNSET BAY　 /　 06.2</small>
 <h2 id="bootLine" aria-live="polite">正在打开落日海湾</h2>
 <div class="bootMeter"><i id="bootBar"></i></div>
 <p id="bootHint">正在检查浏览器，请稍候。</p>
 <noscript>请启用 JavaScript 并用新版浏览器打开。</noscript>
-<a id="bootAction" href="?v=6.1&amp;lite=1">用轻量版打开</a>
+<a id="bootAction" href="?v=6.2&amp;lite=1">用轻量版打开</a>
 <button id="bootRetry" hidden>重新加载</button>
 </div></div>
 
 <section id="menu" hidden>
 <div class="mast"><svg aria-hidden="true" viewBox="0 0 52 38" width="49" height="36"><defs><linearGradient id="baySun" x2="0%" y2="100%"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ff8258"/></linearGradient></defs><path d="M5 23a21 21 0 1 1 42 0Z" fill="url(#baySun)"/><path d="M2 26h48M6 30h40M12 34h28" stroke="#ffbd86" stroke-width="2"/></svg>　SOUTH COAST　<span class="sep">/</span>　1987</div>
 <div class="intro">
-<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.1</div>
+<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.2</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落日海湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
@@ -309,7 +317,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  var lite=/[?&]lite=1(?:&|$)/.test(location.search)
  var done=false,failed=false,timer,last=Date.now(),stage='启动',rate=0
  var game=document.getElementById('game'),gl,controller
- action.href=lite?'?v=6.1':'?v=6.1&lite=1'
+ action.href=lite?'?v=6.2':'?v=6.2&lite=1'
  action.textContent=lite?'切换标准版':'用轻量版打开'
  retry.onclick=function(){location.reload()}
  function status(text,n,info){
@@ -372,7 +380,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  try{
   const controller=new AbortController()
   b.transfer(controller)
-  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-610.js')])
+  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-620.js')])
    .catch(e=>{throw Error('游戏引擎加载失败。请检查网络或换用新版浏览器。 '+e.message)})
   const pack=async()=>{
    const res=await fetch('./'+info.file,{signal:controller.signal})
