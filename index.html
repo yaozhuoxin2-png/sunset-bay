@@ -784,6 +784,30 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
   .war70Bottom { margin-top: 5px; padding-top: 4px; }
 }
 
+#vault71{box-sizing:border-box;width:min(520px,93vw);max-height:94vh;overflow:auto;border:1px solid #88d9dc4d;border-radius:15px;background:linear-gradient(137deg,#21223b,#0e1425);color:#faf7f5;padding:clamp(16px,3vh,30px);box-shadow:0 28px 95px #02071699;font-size:clamp(12px,1.85vh,16px)}
+#vault71::backdrop{background:#030816af;backdrop-filter:blur(8px)}
+#vault71 .vhead,#vault71 .vrecord,#vault71 .vbar,#vault71 #vimport71,#vault71 #vprior71{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#vault71 h2{font-size:1.85em;letter-spacing:.08em;margin:.18em 0 .45em}
+#vault71 small{color:#7cebd7;font:700 .79em Arial;letter-spacing:.16em}
+#vault71 .vrecord{border-left:3px solid #78f4dc;padding:1.1em .94em;background:#0c1021ad;border-radius:2px 6px 6px 2px;line-height:1.85;gap:5px}
+#vault71 .vrecord div{min-width:0;font-size:.95em;overflow-wrap:anywhere}
+#vault71 .vrecord b{font-size:1.45em;display:block;font-variant-numeric:tabular-nums}
+#vault71 #vtag71{color:#acb8cf;font-size:.85em}
+#vault71 .vmoney{align-self:flex-end;text-align:right;flex-shrink:0}
+#vault71 .vmoney b{color:#76f6dc}
+#vault71 p{margin:1em 0;line-height:1.65;font-size:.92em;color:#c2c9dd}
+#vault71 #vextra71{color:#ffda9d;margin:.83em 0 1.6em;font-size:.9em}
+#vault71 button{font-weight:700;padding:.93em 1em;width:100%;background:#ffffff12;border:1px solid #ffffff29;margin:0 0 .6em}
+#vault71 button:hover{background-color:#314059}
+#vault71 button:disabled{opacity:.5;cursor:default}
+#vault71 button span{color:#b9c6d7}
+#vault71 #vclose71{width:2em;height:2em;padding:0;font-size:1.25em;border-radius:50%}
+#vnote71{padding-top:1em;border-top:1px solid #ffffff20;color:#80eddf;font-size:.89em;line-height:1.6}
+#vnote71.vbad{color:#ffbc98}
+#menu #files71{background:#151c30dd}
+#panel #vaultOpen71{color:#8ef7e1}
+@media(max-height:600px){#menu .menuButtons button{min-height:30px;height:6.7vh;font-size:12px}#menu h1{margin-bottom:3vh}}
+
 #loading{z-index:9999;background:radial-gradient(ellipse at 60% 98%,#332035,transparent 70%),#0b1421;letter-spacing:normal;text-align:left}
 .bayBoot{width:min(84vw,430px);font-weight:500;line-height:1.6;color:#edf8ff}
 .bayBoot small{letter-spacing:.22em;color:#7be9d7;font:700 12px Arial;letter-spacing:.23em}
@@ -797,22 +821,22 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading"><div class="bayBoot">
-<small>SUNSET BAY　 /　 07.0</small>
+<small>SUNSET BAY　 /　 07.1</small>
 <h2 id="bootLine" aria-live="polite">正在打开落日海湾</h2>
 <div class="bootMeter"><i id="bootBar"></i></div>
 <p id="bootHint">正在检查浏览器，请稍候。</p>
 <noscript>请启用 JavaScript 并用新版浏览器打开。</noscript>
-<a id="bootAction" href="?v=7.0&amp;lite=1">用轻量版打开</a>
+<a id="bootAction" href="?v=7.1&amp;lite=1">用轻量版打开</a>
 <button id="bootRetry" hidden>重新加载</button>
 </div></div>
 
 <section id="menu" hidden>
 <div class="mast"><svg aria-hidden="true" viewBox="0 0 52 38" width="49" height="36"><defs><linearGradient id="baySun" x2="0%" y2="100%"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ff8258"/></linearGradient></defs><path d="M5 23a21 21 0 1 1 42 0Z" fill="url(#baySun)"/><path d="M2 26h48M6 30h40M12 34h28" stroke="#ffbd86" stroke-width="2"/></svg>　SOUTH COAST　<span class="sep">/</span>　1987</div>
 <div class="intro">
-<div class="kicker"><b></b> BAY CITY　 /　 VOL. 07.0</div>
+<div class="kicker"><b></b> BAY CITY　 /　 VOL. 07.1</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落日海湾</h1>
-<div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
+<div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="files71">本地存档 <span>⇅</span></button><button id="guide">操作指南 <span>H</span></button></div>
 </div>
 <div class="footer"><span>城市危机　　 五星追捕　　 时空魔方</span><span id="saved">本地自动存档</span></div>
 </section>
@@ -833,7 +857,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  var lite=/[?&]lite=1(?:&|$)/.test(location.search)
  var done=false,failed=false,timer,last=Date.now(),stage='启动',rate=0
  var game=document.getElementById('game'),gl,controller
- action.href=lite?'?v=7.0':'?v=7.0&lite=1'
+ action.href=lite?'?v=7.1':'?v=7.1&lite=1'
  action.textContent=lite?'切换标准版':'用轻量版打开'
  retry.onclick=function(){location.reload()}
  function status(text,n,info){
@@ -896,7 +920,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  try{
   const controller=new AbortController()
   b.transfer(controller)
-  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-700.js')])
+  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-710.js')])
    .catch(e=>{throw Error('游戏引擎加载失败。请检查网络或换用新版浏览器。 '+e.message)})
   const pack=async()=>{
    const res=await fetch('./'+info.file,{signal:controller.signal})
