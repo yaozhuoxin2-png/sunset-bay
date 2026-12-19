@@ -597,6 +597,18 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
   .combatList66, .factionChoices66 { gap: 6px; }
 }
 
+#hallRoute67 {color:#ffda88;border-color:#ffc85288;background:linear-gradient(115deg,#503d22e8,#302b1c90)}
+#hallRoute67 span {color:#ffdf92}
+#hallRoute67:hover, #hallRoute67:focus-visible {background:#ffda8a;color:#241c10}
+#hallRoute67:hover span, #hallRoute67:focus-visible span {color:#241c10}
+.dispatchIntro67 {border-left:2px solid #ffcd69;padding:.7em 1em;background:linear-gradient(90deg,#ffda740d,transparent);margin:.9em 0 1.14em}
+.dispatchIntro67 strong {font-size:.91em;color:#ffda88;letter-spacing:.055em}
+#panel .dispatchIntro67 p {margin:.34em 0 .03em;line-height:1.6;color:#dee8ea}
+#panel:has(.dispatchIntro67) {background:radial-gradient(ellipse at 100% 0,#154c49 0,transparent 52%),linear-gradient(145deg,#14292b,#0d1920);border-color:#d6b67672}
+#hud .npc.agent67 {color:#fff6dc;background:#0b1b20eb;border:1px solid #ebc277a1;letter-spacing:.04em;font-size:12px;padding:.36em .74em;border-radius:5px}
+#hud .npc.agent67 b {color:#172427;background:#ffd05d}
+@media(max-width:520px){#hud .npc.agent67{font-size:10px}}
+
 #panel.orchid66{width:min(94vw,506px);padding:clamp(15px,3vh,28px);background:radial-gradient(ellipse at 98% 0,#581748e0,transparent 60%),linear-gradient(145deg,#160d29fa,#190e26f7);border:1px solid #fa91c663;box-shadow:0 20px 100px #100522c9,0 0 34px #ff32801c;border-radius:18px;max-height:94vh;overflow:auto}
 .orchid66 header{display:flex;justify-content:space-between;align-items:center;color:#ffbed5}
 #panel.orchid66 h2{letter-spacing:.13em;font-weight:900;font-size:clamp(24px,4vh,34px);color:#fff1e1;margin:.16em 0;text-shadow:0 0 20px #ff49bc}
@@ -626,19 +638,19 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading"><div class="bayBoot">
-<small>SUNSET BAY　 /　 06.6</small>
+<small>SUNSET BAY　 /　 06.7</small>
 <h2 id="bootLine" aria-live="polite">正在打开落日海湾</h2>
 <div class="bootMeter"><i id="bootBar"></i></div>
 <p id="bootHint">正在检查浏览器，请稍候。</p>
 <noscript>请启用 JavaScript 并用新版浏览器打开。</noscript>
-<a id="bootAction" href="?v=6.6&amp;lite=1">用轻量版打开</a>
+<a id="bootAction" href="?v=6.7&amp;lite=1">用轻量版打开</a>
 <button id="bootRetry" hidden>重新加载</button>
 </div></div>
 
 <section id="menu" hidden>
 <div class="mast"><svg aria-hidden="true" viewBox="0 0 52 38" width="49" height="36"><defs><linearGradient id="baySun" x2="0%" y2="100%"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ff8258"/></linearGradient></defs><path d="M5 23a21 21 0 1 1 42 0Z" fill="url(#baySun)"/><path d="M2 26h48M6 30h40M12 34h28" stroke="#ffbd86" stroke-width="2"/></svg>　SOUTH COAST　<span class="sep">/</span>　1987</div>
 <div class="intro">
-<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.6</div>
+<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.7</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落日海湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
@@ -662,7 +674,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  var lite=/[?&]lite=1(?:&|$)/.test(location.search)
  var done=false,failed=false,timer,last=Date.now(),stage='启动',rate=0
  var game=document.getElementById('game'),gl,controller
- action.href=lite?'?v=6.6':'?v=6.6&lite=1'
+ action.href=lite?'?v=6.7':'?v=6.7&lite=1'
  action.textContent=lite?'切换标准版':'用轻量版打开'
  retry.onclick=function(){location.reload()}
  function status(text,n,info){
@@ -725,7 +737,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  try{
   const controller=new AbortController()
   b.transfer(controller)
-  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-660.js')])
+  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-670.js')])
    .catch(e=>{throw Error('游戏引擎加载失败。请检查网络或换用新版浏览器。 '+e.message)})
   const pack=async()=>{
    const res=await fetch('./'+info.file,{signal:controller.signal})
