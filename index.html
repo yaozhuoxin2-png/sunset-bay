@@ -625,7 +625,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 .orchid66 button i{width:25px;height:28px;background:linear-gradient(#ffeeca 16%,var(--wine) 16%,var(--wine) 48%,#ffd8e4 51%);clip-path:polygon(0 0,100% 0,55% 49%,55% 89%,82% 97%,82% 100%,18% 100%,18% 97%,45% 89%,45% 49%)}
 #barStatus66{color:#ffcedf;text-shadow:0 2px 5px #160922;font-weight:bold;font-size:12px;margin:5px 0}
 @media(max-width:440px){#panel.orchid66 button:not(.action){font-size:12px;grid-template-columns:1fr 53px 39px;gap:5px}.orchid66 button i{display:none}.orchid66 button small{font-size:10px}}
-#mapdetail #route{grid-column:1/-1}
+#mapdetail #route{grid-column:auto}
 #mapdetail #cupRoute68 {color:#9ceaff;border-color:#61e1ff77;background:linear-gradient(115deg,#164664e0,#1432479c)}
 #mapdetail #cupRoute68 span {color:inherit}
 #mapdetail #cupRoute68:is(:hover,:focus-visible){background:#81e4ff;color:#102134}
@@ -655,6 +655,41 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 #panel.cup68 #grid span{color:#16506b}
 @media(max-width:510px){#panel.cup68{padding:15px}.cupMap68{grid-template-columns:1.21fr 1fr}.cupHead68{letter-spacing:.06em}#panel .cupCar68{padding:.79em .6em}}
 
+#mapdetail #labRoute69{background:#113836;color:#8affd9;border-color:#5fe2c085}
+#mapdetail #labRoute69:is(:focus-visible,:hover){background:#a8ffe3;color:#0f302e}
+#panel.labPanel69{width:min(94vw,820px);padding:clamp(17px,3.5vh,34px);color:#edf9f6;background:radial-gradient(ellipse at right top,#1e5458a8,transparent 50%),linear-gradient(135deg,#0b2029,#0b1321 75%);border:1px solid #8af2db47;box-shadow:0 25px 85px #030e19bb}
+.labTop69,.labLine69,.labTitle69,#panel .tank69,#panel .kitRow69{display:flex;align-items:center;justify-content:space-between;gap:.8em}
+.labTop69{padding-bottom:1.14em}
+.labTop69 small{color:#85ead2;font:700 .75em system-ui;letter-spacing:.2em}
+.labTop69 h2{margin:.24em 0 0;font-size:1.75em;letter-spacing:.05em}
+.labTop69>b{font-size:1.28em;font-variant-numeric:tabular-nums;color:#a7f8df}
+#panel .tank69,#panel .kitRow69,#panel .labTiles69 button{margin:0;text-align:left;width:100%;padding:1.05em;letter-spacing:0;background:#e8fffc08;border:1px solid #94bdbc40;border-radius:9px;font-size:1em}
+#panel .tank69{--tone:#ffcf89;margin-bottom:1.35em;background:linear-gradient(105deg,#482f1fc4,#262a2e);border-color:#c08b5555}
+.tank69 b,.labLine69 b,.kitRow69>b{color:var(--tone,#effffc)}
+.tank69 span,.labTitle69 span,.kitRow69 span{display:block;font-size:.82em;margin-top:.38em;color:#b3c8cc}
+.tankBars69{display:flex;gap:4px;margin:0 1em 0 auto}
+.tankBars69 i{width:13px;height:2.2em;transform:skew(-13deg);background:#e6b58426}
+.tankBars69 .on{background:#ffc475}
+.labLine69>span{font-size:.85em;color:#b8cfce}
+.labTiles69{display:grid;grid-template-columns:repeat(3,1fr);gap:.76em;margin:.75em 0}
+#panel .labTiles69 button{display:flex;flex-direction:column;min-height:13em;border-top:2px solid var(--tone)}
+.labTitle69,.labTiles69 .labLine69{width:100%}
+.labTitle69>b{font-size:.79em;color:var(--tone);margin-left:auto}
+.labTitle69 svg,.kitRow69 svg{width:2.2em;flex:none;color:var(--tone)}
+#panel.labPanel69 button:is(:hover,:focus-visible):enabled:not(.action){border-color:var(--tone);background:#21404d}
+#panel.labPanel69 button:disabled{opacity:.64;cursor:default;transform:none}
+.labTiles69 p{font-size:.85em;line-height:1.65;color:#c7dbdf}
+.labTiles69 .labLine69{border-top:1px solid #b8dcd727;padding-top:.75em;margin-top:auto;font-size:.88em;color:var(--tone)}
+#panel .labNote69{min-height:1.7em;color:#9be9d7;margin:1em 0 0;font-size:.88em}
+#panel.labPanel69 .row{gap:.6em;margin-top:.4em}
+#panel.labPanel69 .row .action{margin-bottom:0}
+#panel.kit69{width:min(94vw,520px)}
+#panel .kitRow69{margin-bottom:.6em}
+.kitRow69 kbd{color:var(--tone);border:1px solid #ffffff43;width:2em;display:grid;place-items:center;aspect-ratio:1;border-radius:4px}
+.kitRow69>b{margin-left:auto;font-size:.91em}
+#controls b.labActive69{color:#baffb0}
+#controls b.fuelCount69,#controls b.labActive69{display:inline-block;white-space:nowrap}
+@media(max-width:730px){.labTiles69{grid-template-columns:1fr}#panel .labTiles69 button{min-height:0;padding:.8em}.labTiles69 p{margin:.55em 0}.tankBars69{display:none}#panel.labPanel69{padding:15px}.labTop69 h2{font-size:1.46em}.labLine69>span{font-size:.76em}#panel .kitRow69{padding:.8em;gap:.6em}}
 #loading{z-index:9999;background:radial-gradient(ellipse at 60% 98%,#332035,transparent 70%),#0b1421;letter-spacing:normal;text-align:left}
 .bayBoot{width:min(84vw,430px);font-weight:500;line-height:1.6;color:#edf8ff}
 .bayBoot small{letter-spacing:.22em;color:#7be9d7;font:700 12px Arial;letter-spacing:.23em}
@@ -668,19 +703,19 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading"><div class="bayBoot">
-<small>SUNSET BAY　 /　 06.8</small>
+<small>SUNSET BAY　 /　 06.9</small>
 <h2 id="bootLine" aria-live="polite">正在打开落日海湾</h2>
 <div class="bootMeter"><i id="bootBar"></i></div>
 <p id="bootHint">正在检查浏览器，请稍候。</p>
 <noscript>请启用 JavaScript 并用新版浏览器打开。</noscript>
-<a id="bootAction" href="?v=6.8&amp;lite=1">用轻量版打开</a>
+<a id="bootAction" href="?v=6.9&amp;lite=1">用轻量版打开</a>
 <button id="bootRetry" hidden>重新加载</button>
 </div></div>
 
 <section id="menu" hidden>
 <div class="mast"><svg aria-hidden="true" viewBox="0 0 52 38" width="49" height="36"><defs><linearGradient id="baySun" x2="0%" y2="100%"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ff8258"/></linearGradient></defs><path d="M5 23a21 21 0 1 1 42 0Z" fill="url(#baySun)"/><path d="M2 26h48M6 30h40M12 34h28" stroke="#ffbd86" stroke-width="2"/></svg>　SOUTH COAST　<span class="sep">/</span>　1987</div>
 <div class="intro">
-<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.8</div>
+<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.9</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落日海湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
@@ -704,7 +739,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  var lite=/[?&]lite=1(?:&|$)/.test(location.search)
  var done=false,failed=false,timer,last=Date.now(),stage='启动',rate=0
  var game=document.getElementById('game'),gl,controller
- action.href=lite?'?v=6.8':'?v=6.8&lite=1'
+ action.href=lite?'?v=6.9':'?v=6.9&lite=1'
  action.textContent=lite?'切换标准版':'用轻量版打开'
  retry.onclick=function(){location.reload()}
  function status(text,n,info){
@@ -767,7 +802,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  try{
   const controller=new AbortController()
   b.transfer(controller)
-  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-680.js')])
+  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-690.js')])
    .catch(e=>{throw Error('游戏引擎加载失败。请检查网络或换用新版浏览器。 '+e.message)})
   const pack=async()=>{
    const res=await fetch('./'+info.file,{signal:controller.signal})
