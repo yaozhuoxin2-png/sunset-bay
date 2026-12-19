@@ -690,6 +690,100 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 #controls b.labActive69{color:#baffb0}
 #controls b.fuelCount69,#controls b.labActive69{display:inline-block;white-space:nowrap}
 @media(max-width:730px){.labTiles69{grid-template-columns:1fr}#panel .labTiles69 button{min-height:0;padding:.8em}.labTiles69 p{margin:.55em 0}.tankBars69{display:none}#panel.labPanel69{padding:15px}.labTop69 h2{font-size:1.46em}.labLine69>span{font-size:.76em}#panel .kitRow69{padding:.8em;gap:.6em}}
+#hud:has(> #war70Status:not([hidden]), > #war70Result:not([hidden])) > .objective { display: none; }
+#war70Status, #war70Result, #war70Pin {
+  color: #f2f6f5;
+  border: 1px solid #b8d0d647;
+  box-shadow: 0 9px 28px #06101771;
+  text-shadow: 0 1px 2px #071117;
+}
+#war70Status {
+  --war-ink: #ffcb99;
+  --war-meter: var(--war-ink);
+  top: 4.1vh;
+  left: 2.55vw;
+  width: clamp(248px, 23vw, 346px);
+  padding: 12px 15px 11px;
+  border-radius: 5px;
+  border-top: 2px solid var(--war-ink);
+  background: radial-gradient(ellipse at 4% 0%, #35474ddb, transparent 68%), linear-gradient(145deg, #172631f7, #0d171ff2 88%);
+  line-height: 1.36;
+}
+#war70Status[data-state="secure"] { --war-meter: #83f8cf; }
+#war70Status[data-state="contested"] { --war-meter: #ff8795; }
+.war70Top, .war70Goal, .war70Bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.war70Top span { color: var(--war-ink); font-size: .78em; font-weight: 800; letter-spacing: .12em; }
+.war70Top time { color: #fcf3dd; font: 700 1.15em/1.1 Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.war70Zone { display: block; margin: 3px 0 9px; font-size: 1.52em; line-height: 1.19; }
+.war70Stages { display: flex; gap: 4px; margin-bottom: 11px; }
+.war70Stages span {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 5px;
+  border-top: 1px solid #adc7d14f;
+  background: #789ca014;
+  color: #bbcbcd;
+  text-align: center;
+  font-size: .76em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.war70Stages .active { color: #effbfa; border-color: var(--war-ink); background: #95b8c02e; }
+.war70Stages .complete { color: #a8e8d5; border-color: #72dab1; }
+.war70Goal { margin-bottom: 4px; }
+.war70Goal span { color: var(--war-meter); font: 700 1.07em Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.war70Progress { width: 100%; height: 4px; background: #a5c8d432; border-radius: 1px; overflow: hidden; }
+.war70Progress i { display: block; height: 100%; width: 0; background: var(--war-meter); box-shadow: 0 0 7px var(--war-meter); }
+.war70Tip { margin-top: 6px; color: var(--war-meter); font-size: .87em; font-weight: 700; }
+.war70Next { margin-top: 4px; color: #e8e1cf; font-size: .83em; }
+.war70Bottom { margin-top: 8px; padding-top: 6px; border-top: 1px solid #b4d3df32; color: #bcced5; font-size: .79em; }
+.war70Bottom kbd { color: #f5f8f4; background: #354b54; border-radius: 2px; padding: .11em .31em; margin-right: 2px; }
+#war70Pin {
+  z-index: 2;
+  max-width: 40vw;
+  padding: 5px 9px;
+  border-color: #809ca592;
+  border-left: 3px solid var(--war-ink);
+  border-radius: 3px;
+  transform: translate(-50%, -50%);
+  background: #102029ed;
+  font-size: .81em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#war70Result {
+  --war-outcome: #8bf6d0;
+  top: 4.1vh;
+  left: 2.55vw;
+  width: max-content;
+  max-width: 29vw;
+  padding: 12px 16px;
+  text-align: left;
+  border-top: 2px solid var(--war-outcome);
+  border-radius: 5px;
+  background: linear-gradient(136deg, #233b41f8, #0b141df8);
+}
+#hud:has(> #war70Result:not([hidden])) > #toast { max-width: 34vw; }
+#war70Result[data-outcome="loss"] { --war-outcome: #ffc0a8; }
+#war70Result :is(strong, small) { display: block; }
+#war70Result span { color: var(--war-outcome); font-size: .82em; font-weight: 800; }
+#war70Result strong { margin: 3px 0 5px; font-size: 1.55em; }
+#war70Result small { color: #d5e4e3; font-size: .86em; }
+.war70Districts .venue { border-left: 3px solid var(--district-war); }
+.war70Districts .venue small + small { margin-top: 3px; }
+.war70Brief { padding: 8px 11px; border-left: 2px solid var(--war-ink); background: #afcad319; }
+#panel .war70Brief strong { color: var(--war-ink); }
+#panel .war70Brief p { margin: .35em 0 0; }
+@media (max-width: 680px) {
+  #war70Result { padding: 7px; max-width: 37vw; font-size: 10px; }
+  #hud:has(> #war70Result:not([hidden])) > #toast { left: 66%; max-width: 48vw; font-size: 11px; }
+  #war70Status { top: 3vh; left: 3vw; width: min(52vw, 255px); padding: 8px 9px; font-size: 10px; }
+  .war70Zone { margin-bottom: 6px; }
+  .war70Stages { margin-bottom: 7px; gap: 3px; }
+  .war70Stages span { font-size: .88em; padding: 3px; }
+  .war70Bottom { margin-top: 5px; padding-top: 4px; }
+}
+
 #loading{z-index:9999;background:radial-gradient(ellipse at 60% 98%,#332035,transparent 70%),#0b1421;letter-spacing:normal;text-align:left}
 .bayBoot{width:min(84vw,430px);font-weight:500;line-height:1.6;color:#edf8ff}
 .bayBoot small{letter-spacing:.22em;color:#7be9d7;font:700 12px Arial;letter-spacing:.23em}
@@ -703,19 +797,19 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
 </style></head>
 <body><canvas id="game"></canvas><div id="vignette"></div>
 <div id="loading"><div class="bayBoot">
-<small>SUNSET BAY　 /　 06.9.1</small>
+<small>SUNSET BAY　 /　 07.0</small>
 <h2 id="bootLine" aria-live="polite">正在打开落日海湾</h2>
 <div class="bootMeter"><i id="bootBar"></i></div>
 <p id="bootHint">正在检查浏览器，请稍候。</p>
 <noscript>请启用 JavaScript 并用新版浏览器打开。</noscript>
-<a id="bootAction" href="?v=6.9.1&amp;lite=1">用轻量版打开</a>
+<a id="bootAction" href="?v=7.0&amp;lite=1">用轻量版打开</a>
 <button id="bootRetry" hidden>重新加载</button>
 </div></div>
 
 <section id="menu" hidden>
 <div class="mast"><svg aria-hidden="true" viewBox="0 0 52 38" width="49" height="36"><defs><linearGradient id="baySun" x2="0%" y2="100%"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#ff8258"/></linearGradient></defs><path d="M5 23a21 21 0 1 1 42 0Z" fill="url(#baySun)"/><path d="M2 26h48M6 30h40M12 34h28" stroke="#ffbd86" stroke-width="2"/></svg>　SOUTH COAST　<span class="sep">/</span>　1987</div>
 <div class="intro">
-<div class="kicker"><b></b> BAY CITY　 /　 VOL. 06.9.1</div>
+<div class="kicker"><b></b> BAY CITY　 /　 VOL. 07.0</div>
 <div class="wordmark"><div>SUNSET</div><div>BAY</div></div>
 <h1>落日海湾</h1>
 <div class="menuButtons"><button id="start" class="primary">开始游戏 <span>↗</span></button><button id="guide">操作指南 <span>H</span></button></div>
@@ -739,7 +833,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  var lite=/[?&]lite=1(?:&|$)/.test(location.search)
  var done=false,failed=false,timer,last=Date.now(),stage='启动',rate=0
  var game=document.getElementById('game'),gl,controller
- action.href=lite?'?v=6.9.1':'?v=6.9.1&lite=1'
+ action.href=lite?'?v=7.0':'?v=7.0&lite=1'
  action.textContent=lite?'切换标准版':'用轻量版打开'
  retry.onclick=function(){location.reload()}
  function status(text,n,info){
@@ -757,7 +851,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
   hint.textContent=String(info||'请重试。').slice(0,230)
   retry.hidden=false
  }
- var help='请用桌面版 Edge 或 Chrome 打开，在浏览器设置中启用图形加速并重启。若在微信内，请复制链接到浏览器。'
+ var help='关闭多余的游戏标签页，在桌面 Edge 或 Chrome 中启用图形加速并重启。微信内请复制链接到浏览器。标准版和轻量版都需要 WebGL 2。'
  window.bayBoot={
   lite:lite,
   fail:fail,
@@ -783,8 +877,8 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  },1500)
  try{
   gl=game.getContext('webgl2',{alpha:true,antialias:!lite,powerPreference:'high-performance'})
-  if(!gl)gl=game.getContext('webgl2',{alpha:true,antialias:false})
  }catch(e){}
+ if(!gl){try{gl=game.getContext('webgl2',{alpha:true,antialias:false})}catch(e){}}
  if(!gl){action.hidden=true;fail('浏览器未能启动 WebGL 2',help);return}
  window.bayBoot.gl=gl
  if(!window.fetch||!window.Promise||!window.URL){fail('浏览器版本不支持',help);return}
@@ -802,7 +896,7 @@ div.phone6-row{border-bottom:1px solid #d8f5ef1c}
  try{
   const controller=new AbortController()
   b.transfer(controller)
-  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-691.js')])
+  const deps=Promise.all([import('./three.module.min.js'),import('./bay-game-700.js')])
    .catch(e=>{throw Error('游戏引擎加载失败。请检查网络或换用新版浏览器。 '+e.message)})
   const pack=async()=>{
    const res=await fetch('./'+info.file,{signal:controller.signal})
